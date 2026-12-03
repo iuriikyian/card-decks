@@ -3,6 +3,7 @@ import "./App.css";
 import AppHeader from "./components/AppHeader";
 import CardStacksList from "./components/CardStacksList";
 import CardStackEditor from "./components/CardStackEditor";
+import CardsStackView from "./components/CardsStackView";
 import CardsStorage from "./storage/CardsStorage";
 
 const storage = new CardsStorage("word-card-decks", localStorage);
@@ -23,8 +24,10 @@ function App() {
     setPage("edit-cards-stack");
   }
 
-  function onOpenCardsStack() {
-    console.log("NYI");
+  function onOpenCardsStack(stackName) {
+    const currentCardsStack = cardStacks.find((s) => s.name === stackName);
+    setCurrentStack(currentCardsStack);
+    setPage("view-cards-stack");
   }
 
   function onSaveCardsStack(cardsStack) {
@@ -71,6 +74,9 @@ function App() {
             onCancel={() => setPage("home")}
             onSave={onSaveCardsStack}
           />
+        )}
+        {page === "view-cards-stack" && (
+          <CardsStackView cards={currentStack.cards} loop={true} />
         )}
       </main>
     </>
