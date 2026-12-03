@@ -1,0 +1,20 @@
+.card-stacks-list {
+  width: 100%;
+}
+
+.card-stacks-list .cards-stack {
+  display: flex;
+  flex-direction: row;
+}
+.card-stacks-list ul {
+  /* width: 100%; */
+  padding-inline-start: 0;
+  margin-block-start: 0;
+  margin: 4px;
+}
+.card-stacks-list .cards-stack li {
+  padding: 2px;
+}
+.card-stacks-list .cards-stack span {
+  flex-grow: 1;
+}

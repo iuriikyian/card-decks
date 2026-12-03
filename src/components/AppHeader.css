@@ -1,0 +1,16 @@
+.app-header {
+  border-bottom: solid 1px #999999;
+  position: relative;
+}
+
+.app-header h1 {
+  text-align: center;
+  margin: 0;
+  padding: 4px;
+}
+
+.app-header .button-add {
+  position: absolute;
+  right: 4px;
+  top: 12px;
+}
