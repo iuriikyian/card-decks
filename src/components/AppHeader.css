@@ -14,3 +14,9 @@
   right: 4px;
   top: 12px;
 }
+
+.app-header .button-back {
+  position: absolute;
+  left: 4px;
+  top: 12px;
+}

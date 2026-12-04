@@ -1,25 +1,25 @@
 import "./CardStacksList.css";
 
 export default function CardStacksList({
-  cardStacks,
+  cardStacksIndex,
   onCreateCardsStack,
   onOpenCardsStack,
   onEditCardsStack,
 }) {
-  const hasStacks = cardStacks && cardStacks.length > 0;
+  const hasStacks = cardStacksIndex && Object.keys(cardStacksIndex).length > 0;
   return (
     <>
       {hasStacks && (
         <div className="card-stacks-list">
           <ul>
-            {cardStacks.map((s) => {
+            {Object.entries(cardStacksIndex).map(([id, item]) => {
               return (
-                <li key={s.name} className="cards-stack">
+                <li key={id} className="cards-stack">
                   <span>
-                    {s.name}({s.cards.length})
+                    {item.name}({item.size})
                   </span>
-                  <button onClick={() => onOpenCardsStack(s.name)}>open</button>
-                  <button onClick={() => onEditCardsStack(s.name)}>edit</button>
+                  <button onClick={() => onOpenCardsStack(id)}>open</button>
+                  <button onClick={() => onEditCardsStack(id)}>edit</button>
                 </li>
               );
             })}

@@ -7,9 +7,10 @@ import CardsStackView from "./components/CardsStackView";
 import CardsStorage from "./storage/CardsStorage";
 
 const storage = new CardsStorage("word-card-decks", localStorage);
+storage.update_index();
 
 function App() {
-  const [cardStacks, setCardStacks] = useState(storage.load());
+  const [cardStacksIndex, setCardStacksIndex] = useState(storage.load_index());
   const [currentStack, setCurrentStack] = useState(-1);
   const [page, setPage] = useState("home");
 
@@ -18,14 +19,14 @@ function App() {
     setPage("edit-cards-stack");
   }
 
-  function onOpenEditCardsStack(stackName) {
-    const currentCardsStack = cardStacks.find((s) => s.name === stackName);
+  function onOpenEditCardsStack(stackId) {
+    const currentCardsStack = storage.load(stackId);
     setCurrentStack(currentCardsStack);
     setPage("edit-cards-stack");
   }
 
-  function onOpenCardsStack(stackName) {
-    const currentCardsStack = cardStacks.find((s) => s.name === stackName);
+  function onOpenCardsStack(stackId) {
+    const currentCardsStack = storage.load(stackId);
     setCurrentStack(currentCardsStack);
     setPage("view-cards-stack");
   }
@@ -33,23 +34,13 @@ function App() {
   function onSaveCardsStack(cardsStack) {
     console.log(cardsStack);
     if (currentStack) {
-      // updating
-      setCardStacks((oldStacks) => {
-        return oldStacks.map((s) => {
-          if (s.name === currentStack.name) {
-            return cardsStack;
-          }
-          return s;
-        });
-      });
-    } else {
-      // creating
-      setCardStacks((oldStacks) => {
-        const newStacks = [...oldStacks, cardsStack];
-        storage.save(newStacks);
-        return newStacks;
-      });
+      // update
+      if (currentStack.id != cardsStack.id) {
+        storage.remove(currentStack.id);
+      }
     }
+    storage.save(cardsStack);
+    setCardStacksIndex(storage.get_index());
     setPage("home");
   }
 
@@ -57,12 +48,19 @@ function App() {
     <>
       <AppHeader
         onCreate={onOpenCreateCardsStack}
-        mode={page === "home" ? "show-add" : ""}
+        onBack={() => setPage("home")}
+        mode={
+          page === "home"
+            ? "show-add"
+            : page === "view-cards-stack" || page === "edit-cards-stack"
+              ? "show-back"
+              : ""
+        }
       ></AppHeader>
       <main>
         {page === "home" && (
           <CardStacksList
-            cardStacks={cardStacks}
+            cardStacksIndex={cardStacksIndex}
             onCreateCardsStack={onOpenCreateCardsStack}
             onEditCardsStack={onOpenEditCardsStack}
             onOpenCardsStack={onOpenCardsStack}

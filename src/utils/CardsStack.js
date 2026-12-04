@@ -1,13 +1,15 @@
 const CARD_SEPARATOR = "==";
 const SIDE_SEPARATOR = "--";
+const ID_PREFIX = "id:";
 
 export default class CardsStack {
-  constructor(name, cards) {
+  constructor(id, name, cards) {
+    this.id = id;
     this.name = name;
     this.cards = cards;
   }
   toText() {
-    let lines = [this.name];
+    let lines = [this.name, `${ID_PREFIX}${this.id}`];
     for (const cardSides of this.cards) {
       lines.push(CARD_SEPARATOR);
       for (let i = 0; i < cardSides.length; i++) {
@@ -24,22 +26,38 @@ export default class CardsStack {
   }
 }
 
+function create_uuid() {
+  let id = crypto?.randomUUID();
+  if (!id) {
+    // fallback
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
+    bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant
+    const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+    id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+  return id;
+}
+
 CardsStack.fromText = function (text) {
   const cards = [];
   let name = "";
+  let id;
   let side0 = [];
   let side1 = [];
   let state = "01-start";
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (state === "01-start") {
-      if (line.startsWith("==")) {
+      if (line.startsWith(CARD_SEPARATOR)) {
         state = "02-side-0";
+      } else if (line.startsWith(ID_PREFIX)) {
+        id = line.substr(ID_PREFIX.length);
       } else {
         name = line;
       }
     } else if (state === "02-side-0") {
-      if (line.startsWith("--")) {
+      if (line.startsWith(SIDE_SEPARATOR)) {
         state = "03-side-1";
       } else {
         if (line) {
@@ -47,7 +65,7 @@ CardsStack.fromText = function (text) {
         }
       }
     } else if (state === "03-side-1") {
-      if (line.startsWith("==")) {
+      if (line.startsWith(CARD_SEPARATOR)) {
         if (side0.length > 0 || side1.length > 0) {
           cards.push([side0, side1]);
         }
@@ -67,5 +85,8 @@ CardsStack.fromText = function (text) {
   if (side0.length > 0 || side1.length > 0) {
     cards.push([side0, side1]);
   }
-  return new CardsStack(name, cards);
+  if (!id) {
+    id = create_uuid();
+  }
+  return new CardsStack(id, name, cards);
 };
