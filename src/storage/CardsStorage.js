@@ -37,17 +37,18 @@ export default class CardsStorage {
     const knownKeys = {};
     const index = this.get_index();
     for (let i = 0; i < this.storage.length; i++) {
-      const key = this.storage.key(i);
-      if (key.startsWith(KEY_PREFIX)) {
-        if (key === INDEX_KEY) {
+      const storageKey = this.storage.key(i);
+      if (storageKey.startsWith(KEY_PREFIX)) {
+        if (storageKey === INDEX_KEY) {
           continue;
         }
+        let key = storageKey.substring(KEY_PREFIX.length);
         if (index[key]) {
           knownKeys[key] = true;
           continue; // already exists
         }
         // add not known
-        const cardsSet = this.load(key.substring(KEY_PREFIX.length));
+        const cardsSet = this.load(key);
         if (cardsSet) {
           index[key] = cardsSet;
           knownKeys[key] = true;
