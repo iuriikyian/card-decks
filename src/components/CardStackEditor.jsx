@@ -3,7 +3,7 @@ import { CARD_STACKS } from "../utils/card_stacks";
 import CardsStack from "../utils/CardsStack.js";
 import "./CardStackEditor.css";
 
-export default function CardStackEditor({ onCancel, onSave, cardsStack }) {
+export default function CardStackEditor({ onSave, cardsStack }) {
   const [text, setText] = useState(cardsStack ? cardsStack.toText() : "");
 
   function onSaveCardsStack() {
@@ -20,7 +20,6 @@ export default function CardStackEditor({ onCancel, onSave, cardsStack }) {
       <header>
         <h2>New cards stack</h2>
         <div className="commands">
-          <button onClick={onCancel}>Cancel</button>
           <button onClick={onImport}>Import</button>
           <button onClick={onSaveCardsStack}>
             {cardsStack ? "Save" : "Create"}

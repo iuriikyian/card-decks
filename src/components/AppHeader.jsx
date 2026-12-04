@@ -1,15 +1,15 @@
 import "./AppHeader.css";
 
-export default function AppHeader({ onCreate, onBack, mode }) {
+export default function AppHeader({ onCreate, onBack }) {
   return (
     <header className="app-header">
-      {mode == "show-back" && (
+      {onBack && (
         <button className="button-back" onClick={onBack}>
           &lt;
         </button>
       )}
       <h1>Word Cards</h1>
-      {mode == "show-add" && (
+      {onCreate && (
         <button className="button-add" onClick={onCreate}>
           +
         </button>

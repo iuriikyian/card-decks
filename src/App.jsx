@@ -47,14 +47,11 @@ function App() {
   return (
     <>
       <AppHeader
-        onCreate={onOpenCreateCardsStack}
-        onBack={() => setPage("home")}
-        mode={
-          page === "home"
-            ? "show-add"
-            : page === "view-cards-stack" || page === "edit-cards-stack"
-              ? "show-back"
-              : ""
+        onCreate={page === "home" ? onOpenCreateCardsStack : undefined}
+        onBack={
+          page === "view-cards-stack" || page === "edit-cards-stack"
+            ? () => setPage("home")
+            : undefined
         }
       ></AppHeader>
       <main>
@@ -69,7 +66,6 @@ function App() {
         {page === "edit-cards-stack" && (
           <CardStackEditor
             cardsStack={currentStack}
-            onCancel={() => setPage("home")}
             onSave={onSaveCardsStack}
           />
         )}
