@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./CardsStackView.css";
+import ReviewModeSelector from "./ReviewModeSelector";
 
 /**
  * CardsStackView
@@ -154,6 +155,7 @@ export default function CardsStackView({
 
   return (
     <div className="cards-stack-view">
+      <ReviewModeSelector reviewModeValue="front" />
       <div className="cards-stack-view__stage">
         <div
           className={`cards-stack-view__slider ${slideClass}`}
