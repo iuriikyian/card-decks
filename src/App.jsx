@@ -5,6 +5,8 @@ import CardStacksList from "./components/CardStacksList";
 import CardStackEditor from "./components/CardStackEditor";
 import CardsStackView from "./components/CardsStackView";
 import CardsStorage from "./storage/CardsStorage";
+import { downloadFilePicker, uploadFile } from "./utils/FileUtils";
+import CardsStack from "./utils/CardsStack";
 
 const storage = new CardsStorage("word-card-decks", localStorage);
 storage.update_index();
@@ -18,7 +20,7 @@ const PAGE = {
 
 function App() {
   const [cardStacksIndex, setCardStacksIndex] = useState(storage.load_index());
-  const [currentStack, setCurrentStack] = useState(-1);
+  const [currentStack, setCurrentStack] = useState();
   const [currentStackReviewMode, setCurrentStackReviewMode] = useState("front");
   const [page, setPage] = useState({
     name: PAGE.TO_INIT,
@@ -63,6 +65,7 @@ function App() {
   if (page.name === PAGE.TO_INIT) {
     setPage_Home();
   }
+
   function setPage_Edit(stackId) {
     const menuItems = [
       {
@@ -76,11 +79,34 @@ function App() {
         label: "delete",
         onClick: () => onDeleteCardsStack(stackId),
       });
+    } else {
+      menuItems.push({
+        label: "import",
+        onClick: () => onImportCardsStack(),
+      });
     }
     setPage(() => ({
       name: PAGE.EDIT_CARDS_STACK,
       menuItems: menuItems,
     }));
+  }
+
+  async function onImportCardsStack() {
+    const data = await uploadFile();
+    if (data) {
+      const cardsStack = CardsStack.fromText(data);
+      setCurrentStack(cardsStack);
+      cardsStackEditor.current.setCardsStack(cardsStack);
+    }
+  }
+
+  function onExportCurrentStack(stackId) {
+    const currentCardsStack = storage.load(stackId);
+    const status = downloadFilePicker(
+      currentCardsStack.toText(),
+      `${currentCardsStack.name}.cards-stack.txt`,
+    );
+    status.revokeURL();
   }
 
   function setPage_View(stackId) {
@@ -98,7 +124,7 @@ function App() {
         { label: "commands", isSeparator: true },
         { label: "shuffle", onClick: onShuffleCards },
         { label: "edit", onClick: () => onOpenEditCardsStack(stackId) },
-        { label: "export", onClick: () => console.log("export:" + stackId) },
+        { label: "export", onClick: () => onExportCurrentStack(stackId) },
       ],
     });
   }

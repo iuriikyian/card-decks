@@ -12,6 +12,9 @@ export default function CardStackEditor({ cardsStack, ref }) {
       getCardsStack() {
         return CardsStack.fromText(text);
       },
+      setCardsStack(cardsStack) {
+        setText(cardsStack ? cardsStack.toText() : "");
+      },
     };
   }, [text]);
 
