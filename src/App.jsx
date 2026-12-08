@@ -50,14 +50,39 @@ function App() {
     console.log("NYI: delete card stack: ", stackId);
   }
 
+  async function onBackup() {
+    const index = storage.get_index();
+    const stacks = Object.entries(index).map(([id, _]) => {
+      return storage.load(id).toText();
+    });
+    const content = stacks.join("\n**\n");
+    await downloadFilePicker(content, "cards-stacks.backup.txt");
+  }
+
+  async function onRestore() {
+    const data = await uploadFile();
+    if (data) {
+      const chunks = data
+        .split(/^\*\*.*$/m) // cut at lines starting with **
+        .map((chunk) => chunk.trim())
+        .filter((chunk) => chunk !== "");
+      chunks.forEach((chunk) => {
+        const cardsStack = CardsStack.fromText(chunk);
+        storage.save(cardsStack);
+      });
+      setCardStacksIndex(storage.get_index());
+    }
+  }
+
   function setPage_Home() {
     setPage(() => ({
       name: PAGE.HOME,
       menuItems: [
         { label: "create", onClick: () => onOpenCreateCardsStack() },
         { label: "help", onClick: () => console.log("Help") },
-        { label: "export", onClick: () => console.log("Export...") },
-        { label: "import", onClick: () => console.log("Import...") },
+        { label: "backup", isSeparator: true },
+        { label: "create backup", onClick: onBackup },
+        { label: "restore from backup", onClick: onRestore },
       ],
     }));
   }
@@ -100,13 +125,12 @@ function App() {
     }
   }
 
-  function onExportCurrentStack(stackId) {
+  async function onExportCurrentStack(stackId) {
     const currentCardsStack = storage.load(stackId);
-    const status = downloadFilePicker(
+    await downloadFilePicker(
       currentCardsStack.toText(),
       `${currentCardsStack.name}.cards-stack.txt`,
     );
-    status.revokeURL();
   }
 
   function setPage_View(stackId) {
