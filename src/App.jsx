@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import "./App.css";
 import AppHeader from "./components/AppHeader";
 import CardStacksList from "./components/CardStacksList";
@@ -9,68 +9,189 @@ import CardsStorage from "./storage/CardsStorage";
 const storage = new CardsStorage("word-card-decks", localStorage);
 storage.update_index();
 
+const PAGE = {
+  TO_INIT: "",
+  HOME: "home",
+  VIEW_CARDS_STACK: "view-cards-stack",
+  EDIT_CARDS_STACK: "edit-cards-stack",
+};
+
 function App() {
   const [cardStacksIndex, setCardStacksIndex] = useState(storage.load_index());
   const [currentStack, setCurrentStack] = useState(-1);
-  const [page, setPage] = useState("home");
+  const [currentStackReviewMode, setCurrentStackReviewMode] = useState("front");
+  const [page, setPage] = useState({
+    name: PAGE.TO_INIT,
+    menuItems: [],
+  });
+  const cardsStackEditor = useRef();
 
   function onOpenCreateCardsStack() {
     setCurrentStack(null);
-    setPage("edit-cards-stack");
+    setPage_Edit();
   }
 
-  function onOpenEditCardsStack(stackId) {
-    const currentCardsStack = storage.load(stackId);
-    setCurrentStack(currentCardsStack);
-    setPage("edit-cards-stack");
+  function onSaveCreatedCardsStack() {
+    const cardsStack = cardsStackEditor.current.getCardsStack();
+    storage.save(cardsStack);
+    setCardStacksIndex(storage.get_index());
+    setPage_Home();
   }
 
   function onOpenCardsStack(stackId) {
     const currentCardsStack = storage.load(stackId);
     setCurrentStack(currentCardsStack);
-    setPage("view-cards-stack");
+    setPage_View(stackId);
   }
 
-  function onSaveCardsStack(cardsStack) {
+  function onDeleteCardsStack(stackId) {
+    console.log("NYI: delete card stack: ", stackId);
+  }
+
+  function setPage_Home() {
+    setPage(() => ({
+      name: PAGE.HOME,
+      menuItems: [
+        { label: "create", onClick: () => onOpenCreateCardsStack() },
+        { label: "help", onClick: () => console.log("Help") },
+        { label: "export", onClick: () => console.log("Export...") },
+        { label: "import", onClick: () => console.log("Import...") },
+      ],
+    }));
+  }
+
+  if (page.name === PAGE.TO_INIT) {
+    setPage_Home();
+  }
+  function setPage_Edit(stackId) {
+    const menuItems = [
+      {
+        label: "save",
+        onClick: () =>
+          stackId ? onSaveEditedCardsStack(stackId) : onSaveCreatedCardsStack(),
+      },
+    ];
+    if (stackId) {
+      menuItems.push({
+        label: "delete",
+        onClick: () => onDeleteCardsStack(stackId),
+      });
+    }
+    setPage(() => ({
+      name: PAGE.EDIT_CARDS_STACK,
+      menuItems: menuItems,
+    }));
+  }
+
+  function setPage_View(stackId) {
+    setPage({
+      name: PAGE.VIEW_CARDS_STACK,
+      menuItems: [
+        { label: "review-mode", isSeparator: true },
+        {
+          label: "front side",
+          checked: true,
+          onClick: () => onSetCardsReviewMode("front"),
+        },
+        { label: "back side", onClick: () => onSetCardsReviewMode("back") },
+        { label: "mixed sides", onClick: () => onSetCardsReviewMode("mixed") },
+        { label: "commands", isSeparator: true },
+        { label: "shuffle", onClick: onShuffleCards },
+        { label: "edit", onClick: () => onOpenEditCardsStack(stackId) },
+        { label: "export", onClick: () => console.log("export:" + stackId) },
+      ],
+    });
+  }
+
+  function onSaveEditedCardsStack(stackId) {
+    const cardsStack = cardsStackEditor.current.getCardsStack();
     console.log(cardsStack);
-    if (currentStack) {
-      // update
-      if (currentStack.id != cardsStack.id) {
-        storage.remove(currentStack.id);
-      }
+    if (currentStack.id != cardsStack.id) {
+      // update id if it is changed
+      storage.remove(currentStack.id);
     }
     storage.save(cardsStack);
     setCardStacksIndex(storage.get_index());
-    setPage("home");
+    setCurrentStack(cardsStack);
+    setPage_View(stackId);
+  }
+
+  function onOpenEditCardsStack(stackId) {
+    const currentCardsStack = storage.load(stackId);
+    setCurrentStack(currentCardsStack);
+    setPage_Edit(stackId);
+  }
+
+  function onShuffleCards() {
+    setCurrentStack((prev) => {
+      const newStack = prev.clone();
+      newStack.shuffleCards();
+      return newStack;
+    });
+  }
+
+  function onSetCardsReviewMode(mode) {
+    setCurrentStackReviewMode(mode);
+    setPage((prev) => {
+      return {
+        ...prev,
+        menuItems: prev.menuItems.map((item) => {
+          if (item.label.startsWith(mode)) {
+            return {
+              ...item,
+              checked: true,
+            };
+          } else {
+            return {
+              ...item,
+              checked: false,
+            };
+          }
+        }),
+      };
+    });
+  }
+
+  function onHeaderBack() {
+    if (page.name === PAGE.VIEW_CARDS_STACK) {
+      return setPage_Home();
+    } else if (page.name === PAGE.EDIT_CARDS_STACK) {
+      if (currentStack) {
+        return setPage_View(currentStack.id);
+      } else {
+        return setPage_Home();
+      }
+    }
   }
 
   return (
     <>
       <AppHeader
-        onCreate={page === "home" ? onOpenCreateCardsStack : undefined}
         onBack={
-          page === "view-cards-stack" || page === "edit-cards-stack"
-            ? () => setPage("home")
+          page.name === PAGE.VIEW_CARDS_STACK ||
+          page.name === PAGE.EDIT_CARDS_STACK
+            ? onHeaderBack
             : undefined
         }
+        menuItems={page.menuItems}
       ></AppHeader>
       <main>
-        {page === "home" && (
+        {page.name === PAGE.HOME && (
           <CardStacksList
             cardStacksIndex={cardStacksIndex}
             onCreateCardsStack={onOpenCreateCardsStack}
-            onEditCardsStack={onOpenEditCardsStack}
             onOpenCardsStack={onOpenCardsStack}
           />
         )}
-        {page === "edit-cards-stack" && (
-          <CardStackEditor
-            cardsStack={currentStack}
-            onSave={onSaveCardsStack}
-          />
+        {page.name === PAGE.EDIT_CARDS_STACK && (
+          <CardStackEditor ref={cardsStackEditor} cardsStack={currentStack} />
         )}
-        {page === "view-cards-stack" && (
-          <CardsStackView cards={currentStack.cards} loop={true} />
+        {page.name === PAGE.VIEW_CARDS_STACK && (
+          <CardsStackView
+            cards={currentStack.cards}
+            loop={true}
+            viewMode={currentStackReviewMode}
+          />
         )}
       </main>
     </>

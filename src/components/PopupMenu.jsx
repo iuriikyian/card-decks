@@ -1,0 +1,90 @@
+import { useEffect, useId, useRef, useState } from "react";
+import "./PopupMenu.css";
+
+export default function PopupMenu({ label = "More options", items = [] }) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef(null);
+  const buttonRef = useRef(null);
+  const menuId = useId(); // React 18+
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (e) => {
+      if (!wrapperRef.current.contains(e.target)) setOpen(false);
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  const handleSelect = (item) => {
+    setOpen(false);
+    item.onClick?.();
+  };
+
+  return (
+    <div ref={wrapperRef} className="popup-menu wrapper">
+      <button
+        className="trigger"
+        ref={buttonRef}
+        type="button"
+        aria-label={label}
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="12" cy="19" r="2" />
+        </svg>
+      </button>
+
+      {open && (
+        <div style={{ marginLeft: "auto" }}>
+          <ul id={menuId} className="menu">
+            {items.map((item) => (
+              <li key={item.label}>
+                {item.isSeparator && (
+                  <div className="separator">
+                    <span className="line" />
+                    <span className="label">{item.label}</span>
+                    <span className="line" />
+                  </div>
+                )}
+                {!item.isSeparator && (
+                  <button
+                    type="button"
+                    className="item"
+                    onClick={() => handleSelect(item)}
+                  >
+                    {item.checked && "[X] "}
+                    {item.label}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}

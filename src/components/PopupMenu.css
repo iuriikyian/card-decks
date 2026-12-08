@@ -1,0 +1,59 @@
+.popup-menu.wrapper {
+  position: relative;
+  display: inline-block;
+}
+.popup-menu .menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  /* left: 0; */
+  right: 0;
+  min-width: 160px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+}
+
+.popup-menu .trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.popup-menu .item {
+  display: block;
+  width: 100%;
+  padding: 2px 12px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.popup-menu .separator {
+  display: flex;
+}
+
+.popup-menu .separator .line {
+  border-top: solid 1px #ccc;
+  margin-top: 10px;
+  flex-grow: 1;
+}
+
+.popup-menu .separator .label {
+  margin: 0 4px;
+}

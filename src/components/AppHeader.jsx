@@ -1,6 +1,7 @@
 import "./AppHeader.css";
+import PopupMenu from "./PopupMenu";
 
-export default function AppHeader({ onCreate, onBack }) {
+export default function AppHeader({ onBack, menuItems }) {
   return (
     <header className="app-header">
       {onBack && (
@@ -9,11 +10,7 @@ export default function AppHeader({ onCreate, onBack }) {
         </button>
       )}
       <h1>Word Cards</h1>
-      {onCreate && (
-        <button className="button-add" onClick={onCreate}>
-          +
-        </button>
-      )}
+      {menuItems && <PopupMenu items={menuItems}></PopupMenu>}
     </header>
   );
 }

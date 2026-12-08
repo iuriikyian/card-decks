@@ -24,6 +24,19 @@ export default class CardsStack {
     }
     return lines.join("\n");
   }
+  clone() {
+    return new CardsStack(this.id, this.name, this.cards);
+  }
+  shuffleCards() {
+    const result = [...this.cards]; // copy, so the original isn't changed
+
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1)); // 0 <= j <= i
+      [result[i], result[j]] = [result[j], result[i]]; // swap
+    }
+
+    this.cards = result;
+  }
 }
 
 function create_uuid() {

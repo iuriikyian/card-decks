@@ -12,8 +12,12 @@
   margin-block-start: 0;
   margin: 4px;
 }
-.card-stacks-list .cards-stack li {
-  padding: 2px;
+.card-stacks-list .cards-stack {
+  padding: 3px;
+  margin: 3px;
+  border: solid 1px #aaa;
+  border-radius: 4px;
+  cursor: pointer;
 }
 .card-stacks-list .cards-stack span {
   flex-grow: 1;

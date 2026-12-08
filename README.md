@@ -22,7 +22,11 @@ If you are developing a production application, we recommend using TypeScript wi
 - [ ] Sample words stacks import selection dialog
 - [ ] Help page
 - [ ] Common css styles
-- [ ] Cards review modes
+- [x] Cards review modes
 - [ ] Card selection option
 - [ ] Cards moving between decks
 - [ ] Decks deletions (card deleted with decks)
+- [ ] Deck export/import
+- [ ] Backup / Restore
+- [ ] Fetching decks from public github
+- [x] Menu-based commands

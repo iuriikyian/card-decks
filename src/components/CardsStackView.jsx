@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import "./CardsStackView.css";
-import ReviewModeSelector from "./ReviewModeSelector";
 
 /**
  * CardsStackView
@@ -52,6 +51,7 @@ export default function CardsStackView({
   cards = [],
   loop = false,
   keyboard = true,
+  viewMode = "front",
 }) {
   const count = Array.isArray(cards) ? cards.length : 0;
 
@@ -139,7 +139,16 @@ export default function CardsStackView({
       if (next !== null) {
         setIndex(next);
       }
-      setFlipped(false); // new card always starts on its front side
+
+      // next card side selection
+      let isNextCardFlipped = false;
+      if (viewMode === "back") {
+        isNextCardFlipped = true;
+      } else if (viewMode === "mixed") {
+        isNextCardFlipped = Math.random() - 0.5 >= 0;
+      }
+      setFlipped(isNextCardFlipped);
+
       setSlide((s) => ({ ...s, phase: "in" }));
     } else if (slide.phase === "in") {
       setSlide({ phase: "idle", dir: null });
@@ -155,7 +164,6 @@ export default function CardsStackView({
 
   return (
     <div className="cards-stack-view">
-      <ReviewModeSelector reviewModeValue="front" />
       <div className="cards-stack-view__stage">
         <div
           className={`cards-stack-view__slider ${slideClass}`}

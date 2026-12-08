@@ -1,33 +1,25 @@
-import { useState } from "react";
-import { CARD_STACKS } from "../utils/card_stacks";
-import CardsStack from "../utils/CardsStack.js";
+import { useState, useRef, useImperativeHandle } from "react";
 import "./CardStackEditor.css";
+import CardsStack from "../utils/CardsStack";
 
-export default function CardStackEditor({ onSave, cardsStack }) {
+export default function CardStackEditor({ cardsStack, ref }) {
+  console.log("CardStackEditor render");
   const [text, setText] = useState(cardsStack ? cardsStack.toText() : "");
+  const textarea = useRef();
 
-  function onSaveCardsStack() {
-    onSave(CardsStack.fromText(text));
-  }
-
-  function onImport() {
-    // TODO: select set to import
-    setText(CARD_STACKS[0].toText());
-  }
+  useImperativeHandle(ref, () => {
+    return {
+      getCardsStack() {
+        return CardsStack.fromText(text);
+      },
+    };
+  }, [text]);
 
   return (
     <section className="card-stack-editor">
-      <header>
-        <h2>New cards stack</h2>
-        <div className="commands">
-          <button onClick={onImport}>Import</button>
-          <button onClick={onSaveCardsStack}>
-            {cardsStack ? "Save" : "Create"}
-          </button>
-        </div>
-      </header>
       <div className="content">
         <textarea
+          ref={textarea}
           value={text}
           onChange={(evt) => setText(evt.target.value)}
         ></textarea>

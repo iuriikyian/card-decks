@@ -4,7 +4,6 @@ export default function CardStacksList({
   cardStacksIndex,
   onCreateCardsStack,
   onOpenCardsStack,
-  onEditCardsStack,
 }) {
   const hasStacks = cardStacksIndex && Object.keys(cardStacksIndex).length > 0;
   return (
@@ -14,12 +13,14 @@ export default function CardStacksList({
           <ul>
             {Object.entries(cardStacksIndex).map(([id, item]) => {
               return (
-                <li key={id} className="cards-stack">
+                <li
+                  key={id}
+                  className="cards-stack"
+                  onClick={() => onOpenCardsStack(id)}
+                >
                   <span>
                     {item.name}({item.size})
                   </span>
-                  <button onClick={() => onOpenCardsStack(id)}>open</button>
-                  <button onClick={() => onEditCardsStack(id)}>edit</button>
                 </li>
               );
             })}
