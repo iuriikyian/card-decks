@@ -20,13 +20,13 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Sample word stacks as text
 - [x] Prompt word stacks as text
 - [ ] Sample words stacks import selection dialog
-- [ ] Help page
+- [x] Help page
 - [ ] Common css styles
 - [x] Cards review modes
 - [ ] Card selection option
 - [ ] Cards moving between decks
 - [ ] Decks deletions (card deleted with decks)
-- [ ] Deck export/import
-- [ ] Backup / Restore
+- [x] Deck export/import
+- [x] Backup / Restore
 - [ ] Fetching decks from public github
 - [x] Menu-based commands
