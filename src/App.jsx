@@ -7,6 +7,7 @@ import CardsStackView from "./components/CardsStackView";
 import CardsStorage from "./storage/CardsStorage";
 import { downloadFilePicker, uploadFile } from "./utils/FileUtils";
 import CardsStack from "./utils/CardsStack";
+import HelpPage from "./components/HelpPage";
 
 const storage = new CardsStorage("word-card-decks", localStorage);
 storage.update_index();
@@ -16,6 +17,7 @@ const PAGE = {
   HOME: "home",
   VIEW_CARDS_STACK: "view-cards-stack",
   EDIT_CARDS_STACK: "edit-cards-stack",
+  HELP: "help",
 };
 
 function App() {
@@ -79,11 +81,18 @@ function App() {
       name: PAGE.HOME,
       menuItems: [
         { label: "create", onClick: () => onOpenCreateCardsStack() },
-        { label: "help", onClick: () => console.log("Help") },
+        { label: "help", onClick: setPage_Help },
         { label: "backup", isSeparator: true },
         { label: "create backup", onClick: onBackup },
         { label: "restore from backup", onClick: onRestore },
       ],
+    }));
+  }
+
+  function setPage_Help() {
+    setPage(() => ({
+      name: PAGE.HELP,
+      menuItems: [],
     }));
   }
 
@@ -203,7 +212,7 @@ function App() {
   }
 
   function onHeaderBack() {
-    if (page.name === PAGE.VIEW_CARDS_STACK) {
+    if (page.name === PAGE.VIEW_CARDS_STACK || page.name === PAGE.HELP) {
       return setPage_Home();
     } else if (page.name === PAGE.EDIT_CARDS_STACK) {
       if (currentStack) {
@@ -219,7 +228,8 @@ function App() {
       <AppHeader
         onBack={
           page.name === PAGE.VIEW_CARDS_STACK ||
-          page.name === PAGE.EDIT_CARDS_STACK
+          page.name === PAGE.EDIT_CARDS_STACK ||
+          page.name === PAGE.HELP
             ? onHeaderBack
             : undefined
         }
@@ -243,6 +253,7 @@ function App() {
             viewMode={currentStackReviewMode}
           />
         )}
+        {page.name === PAGE.HELP && <HelpPage />}
       </main>
     </>
   );
