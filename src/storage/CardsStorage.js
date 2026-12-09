@@ -79,7 +79,7 @@ export default class CardsStorage {
     // remove entry
     const key = `${KEY_PREFIX}${cardsStackId}`;
     try {
-      this.storage.remove(key);
+      this.storage.removeItem(key);
     } catch {
       // ignore
     }
