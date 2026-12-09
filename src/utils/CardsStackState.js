@@ -15,8 +15,12 @@ export default class CardsStackState {
       reviewMode: this.reviewMode,
     });
   }
-  clone() {
-    return CardsStackState.fromJSON(this.toJSON());
+  clone(resetSelection = false) {
+    const res = CardsStackState.fromJSON(this.toJSON());
+    if (resetSelection) {
+      res.selectedSet = new Set();
+    }
+    return res;
   }
 
   selected(cardSides) {

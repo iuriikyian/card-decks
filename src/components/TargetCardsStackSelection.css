@@ -1,0 +1,17 @@
+.target-selection {
+  width: 100%;
+}
+.target-selection header {
+  text-align: center;
+  padding: 10px;
+}
+
+.modal-move-confirm {
+  text-align: center;
+}
+.modal-move-confirm form {
+  width: 300px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}

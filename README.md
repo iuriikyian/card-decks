@@ -25,9 +25,10 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Cards review modes
 - [x] Card selection option
 - [x] Saving selection and view state
-- [ ] Cards moving between decks
+- [x] Cards moving between decks
 - [x] Decks deletions (card deleted with decks)
 - [x] Deck export/import
 - [x] Backup / Restore
 - [ ] Fetching decks from public github
 - [x] Menu-based commands
+- [ ] Show cards stack name in cards view mode

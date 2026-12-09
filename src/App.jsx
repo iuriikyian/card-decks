@@ -8,6 +8,7 @@ import CardsStorage from "./storage/CardsStorage";
 import { downloadFilePicker, uploadFile } from "./utils/FileUtils";
 import CardsStack from "./utils/CardsStack";
 import HelpPage from "./components/HelpPage";
+import TargetCardsStackSelection from "./components/TargetCardsStackSelection";
 
 const storage = new CardsStorage("word-card-decks", localStorage);
 storage.update_index();
@@ -18,6 +19,7 @@ const PAGE = {
   VIEW_CARDS_STACK: "view-cards-stack",
   EDIT_CARDS_STACK: "edit-cards-stack",
   HELP: "help",
+  SELECT_CARDS_STACK: "select-cards-stack",
 };
 
 function App() {
@@ -94,6 +96,40 @@ function App() {
     }));
   }
 
+  function setPage_Select() {
+    setPage(() => ({
+      name: PAGE.SELECT_CARDS_STACK,
+      menuItems: undefined,
+    }));
+  }
+
+  function onTargetCardsStackSelected(targetStackId) {
+    console.log("target: ", targetStackId);
+    setCurrentStack((prev) => {
+      const targetCardsStack = storage.load(targetStackId);
+      const sourceCards = [];
+      prev.cards.forEach((card) => {
+        if (currentStackState.selected(card)) {
+          targetCardsStack.cards.push(card);
+        } else {
+          sourceCards.push(card);
+        }
+      });
+      storage.save(targetCardsStack);
+      const newStack = prev.clone();
+      newStack.cards = sourceCards;
+      storage.save(newStack);
+      return newStack;
+    });
+    setCurrentStackState((prev) => {
+      const newState = prev.clone(true);
+      storage.save_state(targetStackId, newState);
+      return newState;
+    });
+    setCardStacksIndex(storage.get_index());
+    setPage_View(currentStack.id, currentStackState.reviewMode);
+  }
+
   function setPage_Help() {
     setPage(() => ({
       name: PAGE.HELP,
@@ -147,10 +183,6 @@ function App() {
     );
   }
 
-  function onMoveSelectedCards(fromStackId) {
-    console.log("NYI: move selected cards from stack: ", fromStackId);
-  }
-
   function setPage_View(stackId, reviewMode) {
     // const mode = currentStackState.reviewMode;
     setPage({
@@ -177,7 +209,7 @@ function App() {
         { label: "edit", onClick: () => onOpenEditCardsStack(stackId) },
         {
           label: "move selected",
-          onClick: () => onMoveSelectedCards(stackId),
+          onClick: setPage_Select,
         },
         { label: "export", onClick: () => onExportCurrentStack(stackId) },
       ],
@@ -253,6 +285,8 @@ function App() {
     if (page.name === PAGE.VIEW_CARDS_STACK) {
       storage.save_state(currentStack.id, currentStackState);
       return setPage_Home();
+    } else if (page.name == PAGE.SELECT_CARDS_STACK) {
+      return setPage_View(currentStack.id, currentStackState.reviewMode);
     } else if (page.name === PAGE.HELP) {
       return setPage_Home();
     } else if (page.name === PAGE.EDIT_CARDS_STACK) {
@@ -270,6 +304,7 @@ function App() {
         onBack={
           page.name === PAGE.VIEW_CARDS_STACK ||
           page.name === PAGE.EDIT_CARDS_STACK ||
+          page.name === PAGE.SELECT_CARDS_STACK ||
           page.name === PAGE.HELP
             ? onHeaderBack
             : undefined
@@ -298,6 +333,14 @@ function App() {
             onChangedSelection={onCardSelectionChanged}
             onChangedViewMode={onViewModeChanged}
             stackState={currentStackState}
+          />
+        )}
+        {page.name == PAGE.SELECT_CARDS_STACK && (
+          <TargetCardsStackSelection
+            cardStacksIndex={cardStacksIndex}
+            sourceStackId={currentStack.id}
+            cardsCount="TBD"
+            onSelected={onTargetCardsStackSelected}
           />
         )}
         {page.name === PAGE.HELP && <HelpPage />}
