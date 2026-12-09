@@ -23,7 +23,7 @@ const PAGE = {
 function App() {
   const [cardStacksIndex, setCardStacksIndex] = useState(storage.load_index());
   const [currentStack, setCurrentStack] = useState();
-  const [currentStackReviewMode, setCurrentStackReviewMode] = useState("front");
+  const [currentStackState, setCurrentStackState] = useState();
   const [page, setPage] = useState({
     name: PAGE.TO_INIT,
     menuItems: [],
@@ -45,7 +45,9 @@ function App() {
   function onOpenCardsStack(stackId) {
     const currentCardsStack = storage.load(stackId);
     setCurrentStack(currentCardsStack);
-    setPage_View(stackId);
+    const currentCardsStackState = storage.load_state(stackId);
+    setCurrentStackState(currentCardsStackState);
+    setPage_View(stackId, currentCardsStackState.reviewMode);
   }
 
   function onDeleteCardsStack() {
@@ -145,21 +147,38 @@ function App() {
     );
   }
 
-  function setPage_View(stackId) {
+  function onMoveSelectedCards(fromStackId) {
+    console.log("NYI: move selected cards from stack: ", fromStackId);
+  }
+
+  function setPage_View(stackId, reviewMode) {
+    // const mode = currentStackState.reviewMode;
     setPage({
       name: PAGE.VIEW_CARDS_STACK,
       menuItems: [
         { label: "review-mode", isSeparator: true },
         {
           label: "front side",
-          checked: true,
+          checked: reviewMode === "front",
           onClick: () => onSetCardsReviewMode("front"),
         },
-        { label: "back side", onClick: () => onSetCardsReviewMode("back") },
-        { label: "mixed sides", onClick: () => onSetCardsReviewMode("mixed") },
+        {
+          label: "back side",
+          checked: reviewMode === "back",
+          onClick: () => onSetCardsReviewMode("back"),
+        },
+        {
+          label: "mixed sides",
+          checked: reviewMode == "mixed",
+          onClick: () => onSetCardsReviewMode("mixed"),
+        },
         { label: "commands", isSeparator: true },
         { label: "shuffle", onClick: onShuffleCards },
         { label: "edit", onClick: () => onOpenEditCardsStack(stackId) },
+        {
+          label: "move selected",
+          onClick: () => onMoveSelectedCards(stackId),
+        },
         { label: "export", onClick: () => onExportCurrentStack(stackId) },
       ],
     });
@@ -175,7 +194,7 @@ function App() {
     storage.save(cardsStack);
     setCardStacksIndex(storage.get_index());
     setCurrentStack(cardsStack);
-    setPage_View(stackId);
+    setPage_View(stackId, currentStackState.reviewMode);
   }
 
   function onOpenEditCardsStack(stackId) {
@@ -192,13 +211,13 @@ function App() {
     });
   }
 
-  function onSetCardsReviewMode(mode) {
-    setCurrentStackReviewMode(mode);
+  function onSetCardsReviewMode(viewMode) {
+    onViewModeChanged(viewMode);
     setPage((prev) => {
       return {
         ...prev,
         menuItems: prev.menuItems.map((item) => {
-          if (item.label.startsWith(mode)) {
+          if (item.label.startsWith(viewMode)) {
             return {
               ...item,
               checked: true,
@@ -214,12 +233,31 @@ function App() {
     });
   }
 
+  function onCardSelectionChanged(cardSides) {
+    setCurrentStackState((prev) => {
+      const state = prev.clone();
+      state.setSelected(cardSides, !prev.selected(cardSides));
+      return state;
+    });
+  }
+
+  function onViewModeChanged(viewMode) {
+    setCurrentStackState((prev) => {
+      const state = prev.clone();
+      state.reviewMode = viewMode;
+      return state;
+    });
+  }
+
   function onHeaderBack() {
-    if (page.name === PAGE.VIEW_CARDS_STACK || page.name === PAGE.HELP) {
+    if (page.name === PAGE.VIEW_CARDS_STACK) {
+      storage.save_state(currentStack.id, currentStackState);
+      return setPage_Home();
+    } else if (page.name === PAGE.HELP) {
       return setPage_Home();
     } else if (page.name === PAGE.EDIT_CARDS_STACK) {
       if (currentStack) {
-        return setPage_View(currentStack.id);
+        return setPage_View(currentStack.id, currentStackState.reviewMode);
       } else {
         return setPage_Home();
       }
@@ -257,7 +295,9 @@ function App() {
           <CardsStackView
             cards={currentStack.cards}
             loop={true}
-            viewMode={currentStackReviewMode}
+            onChangedSelection={onCardSelectionChanged}
+            onChangedViewMode={onViewModeChanged}
+            stackState={currentStackState}
           />
         )}
         {page.name === PAGE.HELP && <HelpPage />}

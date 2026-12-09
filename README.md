@@ -23,9 +23,10 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Help page
 - [ ] Common css styles
 - [x] Cards review modes
-- [ ] Card selection option
+- [x] Card selection option
+- [x] Saving selection and view state
 - [ ] Cards moving between decks
-- [ ] Decks deletions (card deleted with decks)
+- [x] Decks deletions (card deleted with decks)
 - [x] Deck export/import
 - [x] Backup / Restore
 - [ ] Fetching decks from public github

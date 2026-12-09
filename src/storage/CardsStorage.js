@@ -1,6 +1,8 @@
 import CardsStack from "../utils/CardsStack";
+import CardsStackState from "../utils/CardsStackState";
 
 const KEY_PREFIX = "cards-";
+const KEY_STATE_PREFIX = "c-state-";
 const INDEX_KEY = `${KEY_PREFIX}index`;
 
 export default class CardsStorage {
@@ -101,5 +103,29 @@ export default class CardsStorage {
       }
     }
     return undefined;
+  }
+  load_state(cardsStackId) {
+    const key = `${KEY_STATE_PREFIX}${cardsStackId}`;
+    const data = this.storage.getItem(key);
+    if (data) {
+      try {
+        return CardsStackState.fromJSON(data);
+      } catch {
+        // ignore
+      }
+    }
+    return new CardsStackState(new Set());
+  }
+  save_state(cardsStackId, cardsStackState) {
+    const key = `${KEY_STATE_PREFIX}${cardsStackId}`;
+    this.storage.setItem(key, cardsStackState.toJSON());
+  }
+  remove_state(cardsStackId) {
+    const key = `${KEY_STATE_PREFIX}${cardsStackId}`;
+    try {
+      this.storage.removeItem(key);
+    } catch {
+      // ignore
+    }
   }
 }

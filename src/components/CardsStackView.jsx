@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./CardsStackView.css";
+import { CheckboxIcon } from "./CheckboxIcon";
 
 /**
  * CardsStackView
@@ -48,15 +49,16 @@ function isTypingTarget(el) {
 }
 
 export default function CardsStackView({
+  onChangedSelection,
+  stackState,
   cards = [],
   loop = false,
   keyboard = true,
-  viewMode = "front",
 }) {
   const count = Array.isArray(cards) ? cards.length : 0;
 
   const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(false);
+  const [flipped, setFlipped] = useState(stackState.reviewMode === "back");
   // phase: "idle" | "out" (current card leaving) | "in" (new card arriving)
   const [slide, setSlide] = useState({ phase: "idle", dir: null });
 
@@ -113,9 +115,19 @@ export default function CardsStackView({
     );
   }
 
-  const [frontLines, backLines] = cards[current] ?? [[], []];
+  const currentCards = cards[current] ?? [[], []];
+  const [frontLines, backLines] = currentCards;
   const canPrev = getTargetIndex(current, "prev", count, loop) !== null;
   const canNext = getTargetIndex(current, "next", count, loop) !== null;
+  const isSelected = stackState.selected(currentCards);
+
+  function onToggleCardSelection(evt) {
+    evt.preventDefault();
+    evt.stopPropagation();
+    if (onChangedSelection) {
+      onChangedSelection(currentCards);
+    }
+  }
 
   const go = (dir) => {
     if (busy || getTargetIndex(current, dir, count, loop) === null) {
@@ -142,9 +154,9 @@ export default function CardsStackView({
 
       // next card side selection
       let isNextCardFlipped = false;
-      if (viewMode === "back") {
+      if (stackState.reviewMode === "back") {
         isNextCardFlipped = true;
-      } else if (viewMode === "mixed") {
+      } else if (stackState.reviewMode === "mixed") {
         isNextCardFlipped = Math.random() - 0.5 >= 0;
       }
       setFlipped(isNextCardFlipped);
@@ -193,6 +205,9 @@ export default function CardsStackView({
                 className="flip-card__face flip-card__face--front"
                 aria-hidden={flipped}
               >
+                <div onClick={onToggleCardSelection}>
+                  <CheckboxIcon checked={isSelected} />
+                </div>
                 <div className="flip-card__content">
                   <Side lines={frontLines} />
                 </div>
@@ -201,6 +216,9 @@ export default function CardsStackView({
                 className="flip-card__face flip-card__face--back"
                 aria-hidden={!flipped}
               >
+                <div onClick={onToggleCardSelection}>
+                  <CheckboxIcon checked={isSelected} />
+                </div>
                 <div className="flip-card__content">
                   <Side lines={backLines} />
                 </div>
