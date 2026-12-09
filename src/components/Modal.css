@@ -1,0 +1,27 @@
+.modal {
+  --back-color: #fafaff;
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: var(--back-color);
+  text-align: center;
+}
+
+.modal[open] {
+  animation: slide-in-from-top 0.35s ease-out;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+@keyframes slide-in-from-top {
+  0% {
+    transform: translateY(-15%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

@@ -48,14 +48,17 @@ function App() {
     setPage_View(stackId);
   }
 
-  function onDeleteCardsStack(stackId) {
-    console.log("NYI: delete card stack: ", stackId);
+  function onDeleteCardsStack() {
+    const stackId = currentStack.id;
+    storage.remove(stackId);
+    setCardStacksIndex(storage.get_index());
+    setPage_Home();
   }
 
   async function onBackup() {
     const index = storage.get_index();
-    const stacks = Object.entries(index).map(([id, _]) => {
-      return storage.load(id).toText();
+    const stacks = Object.keys(index).map((stackId) => {
+      return storage.load(stackId).toText();
     });
     const content = stacks.join("\n**\n");
     await downloadFilePicker(content, "cards-stacks.backup.txt");
@@ -92,7 +95,7 @@ function App() {
   function setPage_Help() {
     setPage(() => ({
       name: PAGE.HELP,
-      menuItems: [],
+      menuItems: undefined,
     }));
   }
 
@@ -111,7 +114,7 @@ function App() {
     if (stackId) {
       menuItems.push({
         label: "delete",
-        onClick: () => onDeleteCardsStack(stackId),
+        onClick: () => cardsStackEditor.current.confirmDeletion(),
       });
     } else {
       menuItems.push({
@@ -244,7 +247,11 @@ function App() {
           />
         )}
         {page.name === PAGE.EDIT_CARDS_STACK && (
-          <CardStackEditor ref={cardsStackEditor} cardsStack={currentStack} />
+          <CardStackEditor
+            ref={cardsStackEditor}
+            cardsStack={currentStack}
+            onDelete={onDeleteCardsStack}
+          />
         )}
         {page.name === PAGE.VIEW_CARDS_STACK && (
           <CardsStackView

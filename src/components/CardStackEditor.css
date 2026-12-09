@@ -38,3 +38,13 @@
   flex-grow: 1;
   margin: 4px;
 }
+
+.modal-delete {
+  text-align: center;
+}
+.modal-delete form {
+  width: 300px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
