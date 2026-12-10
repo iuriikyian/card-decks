@@ -1,11 +1,11 @@
-import CardsStack from "../utils/CardsStack";
-import CardsStackState from "../utils/CardsStackState";
+import Deck from "../utils/Deck";
+import DeckState from "../utils/DeckState";
 
 const KEY_PREFIX = "cards-";
 const KEY_STATE_PREFIX = "c-state-";
 const INDEX_KEY = `${KEY_PREFIX}index`;
 
-export default class CardsStorage {
+export default class DecksStorage {
   constructor(storageKey, storage = localStorage) {
     this.storage = storage;
     this.storageKey = storageKey;
@@ -65,21 +65,21 @@ export default class CardsStorage {
     }
     this.save_index();
   }
-  save(cardsStack) {
+  save(deck) {
     // save cards stack
-    const key = `${KEY_PREFIX}${cardsStack.id}`;
-    this.storage.setItem(key, cardsStack.toText());
+    const key = `${KEY_PREFIX}${deck.id}`;
+    this.storage.setItem(key, deck.toText());
     // update index
     const index = this.get_index();
-    index[cardsStack.id] = {
-      name: cardsStack.name,
-      size: cardsStack.cards.length,
+    index[deck.id] = {
+      name: deck.name,
+      size: deck.cards.length,
     };
     this.save_index();
   }
-  remove(cardsStackId) {
+  remove(deckId) {
     // remove entry
-    const key = `${KEY_PREFIX}${cardsStackId}`;
+    const key = `${KEY_PREFIX}${deckId}`;
     try {
       this.storage.removeItem(key);
     } catch {
@@ -87,41 +87,41 @@ export default class CardsStorage {
     }
     // update index
     const index = this.get_index();
-    if (index[cardsStackId]) {
-      delete index[cardsStackId];
+    if (index[deckId]) {
+      delete index[deckId];
       this.save_index();
     }
   }
-  load(cardsStackId) {
-    const key = `${KEY_PREFIX}${cardsStackId}`;
+  load(deckId) {
+    const key = `${KEY_PREFIX}${deckId}`;
     const data = this.storage.getItem(key);
     if (data) {
       try {
-        return CardsStack.fromText(data);
+        return Deck.fromText(data);
       } catch {
         // ignore
       }
     }
     return undefined;
   }
-  load_state(cardsStackId) {
-    const key = `${KEY_STATE_PREFIX}${cardsStackId}`;
+  load_state(deckId) {
+    const key = `${KEY_STATE_PREFIX}${deckId}`;
     const data = this.storage.getItem(key);
     if (data) {
       try {
-        return CardsStackState.fromJSON(data);
+        return DeckState.fromJSON(data);
       } catch {
         // ignore
       }
     }
-    return new CardsStackState(new Set());
+    return new DeckState(new Set());
   }
-  save_state(cardsStackId, cardsStackState) {
-    const key = `${KEY_STATE_PREFIX}${cardsStackId}`;
-    this.storage.setItem(key, cardsStackState.toJSON());
+  save_state(deckId, deckState) {
+    const key = `${KEY_STATE_PREFIX}${deckId}`;
+    this.storage.setItem(key, deckState.toJSON());
   }
-  remove_state(cardsStackId) {
-    const key = `${KEY_STATE_PREFIX}${cardsStackId}`;
+  remove_state(deckId) {
+    const key = `${KEY_STATE_PREFIX}${deckId}`;
     try {
       this.storage.removeItem(key);
     } catch {

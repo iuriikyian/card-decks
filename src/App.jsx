@@ -1,70 +1,69 @@
 import { useState, useRef } from "react";
 import "./App.css";
 import AppHeader from "./components/AppHeader";
-import CardStacksList from "./components/CardStacksList";
-import CardStackEditor from "./components/CardStackEditor";
-import CardsStackView from "./components/CardsStackView";
-import CardsStorage from "./storage/CardsStorage";
+import DeckEditorPage from "./components/DeckEditorPage";
+import DeckViewPage from "./components/DeckViewPage";
+import DecksStorage from "./storage/DecksStorage";
 import { downloadFilePicker, uploadFile } from "./utils/FileUtils";
-import CardsStack from "./utils/CardsStack";
+import Deck from "./utils/Deck";
 import HelpPage from "./components/HelpPage";
-import TargetCardsStackSelection from "./components/TargetCardsStackSelection";
+import TargetDeckSelectionPage from "./components/TargetDeckSelectionPage";
+import DecksListPage from "./components/DecksListPage";
 
-const storage = new CardsStorage("word-card-decks", localStorage);
+const storage = new DecksStorage("word-card-decks", localStorage);
 storage.update_index();
 
 const PAGE = {
   TO_INIT: "",
   HOME: "home",
-  VIEW_CARDS_STACK: "view-cards-stack",
-  EDIT_CARDS_STACK: "edit-cards-stack",
+  VIEW_DECK: "view-deck",
+  EDIT_DECK: "edit-deck",
   HELP: "help",
-  SELECT_CARDS_STACK: "select-cards-stack",
+  SELECT_DECK: "select-deck",
 };
 
 function App() {
-  const [cardStacksIndex, setCardStacksIndex] = useState(storage.load_index());
-  const [currentStack, setCurrentStack] = useState();
-  const [currentStackState, setCurrentStackState] = useState();
+  const [decksIndex, setDecksIndex] = useState(storage.load_index());
+  const [currentDeck, setCurrentDeck] = useState();
+  const [currentDeckState, setCurrentDeckState] = useState();
   const [page, setPage] = useState({
     name: PAGE.TO_INIT,
     menuItems: [],
   });
-  const cardsStackEditor = useRef();
+  const deckEditorPage = useRef();
 
-  function onOpenCreateCardsStack() {
-    setCurrentStack(null);
+  function onOpenCreateDeck() {
+    setCurrentDeck(null);
     setPage_Edit();
   }
 
-  function onSaveCreatedCardsStack() {
-    const cardsStack = cardsStackEditor.current.getCardsStack();
-    storage.save(cardsStack);
-    setCardStacksIndex(storage.get_index());
+  function onSaveCreatedDeck() {
+    const deck = deckEditorPage.current.getDeck();
+    storage.save(deck);
+    setDecksIndex(storage.get_index());
     setPage_Home();
   }
 
-  function onOpenCardsStack(stackId) {
-    const currentCardsStack = storage.load(stackId);
-    setCurrentStack(currentCardsStack);
-    const currentCardsStackState = storage.load_state(stackId);
-    setCurrentStackState(currentCardsStackState);
-    setPage_View(stackId, currentCardsStackState.reviewMode);
+  function onOpenDeck(deckId) {
+    const currentDeck = storage.load(deckId);
+    setCurrentDeck(currentDeck);
+    const currentDeckState = storage.load_state(deckId);
+    setCurrentDeckState(currentDeckState);
+    setPage_View(deckId, currentDeckState.reviewMode);
   }
 
-  function onDeleteCardsStack() {
-    const stackId = currentStack.id;
-    storage.remove(stackId);
-    setCardStacksIndex(storage.get_index());
+  function onDeleteDeck() {
+    storage.remove(currentDeck.id);
+    setDecksIndex(storage.get_index());
     setPage_Home();
   }
 
   async function onBackup() {
     const index = storage.get_index();
-    const stacks = Object.keys(index).map((stackId) => {
-      return storage.load(stackId).toText();
+    const decks = Object.keys(index).map((deckId) => {
+      return storage.load(deckId).toText();
     });
-    const content = stacks.join("\n**\n");
+    const content = decks.join("\n**\n");
     await downloadFilePicker(content, "cards-stacks.backup.txt");
   }
 
@@ -76,10 +75,10 @@ function App() {
         .map((chunk) => chunk.trim())
         .filter((chunk) => chunk !== "");
       chunks.forEach((chunk) => {
-        const cardsStack = CardsStack.fromText(chunk);
-        storage.save(cardsStack);
+        const deck = Deck.fromText(chunk);
+        storage.save(deck);
       });
-      setCardStacksIndex(storage.get_index());
+      setDecksIndex(storage.get_index());
     }
   }
 
@@ -87,7 +86,7 @@ function App() {
     setPage(() => ({
       name: PAGE.HOME,
       menuItems: [
-        { label: "create", onClick: () => onOpenCreateCardsStack() },
+        { label: "create", onClick: () => onOpenCreateDeck() },
         { label: "help", onClick: setPage_Help },
         { label: "backup", isSeparator: true },
         { label: "create backup", onClick: onBackup },
@@ -98,36 +97,36 @@ function App() {
 
   function setPage_Select() {
     setPage(() => ({
-      name: PAGE.SELECT_CARDS_STACK,
+      name: PAGE.SELECT_DECK,
       menuItems: undefined,
     }));
   }
 
-  function onTargetCardsStackSelected(targetStackId) {
-    console.log("target: ", targetStackId);
-    setCurrentStack((prev) => {
-      const targetCardsStack = storage.load(targetStackId);
+  function onTargetDeckSelected(targetDeckId) {
+    console.log("target: ", targetDeckId);
+    setCurrentDeck((prev) => {
+      const targetDeck = storage.load(targetDeckId);
       const sourceCards = [];
       prev.cards.forEach((card) => {
-        if (currentStackState.selected(card)) {
-          targetCardsStack.cards.push(card);
+        if (currentDeckState.selected(card)) {
+          targetDeck.cards.push(card);
         } else {
           sourceCards.push(card);
         }
       });
-      storage.save(targetCardsStack);
-      const newStack = prev.clone();
-      newStack.cards = sourceCards;
-      storage.save(newStack);
-      return newStack;
+      storage.save(targetDeck);
+      const newDeck = prev.clone();
+      newDeck.cards = sourceCards;
+      storage.save(newDeck);
+      return newDeck;
     });
-    setCurrentStackState((prev) => {
+    setCurrentDeckState((prev) => {
       const newState = prev.clone(true);
-      storage.save_state(targetStackId, newState);
+      storage.save_state(targetDeckId, newState);
       return newState;
     });
-    setCardStacksIndex(storage.get_index());
-    setPage_View(currentStack.id, currentStackState.reviewMode);
+    setDecksIndex(storage.get_index());
+    setPage_View(currentDeck.id, currentDeckState.reviewMode);
   }
 
   function setPage_Help() {
@@ -146,13 +145,13 @@ function App() {
       {
         label: "save",
         onClick: () =>
-          stackId ? onSaveEditedCardsStack(stackId) : onSaveCreatedCardsStack(),
+          stackId ? onSaveEditedDeck(stackId) : onSaveCreatedDeck(),
       },
     ];
     if (stackId) {
       menuItems.push({
         label: "delete",
-        onClick: () => cardsStackEditor.current.confirmDeletion(),
+        onClick: () => deckEditorPage.current.confirmDeletion(),
       });
     } else {
       menuItems.push({
@@ -161,7 +160,7 @@ function App() {
       });
     }
     setPage(() => ({
-      name: PAGE.EDIT_CARDS_STACK,
+      name: PAGE.EDIT_DECK,
       menuItems: menuItems,
     }));
   }
@@ -169,9 +168,9 @@ function App() {
   async function onImportCardsStack() {
     const data = await uploadFile();
     if (data) {
-      const cardsStack = CardsStack.fromText(data);
-      setCurrentStack(cardsStack);
-      cardsStackEditor.current.setCardsStack(cardsStack);
+      const deck = Deck.fromText(data);
+      setCurrentDeck(deck);
+      deckEditorPage.current.setDeck(deck);
     }
   }
 
@@ -186,7 +185,7 @@ function App() {
   function setPage_View(stackId, reviewMode) {
     // const mode = currentStackState.reviewMode;
     setPage({
-      name: PAGE.VIEW_CARDS_STACK,
+      name: PAGE.VIEW_DECK,
       menuItems: [
         { label: "review-mode", isSeparator: true },
         {
@@ -206,7 +205,7 @@ function App() {
         },
         { label: "commands", isSeparator: true },
         { label: "shuffle", onClick: onShuffleCards },
-        { label: "edit", onClick: () => onOpenEditCardsStack(stackId) },
+        { label: "edit", onClick: () => onOpenEditDeck(stackId) },
         {
           label: "move selected",
           onClick: setPage_Select,
@@ -216,30 +215,30 @@ function App() {
     });
   }
 
-  function onSaveEditedCardsStack(stackId) {
-    const cardsStack = cardsStackEditor.current.getCardsStack();
-    console.log(cardsStack);
-    if (currentStack.id != cardsStack.id) {
+  function onSaveEditedDeck(deckId) {
+    const deck = deckEditorPage.current.getDeck();
+    console.log(deck);
+    if (currentDeck.id != deck.id) {
       // update id if it is changed
-      storage.remove(currentStack.id);
+      storage.remove(currentDeck.id);
     }
-    storage.save(cardsStack);
-    setCardStacksIndex(storage.get_index());
-    setCurrentStack(cardsStack);
-    setPage_View(stackId, currentStackState.reviewMode);
+    storage.save(deck);
+    setDecksIndex(storage.get_index());
+    setCurrentDeck(deck);
+    setPage_View(deckId, currentDeckState.reviewMode);
   }
 
-  function onOpenEditCardsStack(stackId) {
-    const currentCardsStack = storage.load(stackId);
-    setCurrentStack(currentCardsStack);
-    setPage_Edit(stackId);
+  function onOpenEditDeck(deckId) {
+    const currentDeck = storage.load(deckId);
+    setCurrentDeck(currentDeck);
+    setPage_Edit(deckId);
   }
 
   function onShuffleCards() {
-    setCurrentStack((prev) => {
-      const newStack = prev.clone();
-      newStack.shuffleCards();
-      return newStack;
+    setCurrentDeck((prev) => {
+      const newDeck = prev.clone();
+      newDeck.shuffleCards();
+      return newDeck;
     });
   }
 
@@ -266,7 +265,7 @@ function App() {
   }
 
   function onCardSelectionChanged(cardSides) {
-    setCurrentStackState((prev) => {
+    setCurrentDeckState((prev) => {
       const state = prev.clone();
       state.setSelected(cardSides, !prev.selected(cardSides));
       return state;
@@ -274,7 +273,7 @@ function App() {
   }
 
   function onViewModeChanged(viewMode) {
-    setCurrentStackState((prev) => {
+    setCurrentDeckState((prev) => {
       const state = prev.clone();
       state.reviewMode = viewMode;
       return state;
@@ -282,16 +281,16 @@ function App() {
   }
 
   function onHeaderBack() {
-    if (page.name === PAGE.VIEW_CARDS_STACK) {
-      storage.save_state(currentStack.id, currentStackState);
+    if (page.name === PAGE.VIEW_DECK) {
+      storage.save_state(currentDeck.id, currentDeckState);
       return setPage_Home();
-    } else if (page.name == PAGE.SELECT_CARDS_STACK) {
-      return setPage_View(currentStack.id, currentStackState.reviewMode);
+    } else if (page.name == PAGE.SELECT_DECK) {
+      return setPage_View(currentDeck.id, currentDeckState.reviewMode);
     } else if (page.name === PAGE.HELP) {
       return setPage_Home();
-    } else if (page.name === PAGE.EDIT_CARDS_STACK) {
-      if (currentStack) {
-        return setPage_View(currentStack.id, currentStackState.reviewMode);
+    } else if (page.name === PAGE.EDIT_DECK) {
+      if (currentDeck) {
+        return setPage_View(currentDeck.id, currentDeckState.reviewMode);
       } else {
         return setPage_Home();
       }
@@ -302,9 +301,9 @@ function App() {
     <>
       <AppHeader
         onBack={
-          page.name === PAGE.VIEW_CARDS_STACK ||
-          page.name === PAGE.EDIT_CARDS_STACK ||
-          page.name === PAGE.SELECT_CARDS_STACK ||
+          page.name === PAGE.VIEW_DECK ||
+          page.name === PAGE.EDIT_DECK ||
+          page.name === PAGE.SELECT_DECK ||
           page.name === PAGE.HELP
             ? onHeaderBack
             : undefined
@@ -313,34 +312,34 @@ function App() {
       ></AppHeader>
       <main>
         {page.name === PAGE.HOME && (
-          <CardStacksList
-            cardStacksIndex={cardStacksIndex}
-            onCreateCardsStack={onOpenCreateCardsStack}
-            onOpenCardsStack={onOpenCardsStack}
+          <DecksListPage
+            decksIndex={decksIndex}
+            onCreateDeck={onOpenCreateDeck}
+            onOpenDeck={onOpenDeck}
           />
         )}
-        {page.name === PAGE.EDIT_CARDS_STACK && (
-          <CardStackEditor
-            ref={cardsStackEditor}
-            cardsStack={currentStack}
-            onDelete={onDeleteCardsStack}
+        {page.name === PAGE.EDIT_DECK && (
+          <DeckEditorPage
+            ref={deckEditorPage}
+            deck={currentDeck}
+            onDelete={onDeleteDeck}
           />
         )}
-        {page.name === PAGE.VIEW_CARDS_STACK && (
-          <CardsStackView
-            cards={currentStack.cards}
+        {page.name === PAGE.VIEW_DECK && (
+          <DeckViewPage
+            cards={currentDeck.cards}
             loop={true}
             onChangedSelection={onCardSelectionChanged}
             onChangedViewMode={onViewModeChanged}
-            stackState={currentStackState}
+            deckState={currentDeckState}
           />
         )}
-        {page.name == PAGE.SELECT_CARDS_STACK && (
-          <TargetCardsStackSelection
-            cardStacksIndex={cardStacksIndex}
-            sourceStackId={currentStack.id}
+        {page.name == PAGE.SELECT_DECK && (
+          <TargetDeckSelectionPage
+            decksIndex={decksIndex}
+            sourceDeckId={currentDeck.id}
             cardsCount="TBD"
-            onSelected={onTargetCardsStackSelected}
+            onSelected={onTargetDeckSelected}
           />
         )}
         {page.name === PAGE.HELP && <HelpPage />}

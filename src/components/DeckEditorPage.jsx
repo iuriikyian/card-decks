@@ -1,20 +1,20 @@
 import { useState, useRef, useImperativeHandle } from "react";
-import "./CardStackEditor.css";
-import CardsStack from "../utils/CardsStack";
+import Deck from "../utils/Deck";
 import Modal from "./Modal";
+import "./DeckEditorPage.css";
 
-export default function CardStackEditor({ cardsStack, ref, onDelete }) {
-  const [text, setText] = useState(cardsStack ? cardsStack.toText() : "");
+export default function DeckEditorPage({ deck, ref, onDelete }) {
+  const [text, setText] = useState(deck ? deck.toText() : "");
   const textarea = useRef();
   const modal = useRef();
 
   useImperativeHandle(ref, () => {
     return {
-      getCardsStack() {
-        return CardsStack.fromText(text);
+      getDeck() {
+        return Deck.fromText(text);
       },
-      setCardsStack(cardsStack) {
-        setText(cardsStack ? cardsStack.toText() : "");
+      setDeck(deck) {
+        setText(deck ? deck.toText() : "");
       },
       confirmDeletion() {
         modal.current.open();
@@ -22,7 +22,7 @@ export default function CardStackEditor({ cardsStack, ref, onDelete }) {
     };
   }, [text]);
 
-  function onDeleteCardsStack() {
+  function onDeleteDeck() {
     modal.current.close();
     onDelete();
   }
@@ -34,19 +34,17 @@ export default function CardStackEditor({ cardsStack, ref, onDelete }) {
           <h2>Confirmation</h2>
         </header>
         <section className="modal-delete">
-          <p>
-            Delete cards stack {cardsStack ? "'" + cardsStack.name + "'" : ""}?
-          </p>
+          <p>Delete cards stack {deck ? "'" + deck.name + "'" : ""}?</p>
           <form method="dialog" className="modal-commands">
             <button>Cancel</button>
-            <button type="button" onClick={onDeleteCardsStack}>
+            <button type="button" onClick={onDeleteDeck}>
               Delete
             </button>
           </form>
         </section>
       </Modal>
 
-      <section className="card-stack-editor">
+      <section className="deck-editor">
         <div className="content">
           <textarea
             ref={textarea}

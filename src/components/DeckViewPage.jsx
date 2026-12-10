@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import "./CardsStackView.css";
-import { CheckboxIcon } from "./CheckboxIcon";
+import "./DeckViewPage.css";
+import { CheckboxIcon } from "../assets/CheckboxIcon";
 
 /**
  * CardsStackView
@@ -48,9 +48,9 @@ function isTypingTarget(el) {
   );
 }
 
-export default function CardsStackView({
+export default function DeckViewPage({
   onChangedSelection,
-  stackState,
+  deckState,
   cards = [],
   loop = false,
   keyboard = true,
@@ -58,7 +58,7 @@ export default function CardsStackView({
   const count = Array.isArray(cards) ? cards.length : 0;
 
   const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(stackState.reviewMode === "back");
+  const [flipped, setFlipped] = useState(deckState.reviewMode === "back");
   // phase: "idle" | "out" (current card leaving) | "in" (new card arriving)
   const [slide, setSlide] = useState({ phase: "idle", dir: null });
 
@@ -108,18 +108,14 @@ export default function CardsStackView({
   }, [keyboard, busy, current, count, loop]);
 
   if (count === 0) {
-    return (
-      <div className="cards-stack-view cards-stack-view--empty">
-        No cards to show.
-      </div>
-    );
+    return <div className="deck-view deck-view--empty">No cards to show.</div>;
   }
 
   const currentCards = cards[current] ?? [[], []];
   const [frontLines, backLines] = currentCards;
   const canPrev = getTargetIndex(current, "prev", count, loop) !== null;
   const canNext = getTargetIndex(current, "next", count, loop) !== null;
-  const isSelected = stackState.selected(currentCards);
+  const isSelected = deckState.selected(currentCards);
 
   function onToggleCardSelection(evt) {
     evt.preventDefault();
@@ -154,9 +150,9 @@ export default function CardsStackView({
 
       // next card side selection
       let isNextCardFlipped = false;
-      if (stackState.reviewMode === "back") {
+      if (deckState.reviewMode === "back") {
         isNextCardFlipped = true;
-      } else if (stackState.reviewMode === "mixed") {
+      } else if (deckState.reviewMode === "mixed") {
         isNextCardFlipped = Math.random() - 0.5 >= 0;
       }
       setFlipped(isNextCardFlipped);
@@ -175,10 +171,10 @@ export default function CardsStackView({
   }
 
   return (
-    <div className="cards-stack-view">
-      <div className="cards-stack-view__stage">
+    <div className="deck-view">
+      <div className="deck-view__stage">
         <div
-          className={`cards-stack-view__slider ${slideClass}`}
+          className={`deck-view__slider ${slideClass}`}
           onAnimationEnd={handleAnimationEnd}
         >
           {/* key forces a fresh card per index, so it never animates a flip-back */}
@@ -228,11 +224,11 @@ export default function CardsStackView({
         </div>
       </div>
 
-      <div className="cards-stack-view__counter" aria-live="polite">
+      <div className="deck-view__counter" aria-live="polite">
         {current + 1} / {count}
       </div>
 
-      <div className="cards-stack-view__controls">
+      <div className="deck-view__controls">
         <button
           type="button"
           onClick={() => go("prev")}
@@ -244,7 +240,7 @@ export default function CardsStackView({
           type="button"
           onClick={flip}
           disabled={busy}
-          className="cards-stack-view__flip-btn"
+          className="deck-view__flip-btn"
         >
           Flip
         </button>

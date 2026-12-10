@@ -4,7 +4,7 @@ export default function HelpPage() {
   return (
     <div className="help-page">
       <header>
-        <h2>Word cards tool</h2>
+        <h2>Cards Decks Help</h2>
       </header>
       <section>
         <header>
@@ -19,17 +19,17 @@ export default function HelpPage() {
         </header>
         <section>
           <header>
-            <h4>Cards set creation</h4>
+            <h4>Deck creation</h4>
           </header>
           <p>
-            Cards are orginized into sets. To create a new set of cards select
-            from the menu command <b>create</b>. It will open editor where the
-            cards information can be entered. Cards deck is edited as plain text
-            with some markup that provides separation between cards and between
-            card sides.
+            Cards are orginized into decks. To create a new deck select from the
+            menu command <b>create</b>. It will open editor where the cards
+            information can be entered. Cards deck is edited as plain text with
+            some markup that provides separation between cards and between card
+            sides.
           </p>
           <pre>
-            <div>set-name</div>
+            <div>deck-name</div>
             <div>==</div>
             <div>card 1 front side</div>
             <div>--</div>
@@ -44,27 +44,26 @@ export default function HelpPage() {
           <p>Amount of text lines per side is not restricted.</p>
           <p>
             After all required cards are specified menu <b>save</b> will create
-            new cards set.
+            new deck.
           </p>
         </section>
         <section>
           <header>
-            <h4>Cards set modification</h4>
+            <h4>Decks modification</h4>
           </header>
           <p>
-            Any existing cards set can be modified by opening edit page with
-            menu <b>edit</b> from the cards set view page.
+            Any existing deck can be modified by opening edit page with menu{" "}
+            <b>edit</b> from the deck view page.
           </p>
         </section>
         <section>
           <header>
-            <h4>Cards set import</h4>
+            <h4>Deck import</h4>
           </header>
           <p>
-            If you have already prepared cards set as text file, you can import
-            it. For this start creation of a new cards set as described above.
-            On the editor page opene menu <b>import</b> and select a file for
-            import.
+            If you have already prepared deck as text file, you can import it.
+            For this start creation of a new deck as described above. On the
+            editor page opene menu <b>import</b> and select a file for import.
           </p>
           <p>
             After the file content is imported, it can be modified before saving
@@ -73,11 +72,11 @@ export default function HelpPage() {
         </section>
         <section>
           <header>
-            <h4>Cards set export</h4>
+            <h4>Deck export</h4>
           </header>
           <p>
-            Any cards set in the app can be exported as a plain file from the
-            cards set view with menu <b>export</b>.
+            Any deck in the app can be exported as a plain file from the deck
+            view with menu <b>export</b>.
           </p>
         </section>
         <section>
@@ -86,7 +85,7 @@ export default function HelpPage() {
           </header>
           <p>
             To work with cards you can open cards set by selection of it from
-            the list of cards sets.
+            the list of decks.
           </p>
           <p>
             The cards can be reviewed in 3 modes:

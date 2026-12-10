@@ -1,24 +1,24 @@
-.card-stacks-list {
+.decks-list {
   width: 100%;
 }
 
-.card-stacks-list .cards-stack {
-  display: flex;
-  flex-direction: row;
-}
-.card-stacks-list ul {
+.decks-list ul {
   /* width: 100%; */
   padding-inline-start: 0;
   margin-block-start: 0;
   margin: 4px;
 }
-.card-stacks-list .cards-stack {
+
+.decks-list .deck {
+  display: flex;
+  flex-direction: row;
   padding: 3px;
   margin: 3px;
   border: solid 1px #aaa;
   border-radius: 4px;
   cursor: pointer;
 }
-.card-stacks-list .cards-stack span {
+
+.decks-list .deck span {
   flex-grow: 1;
 }

@@ -2,7 +2,7 @@ const CARD_SEPARATOR = "==";
 const SIDE_SEPARATOR = "--";
 const ID_PREFIX = "id:";
 
-export default class CardsStack {
+export default class Deck {
   constructor(id, name, cards) {
     this.id = id;
     this.name = name;
@@ -25,7 +25,7 @@ export default class CardsStack {
     return lines.join("\n");
   }
   clone() {
-    return new CardsStack(this.id, this.name, this.cards);
+    return new Deck(this.id, this.name, this.cards);
   }
   shuffleCards() {
     const result = [...this.cards]; // copy, so the original isn't changed
@@ -52,7 +52,7 @@ function create_uuid() {
   return id;
 }
 
-CardsStack.fromText = function (text) {
+Deck.fromText = function (text) {
   const cards = [];
   let name = "";
   let id;
@@ -101,5 +101,5 @@ CardsStack.fromText = function (text) {
   if (!id) {
     id = create_uuid();
   }
-  return new CardsStack(id, name, cards);
+  return new Deck(id, name, cards);
 };

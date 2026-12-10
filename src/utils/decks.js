@@ -1,7 +1,7 @@
-import CardsStack from "./CardsStack";
+import Deck from "./Deck";
 
-export const CARD_STACKS = [
-  CardsStack.fromText(`
+export const DECKS = [
+  Deck.fromText(`
 de-ru
 ==
 der Mensch

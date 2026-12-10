@@ -1,6 +1,6 @@
 import { hashCode } from "./HashCode";
 
-export default class CardsStackState {
+export default class DeckState {
   constructor(selectedSet, reviewMode) {
     this.reviewMode = reviewMode || "front";
     if (!selectedSet) {
@@ -16,7 +16,7 @@ export default class CardsStackState {
     });
   }
   clone(resetSelection = false) {
-    const res = CardsStackState.fromJSON(this.toJSON());
+    const res = DeckState.fromJSON(this.toJSON());
     if (resetSelection) {
       res.selectedSet = new Set();
     }
@@ -40,12 +40,12 @@ export default class CardsStackState {
   }
 }
 
-CardsStackState.fromJSON = function (data) {
+DeckState.fromJSON = function (data) {
   let jsonData;
   try {
     jsonData = JSON.parse(data);
   } catch (err) {
     console.error(err);
   }
-  return new CardsStackState(new Set(jsonData.selected), jsonData.reviewMode);
+  return new DeckState(new Set(jsonData.selected), jsonData.reviewMode);
 };

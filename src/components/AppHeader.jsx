@@ -9,7 +9,7 @@ export default function AppHeader({ onBack, menuItems }) {
           &lt;
         </button>
       )}
-      <h1>Word Cards</h1>
+      <h1>Card Decks</h1>
       {menuItems && <PopupMenu items={menuItems}></PopupMenu>}
     </header>
   );
