@@ -21,7 +21,7 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Prompt word stacks as text
 - [ ] Sample words stacks import selection dialog
 - [x] Help page
-- [ ] Common css styles
+- [x] Common css styles
 - [x] Cards review modes
 - [x] Card selection option
 - [x] Saving selection and view state

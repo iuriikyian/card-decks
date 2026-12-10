@@ -6,17 +6,28 @@
   /* width: 100%; */
   padding-inline-start: 0;
   margin-block-start: 0;
-  margin: 4px;
+  margin: var(--items-space);
 }
 
 .decks-list .deck {
   display: flex;
-  flex-direction: row;
-  padding: 3px;
-  margin: 3px;
-  border: solid 1px #aaa;
-  border-radius: 4px;
+  flex-direction: column;
+  padding: var(--items-space);
+  margin: var(--items-space-2);
+  border: solid 1px var(--color-pale);
+  border-radius: var(--border-radius);
   cursor: pointer;
+  box-shadow: var(--box-shadow);
+}
+
+.decks-list .deck .name {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.decks-list .deck .counts {
+  font-weight: 300;
+  font-style: italic;
 }
 
 .decks-list .deck span {

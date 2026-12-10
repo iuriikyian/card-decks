@@ -1,3 +1,25 @@
+/* globals.css */
+:root {
+  --color-text: #222;
+  --color-primary: #0d78f2;
+  --color-accent: #044895;
+  --color-pale: #a2c9f6;
+  --color-bg: #fff;
+  --border-radius: 6px;
+  --card-font-color: var(--color-primary);
+  --card-front-bg: #ffffff;
+  --card-back-color: #ffffff;
+  --card-back-bg: #2f4b7c;
+  --card-font-size: 1.5rem;
+  --card-border-radius: 12px;
+  --button-font-size: 1rem;
+  --header-button-size: 36px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --backdrop-color: rgba(4, 72, 149, 0.9);
+  --items-space: 4px;
+  --items-space-2: 8px;
+}
+
 html,
 body {
   margin: 0;

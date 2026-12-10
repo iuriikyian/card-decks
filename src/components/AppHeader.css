@@ -1,5 +1,5 @@
 .app-header {
-  border-bottom: solid 1px #999999;
+  border-bottom: solid 1px var(--color-pale);
   position: relative;
   display: flex;
 }
@@ -10,18 +10,24 @@
 }
 .app-header .title h1 {
   margin: 0;
-  padding: 4px;
+  padding: var(--items-space);
+  color: var(--color-primary);
 }
 .app-header .title h4 {
   margin: 0;
-  padding: 0 0 4px;
+  padding: 0 0 var(--items-space);
+  color: var(--color-accent);
 }
 
 .app-header button {
-  margin: 4px 4px;
-  height: 36px;
+  margin: var(--items-space);
   background: transparent;
   color: inherit;
   cursor: pointer;
   border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--header-button-size);
+  height: var(--header-button-size);
 }

@@ -14,15 +14,15 @@ export function CheckboxIcon({ checked, size = 24 }) {
         height="18"
         rx="4"
         style={{
-          fill: checked ? "var(--accent)" : "var(--front-bg)",
-          stroke: "var(--accent)",
+          fill: checked ? "var(--color-accent)" : "var(--card-front-bg)",
+          stroke: "var(--color-accent)",
         }}
         strokeWidth="2"
       />
       {checked && (
         <path
           d="M7.5 12.5l3 3 6-7"
-          style={{ stroke: "var(--back-color)" }}
+          style={{ stroke: "var(--card-back-color)" }}
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"

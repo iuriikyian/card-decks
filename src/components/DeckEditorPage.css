@@ -12,7 +12,12 @@
 
 .deck-editor .content textarea {
   flex-grow: 1;
-  margin: 4px;
+  margin: var(--items-space);
+  border-radius: var(--border-radius);
+  color: var(--text-color);
+  border: solid 1px var(--color-pale);
+  background-color: var(--bg-color);
+  box-shadow: var(--box-shadow);
 }
 
 .modal-delete {

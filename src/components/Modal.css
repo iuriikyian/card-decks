@@ -1,10 +1,26 @@
 .modal {
-  --back-color: #fafaff;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--border-radius);
   padding: 1rem;
-  background-color: var(--back-color);
+  background-color: var(--color-pale);
   text-align: center;
+}
+
+.modal header h2 {
+  margin: 0;
+  background-color: var(--color-pale);
+}
+
+.modal button {
+  border-radius: var(--border-radius);
+  background-color: var(--color-bg);
+  padding: var(--items-space);
+  color: var(--color-accent);
+  font-size: var(--button-font-size);
+  cursor: pointer;
+  min-width: 80px;
+  border: solid 1px var(--color-pale);
+  box-shadow: var(--box-shadow);
 }
 
 .modal[open] {
@@ -12,7 +28,7 @@
 }
 
 .modal::backdrop {
-  background: rgba(0, 0, 0, 0.9);
+  background: var(--backdrop-color);
 }
 
 @keyframes slide-in-from-top {

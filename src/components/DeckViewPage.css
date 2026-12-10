@@ -4,17 +4,12 @@
   --card-height: 400px;
   --flip-duration: 0.6s;
   --slide-duration: 0.3s;
-  --front-bg: #ffffff;
-  --back-bg: #2f4b7c;
-  --front-color: #1f2937;
-  --back-color: #ffffff;
-  --accent: #2f4b7c;
 
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--items-space);
   font-family:
     system-ui,
     -apple-system,
@@ -24,7 +19,8 @@
 }
 
 .deck-view--empty {
-  color: #6b7280;
+  /* color: #6b7280; */
+  color: var(--color-pale);
   padding: 24px;
 }
 
@@ -63,7 +59,7 @@
   border-radius: 14px;
   transform-style: preserve-3d;
   transition: transform var(--flip-duration) cubic-bezier(0.4, 0.2, 0.2, 1);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--box-shadow);
 }
 
 .flip-card.is-flipped .flip-card__inner {
@@ -76,13 +72,17 @@
   display: flex; /* child uses margin:auto to centre safely when it overflows */
   padding: 20px;
   box-sizing: border-box;
-  border-radius: 14px;
+  border-radius: var(--card-border-radius);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   overflow: auto;
   text-align: center;
-  font-size: 1.25rem;
+  font-size: var(--card-font-size);
   line-height: 1.4;
+}
+
+.flip-card__face .check {
+  height: 24px;
 }
 
 /* Wrapper keeps the lines centred but lets long content scroll from the top */
@@ -90,7 +90,7 @@
   margin: auto;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--items-space);
 }
 
 .flip-card__line {
@@ -99,14 +99,14 @@
 }
 
 .flip-card__face--front {
-  background: var(--front-bg);
-  color: var(--front-color);
-  border: 1px solid #e5e7eb;
+  background: var(--card-front-bg);
+  color: var(--card-front-color);
+  border: 1px solid var(--color-pale);
 }
 
 .flip-card__face--back {
-  background: var(--back-bg);
-  color: var(--back-color);
+  background: var(--card-back-bg);
+  color: var(--card-back-color);
   transform: rotateY(180deg);
 }
 
@@ -173,18 +173,18 @@
 
 .deck-view__controls {
   display: flex;
-  gap: 12px;
-  padding-bottom: 0.5rem;
+  gap: var(--items-space-2);
+  padding-bottom: var(--items-space-2);
 }
 
 .deck-view__controls button {
   min-width: 96px;
   padding: 10px 16px;
-  font-size: 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: #ffffff;
-  color: var(--accent);
+  font-size: var(--button-font-size);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  background: var(--color-bg);
+  color: var(--color-accent);
   cursor: pointer;
   transition:
     background 0.15s,
@@ -193,13 +193,13 @@
 }
 
 .deck-view__controls button:hover:not(:disabled) {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 .deck-view__controls .deck-view__flip-btn {
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--color-accent);
+  color: var(--color-bg);
 }
 
 .deck-view__controls .deck-view__flip-btn:hover:not(:disabled) {
