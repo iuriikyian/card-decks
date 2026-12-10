@@ -99,13 +99,19 @@ export default function DeckViewPage({
             setFlipped((f) => !f);
           }
           break;
+        case " ":
+          e.preventDefault();
+          if (onChangedSelection) {
+            onChangedSelection(cards[current] ?? [[], []]);
+          }
+          break;
         default:
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keyboard, busy, current, count, loop]);
+  }, [keyboard, busy, current, count, loop, onChangedSelection, cards]);
 
   if (count === 0) {
     return <div className="deck-view deck-view--empty">No cards to show.</div>;

@@ -32,7 +32,7 @@ export default class DeckState {
     if (isSelected) {
       this.selectedSet.add(hashValue);
     } else {
-      this.selectedState.delete(hashValue);
+      this.selectedSet.delete(hashValue);
     }
   }
   _sides2hash(cardSides) {
