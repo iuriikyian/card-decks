@@ -1,3 +1,5 @@
+import { cardSides2hash } from "./HashCode";
+
 const CARD_SEPARATOR = "==";
 const SIDE_SEPARATOR = "--";
 const ID_PREFIX = "id:";
@@ -36,6 +38,11 @@ export default class Deck {
     }
 
     this.cards = result;
+  }
+  hasCard(cardSides) {
+    // check if the card is already in the deck
+    const hash = cardSides2hash(cardSides);
+    return this.cards.some((cardSides) => cardSides2hash(cardSides) === hash);
   }
 }
 

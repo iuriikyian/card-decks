@@ -1,4 +1,4 @@
-import { hashCode } from "./HashCode";
+import { cardSides2hash } from "./HashCode";
 
 export default class DeckState {
   constructor(selectedSet, reviewMode) {
@@ -24,19 +24,16 @@ export default class DeckState {
   }
 
   selected(cardSides) {
-    const hashValue = this._sides2hash(cardSides);
+    const hashValue = cardSides2hash(cardSides);
     return this.selectedSet.has(hashValue);
   }
   setSelected(cardSides, isSelected) {
-    const hashValue = this._sides2hash(cardSides);
+    const hashValue = cardSides2hash(cardSides);
     if (isSelected) {
       this.selectedSet.add(hashValue);
     } else {
       this.selectedSet.delete(hashValue);
     }
-  }
-  _sides2hash(cardSides) {
-    return hashCode([...cardSides[0], ...cardSides[1]].join(""));
   }
 }
 

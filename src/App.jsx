@@ -110,7 +110,9 @@ function App() {
       const sourceCards = [];
       prev.cards.forEach((card) => {
         if (currentDeckState.selected(card)) {
-          targetDeck.cards.push(card);
+          if (!targetDeck.hasCard(card)) {
+            targetDeck.cards.push(card);
+          }
         } else {
           sourceCards.push(card);
         }

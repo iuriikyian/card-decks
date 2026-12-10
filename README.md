@@ -32,4 +32,4 @@ If you are developing a production application, we recommend using TypeScript wi
 - [ ] Fetching decks from public github
 - [x] Menu-based commands
 - [x] Show cards stack name in cards view mode
-- [ ] Idempotent movement of cards between decks
+- [x] Idempotent movement of cards between decks
