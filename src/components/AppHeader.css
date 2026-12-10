@@ -4,15 +4,22 @@
   display: flex;
 }
 
-.app-header h1 {
+.app-header .title {
   text-align: center;
+  flex-grow: 1;
+}
+.app-header .title h1 {
   margin: 0;
   padding: 4px;
-  flex-grow: 1;
+}
+.app-header .title h4 {
+  margin: 0;
+  padding: 0 0 4px;
 }
 
 .app-header button {
-  margin: 14px 4px;
+  margin: 4px 4px;
+  height: 36px;
   background: transparent;
   color: inherit;
   cursor: pointer;

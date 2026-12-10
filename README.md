@@ -31,4 +31,5 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Backup / Restore
 - [ ] Fetching decks from public github
 - [x] Menu-based commands
-- [ ] Show cards stack name in cards view mode
+- [x] Show cards stack name in cards view mode
+- [ ] Idempotent movement of cards between decks

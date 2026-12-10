@@ -29,12 +29,13 @@ function App() {
   const [page, setPage] = useState({
     name: PAGE.TO_INIT,
     menuItems: [],
+    subTitle: null,
   });
   const deckEditorPage = useRef();
 
   function onOpenCreateDeck() {
     setCurrentDeck(null);
-    setPage_Edit();
+    setPage_Edit(null, "new deck");
   }
 
   function onSaveCreatedDeck() {
@@ -49,7 +50,7 @@ function App() {
     setCurrentDeck(currentDeck);
     const currentDeckState = storage.load_state(deckId);
     setCurrentDeckState(currentDeckState);
-    setPage_View(deckId, currentDeckState.reviewMode);
+    setPage_View(deckId, currentDeckState.reviewMode, currentDeck.name);
   }
 
   function onDeleteDeck() {
@@ -126,7 +127,7 @@ function App() {
       return newState;
     });
     setDecksIndex(storage.get_index());
-    setPage_View(currentDeck.id, currentDeckState.reviewMode);
+    setPage_View(currentDeck.id, currentDeckState.reviewMode, currentDeck.name);
   }
 
   function setPage_Help() {
@@ -140,15 +141,15 @@ function App() {
     setPage_Home();
   }
 
-  function setPage_Edit(stackId) {
+  function setPage_Edit(deckId, subTitle) {
     const menuItems = [
       {
         label: "save",
         onClick: () =>
-          stackId ? onSaveEditedDeck(stackId) : onSaveCreatedDeck(),
+          deckId ? onSaveEditedDeck(deckId) : onSaveCreatedDeck(),
       },
     ];
-    if (stackId) {
+    if (deckId) {
       menuItems.push({
         label: "delete",
         onClick: () => deckEditorPage.current.confirmDeletion(),
@@ -161,6 +162,7 @@ function App() {
     }
     setPage(() => ({
       name: PAGE.EDIT_DECK,
+      subTitle: subTitle,
       menuItems: menuItems,
     }));
   }
@@ -182,10 +184,11 @@ function App() {
     );
   }
 
-  function setPage_View(stackId, reviewMode) {
+  function setPage_View(deckId, reviewMode, subTitle) {
     // const mode = currentStackState.reviewMode;
     setPage({
       name: PAGE.VIEW_DECK,
+      subTitle: subTitle,
       menuItems: [
         { label: "review-mode", isSeparator: true },
         {
@@ -205,12 +208,12 @@ function App() {
         },
         { label: "commands", isSeparator: true },
         { label: "shuffle", onClick: onShuffleCards },
-        { label: "edit", onClick: () => onOpenEditDeck(stackId) },
+        { label: "edit", onClick: () => onOpenEditDeck(deckId) },
         {
           label: "move selected",
           onClick: setPage_Select,
         },
-        { label: "export", onClick: () => onExportCurrentStack(stackId) },
+        { label: "export", onClick: () => onExportCurrentStack(deckId) },
       ],
     });
   }
@@ -225,13 +228,13 @@ function App() {
     storage.save(deck);
     setDecksIndex(storage.get_index());
     setCurrentDeck(deck);
-    setPage_View(deckId, currentDeckState.reviewMode);
+    setPage_View(deckId, currentDeckState.reviewMode, deck.name);
   }
 
   function onOpenEditDeck(deckId) {
     const currentDeck = storage.load(deckId);
     setCurrentDeck(currentDeck);
-    setPage_Edit(deckId);
+    setPage_Edit(deckId, currentDeck.name);
   }
 
   function onShuffleCards() {
@@ -285,12 +288,20 @@ function App() {
       storage.save_state(currentDeck.id, currentDeckState);
       return setPage_Home();
     } else if (page.name == PAGE.SELECT_DECK) {
-      return setPage_View(currentDeck.id, currentDeckState.reviewMode);
+      return setPage_View(
+        currentDeck.id,
+        currentDeckState.reviewMode,
+        currentDeck.name,
+      );
     } else if (page.name === PAGE.HELP) {
       return setPage_Home();
     } else if (page.name === PAGE.EDIT_DECK) {
       if (currentDeck) {
-        return setPage_View(currentDeck.id, currentDeckState.reviewMode);
+        return setPage_View(
+          currentDeck.id,
+          currentDeckState.reviewMode,
+          currentDeck.name,
+        );
       } else {
         return setPage_Home();
       }
@@ -309,6 +320,7 @@ function App() {
             : undefined
         }
         menuItems={page.menuItems}
+        subTitle={page.subTitle}
       ></AppHeader>
       <main>
         {page.name === PAGE.HOME && (
