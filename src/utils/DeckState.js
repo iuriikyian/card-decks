@@ -35,6 +35,9 @@ export default class DeckState {
       this.selectedSet.delete(hashValue);
     }
   }
+  getSelectedCount() {
+    return this.selectedSet.size;
+  }
 }
 
 DeckState.fromJSON = function (data) {

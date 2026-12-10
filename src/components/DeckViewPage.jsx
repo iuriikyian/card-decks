@@ -207,7 +207,7 @@ export default function DeckViewPage({
                 className="flip-card__face flip-card__face--front"
                 aria-hidden={flipped}
               >
-                <div onClick={onToggleCardSelection}>
+                <div className="check" onClick={onToggleCardSelection}>
                   <CheckboxIcon checked={isSelected} />
                 </div>
                 <div className="flip-card__content">
@@ -218,7 +218,7 @@ export default function DeckViewPage({
                 className="flip-card__face flip-card__face--back"
                 aria-hidden={!flipped}
               >
-                <div onClick={onToggleCardSelection}>
+                <div className="check" onClick={onToggleCardSelection}>
                   <CheckboxIcon checked={isSelected} />
                 </div>
                 <div className="flip-card__content">

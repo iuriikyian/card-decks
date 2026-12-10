@@ -40,7 +40,7 @@ function App() {
 
   function onSaveCreatedDeck() {
     const deck = deckEditorPage.current.getDeck();
-    storage.save(deck);
+    storage.save(deck, 0);
     setDecksIndex(storage.get_index());
     setPage_Home();
   }
@@ -288,6 +288,7 @@ function App() {
   function onHeaderBack() {
     if (page.name === PAGE.VIEW_DECK) {
       storage.save_state(currentDeck.id, currentDeckState);
+      setDecksIndex(storage.get_index());
       return setPage_Home();
     } else if (page.name == PAGE.SELECT_DECK) {
       return setPage_View(
@@ -309,6 +310,10 @@ function App() {
       }
     }
   }
+
+  const selectedCardsCount = currentDeckState
+    ? currentDeckState.getSelectedCount()
+    : 0;
 
   return (
     <>
@@ -352,7 +357,7 @@ function App() {
           <TargetDeckSelectionPage
             decksIndex={decksIndex}
             sourceDeckId={currentDeck.id}
-            cardsCount="TBD"
+            cardsCount={selectedCardsCount}
             onSelected={onTargetDeckSelected}
           />
         )}

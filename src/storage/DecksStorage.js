@@ -52,7 +52,11 @@ export default class DecksStorage {
         // add not known
         const cardsSet = this.load(key);
         if (cardsSet) {
-          index[key] = cardsSet;
+          index[key] = {
+            name: cardsSet.name,
+            size: cardsSet.cards.length,
+            selected: 0,
+          };
           knownKeys[key] = true;
         }
       }
@@ -65,7 +69,7 @@ export default class DecksStorage {
     }
     this.save_index();
   }
-  save(deck) {
+  save(deck, selectedCount = 0) {
     // save cards stack
     const key = `${KEY_PREFIX}${deck.id}`;
     this.storage.setItem(key, deck.toText());
@@ -74,6 +78,7 @@ export default class DecksStorage {
     index[deck.id] = {
       name: deck.name,
       size: deck.cards.length,
+      selected: selectedCount,
     };
     this.save_index();
   }
@@ -119,6 +124,9 @@ export default class DecksStorage {
   save_state(deckId, deckState) {
     const key = `${KEY_STATE_PREFIX}${deckId}`;
     this.storage.setItem(key, deckState.toJSON());
+    const index = this.get_index();
+    index[deckId].selected = deckState.getSelectedCount();
+    this.save_index();
   }
   remove_state(deckId) {
     const key = `${KEY_STATE_PREFIX}${deckId}`;

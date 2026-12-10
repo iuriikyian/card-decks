@@ -27,6 +27,11 @@ export default function TargetDeckSelectionPage({
     onSelected(targetDeckId);
   }
 
+  const cardsSuffix = cardsCount === 1 ? "" : "s";
+  const targetDeckName = targetDeckId
+    ? decksIndex[targetDeckId].name
+    : "unknown";
+
   const hasTargetStacks = filteredDeckIds.length !== 0;
   return (
     <>
@@ -35,7 +40,10 @@ export default function TargetDeckSelectionPage({
           <h2>Confirmation</h2>
         </header>
         <section className="modal-move-confirm">
-          <p>Move the selected {cardsCount} in TARGET STACK?</p>
+          <p>
+            Move {cardsCount} selected card{cardsSuffix} in the deck "
+            {targetDeckName}"?
+          </p>
           <form method="dialog" className="modal-commands">
             <button>Cancel</button>
             <button type="button" onClick={onMoveCards}>
@@ -46,7 +54,8 @@ export default function TargetDeckSelectionPage({
       </Modal>
       <section className="target-selection">
         <header>
-          Select target deck to move the selected {cardsCount} cards in.
+          Select target deck to move the selected {cardsCount} card{cardsSuffix}{" "}
+          in.
         </header>
         <section>
           {!hasTargetStacks && <p>Target cards stecks are not found.</p>}
