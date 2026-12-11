@@ -1,15 +1,22 @@
 import Deck from "../utils/Deck";
 import DeckState from "../utils/DeckState";
 
-const KEY_PREFIX = "cards-";
-const KEY_STATE_PREFIX = "c-state-";
-const INDEX_KEY = `${KEY_PREFIX}index`;
+const KEY_PREFIX = "deck";
+const KEY_STATE_PREFIX = "state";
+const INDEX_KEY = "index";
 
 export default class DecksStorage {
   constructor(storageKey, storage = localStorage) {
     this.storage = storage;
     this.storageKey = storageKey;
     this.index = undefined;
+  }
+  _get_key(prefix, key = "") {
+    const parts = [this.storageKey, prefix];
+    if (key) {
+      parts.push(key);
+    }
+    return parts.join("-");
   }
   get_index() {
     // object of  {id: {name, size}}
@@ -20,7 +27,8 @@ export default class DecksStorage {
   }
   load_index() {
     this.index = {};
-    const data = this.storage.getItem(INDEX_KEY);
+    const key = this._get_key(INDEX_KEY);
+    const data = this.storage.getItem(key);
     if (data) {
       try {
         this.index = JSON.parse(data) || {};
@@ -32,19 +40,22 @@ export default class DecksStorage {
   }
   save_index() {
     const index = this.get_index();
-    this.storage.setItem(INDEX_KEY, JSON.stringify(index));
+    const key = this._get_key(INDEX_KEY);
+    this.storage.setItem(key, JSON.stringify(index));
   }
   update_index() {
     // re-read index from local storage
     const knownKeys = {};
     const index = this.get_index();
+    const indexKey = this._get_key(INDEX_KEY);
+    const deckPrefix = this._get_key(KEY_PREFIX);
     for (let i = 0; i < this.storage.length; i++) {
       const storageKey = this.storage.key(i);
-      if (storageKey.startsWith(KEY_PREFIX)) {
-        if (storageKey === INDEX_KEY) {
+      if (storageKey.startsWith(this.storageKey)) {
+        if (storageKey === indexKey) {
           continue;
         }
-        let key = storageKey.substring(KEY_PREFIX.length);
+        let key = storageKey.substring(deckPrefix.length + 1);
         if (index[key]) {
           knownKeys[key] = true;
           continue; // already exists
@@ -71,7 +82,7 @@ export default class DecksStorage {
   }
   save(deck, selectedCount = 0) {
     // save cards stack
-    const key = `${KEY_PREFIX}${deck.id}`;
+    const key = this._get_key(KEY_PREFIX, deck.id);
     this.storage.setItem(key, deck.toText());
     // update index
     const index = this.get_index();
@@ -84,7 +95,7 @@ export default class DecksStorage {
   }
   remove(deckId) {
     // remove entry
-    const key = `${KEY_PREFIX}${deckId}`;
+    const key = this._get_key(KEY_PREFIX, deckId);
     try {
       this.storage.removeItem(key);
     } catch {
@@ -98,7 +109,7 @@ export default class DecksStorage {
     }
   }
   load(deckId) {
-    const key = `${KEY_PREFIX}${deckId}`;
+    const key = this._get_key(KEY_PREFIX, deckId);
     const data = this.storage.getItem(key);
     if (data) {
       try {
@@ -110,7 +121,7 @@ export default class DecksStorage {
     return undefined;
   }
   load_state(deckId) {
-    const key = `${KEY_STATE_PREFIX}${deckId}`;
+    const key = this._get_key(KEY_STATE_PREFIX, deckId);
     const data = this.storage.getItem(key);
     if (data) {
       try {
@@ -122,14 +133,14 @@ export default class DecksStorage {
     return new DeckState(new Set());
   }
   save_state(deckId, deckState) {
-    const key = `${KEY_STATE_PREFIX}${deckId}`;
+    const key = this._get_key(KEY_STATE_PREFIX, deckId);
     this.storage.setItem(key, deckState.toJSON());
     const index = this.get_index();
     index[deckId].selected = deckState.getSelectedCount();
     this.save_index();
   }
   remove_state(deckId) {
-    const key = `${KEY_STATE_PREFIX}${deckId}`;
+    const key = this._get_key(KEY_STATE_PREFIX, deckId);
     try {
       this.storage.removeItem(key);
     } catch {

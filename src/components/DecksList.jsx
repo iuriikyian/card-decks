@@ -1,11 +1,24 @@
+import { use } from "react";
+import { DecksContext } from "../store/decks-context";
 import "./DecksList.css";
 
-export default function DecksList({ decksIndex, onSelected }) {
+export default function DecksList({ onSelected, skipDeckId = null }) {
+  const { decksIndex } = use(DecksContext);
+
+  let index = decksIndex;
+  if (skipDeckId) {
+    const filteredDeckIds = Object.keys(index).filter(
+      (stackId) => stackId != skipDeckId,
+    );
+    index = Object.fromEntries(
+      filteredDeckIds.map((deckId) => [deckId, decksIndex[deckId]]),
+    );
+  }
   return (
     <>
       <div className="decks-list">
         <ul>
-          {Object.entries(decksIndex).map(([deckId, item]) => {
+          {Object.entries(index).map(([deckId, item]) => {
             const suffix = item.size == 1 ? "" : "s";
             return (
               <li

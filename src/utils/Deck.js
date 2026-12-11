@@ -38,6 +38,7 @@ export default class Deck {
     }
 
     this.cards = result;
+    return this;
   }
   hasCard(cardSides) {
     // check if the card is already in the deck

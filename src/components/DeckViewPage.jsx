@@ -1,6 +1,10 @@
-import { useEffect, useState } from "react";
-import "./DeckViewPage.css";
+import { use, useEffect, useState } from "react";
 import { CheckboxIcon } from "../assets/CheckboxIcon";
+import { DecksContext } from "../store/decks-context";
+import { PageContext, PAGE } from "../store/page-context";
+import { downloadFilePicker } from "../utils/FileUtils";
+import AppHeader from "./AppHeader";
+import "./DeckViewPage.css";
 
 /**
  * CardsStackView
@@ -48,22 +52,28 @@ function isTypingTarget(el) {
   );
 }
 
-export default function DeckViewPage({
-  onChangedSelection,
-  deckState,
-  cards = [],
-  loop = false,
-  keyboard = true,
-}) {
+export default function DeckViewPage({ loop = false, keyboard = true }) {
+  const { selectPage } = use(PageContext);
+  const {
+    currentDeck,
+    currentDeckState,
+    toggleCardSelection,
+    selectDeckReviewMode,
+    shuffleCurrentDeckCards,
+  } = use(DecksContext);
+  const cards = currentDeck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
 
   const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(deckState.reviewMode === "back");
+  const [flipped, setFlipped] = useState(
+    currentDeckState.reviewMode === "back",
+  );
   // phase: "idle" | "out" (current card leaving) | "in" (new card arriving)
   const [slide, setSlide] = useState({ phase: "idle", dir: null });
 
   const current = Math.max(0, Math.min(index, count - 1));
   const busy = slide.phase !== "idle";
+  const currentCardSides = cards[current] ?? [[], []];
 
   // Keyboard: ← / → navigate, ↑ / ↓ flip.
   // The listener is re-registered whenever the values it depends on change,
@@ -101,9 +111,7 @@ export default function DeckViewPage({
           break;
         case " ":
           e.preventDefault();
-          if (onChangedSelection) {
-            onChangedSelection(cards[current] ?? [[], []]);
-          }
+          toggleCardSelection(cards[current] ?? [[], []]);
           break;
         default:
       }
@@ -111,24 +119,34 @@ export default function DeckViewPage({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keyboard, busy, current, count, loop, onChangedSelection, cards]);
+  }, [keyboard, busy, current, count, loop, cards, toggleCardSelection]);
 
   if (count === 0) {
-    return <div className="deck-view deck-view--empty">No cards to show.</div>;
+    const menuItems = [
+      { label: "commands", isSeparator: true },
+      { label: "edit", onClick: () => selectPage(PAGE.EDIT_DECK) },
+    ];
+    return (
+      <>
+        <AppHeader
+          menuItems={menuItems}
+          onBack={onBack}
+          subTitle={currentDeck.name}
+        ></AppHeader>
+        <div className="deck-view deck-view--empty">No cards to show.</div>
+      </>
+    );
   }
 
-  const currentCards = cards[current] ?? [[], []];
-  const [frontLines, backLines] = currentCards;
+  const [frontLines, backLines] = currentCardSides;
   const canPrev = getTargetIndex(current, "prev", count, loop) !== null;
   const canNext = getTargetIndex(current, "next", count, loop) !== null;
-  const isSelected = deckState.selected(currentCards);
+  const isSelected = currentDeckState.selected(currentCardSides);
 
   function onToggleCardSelection(evt) {
     evt.preventDefault();
     evt.stopPropagation();
-    if (onChangedSelection) {
-      onChangedSelection(currentCards);
-    }
+    toggleCardSelection(currentCardSides);
   }
 
   const go = (dir) => {
@@ -156,9 +174,9 @@ export default function DeckViewPage({
 
       // next card side selection
       let isNextCardFlipped = false;
-      if (deckState.reviewMode === "back") {
+      if (currentDeckState.reviewMode === "back") {
         isNextCardFlipped = true;
-      } else if (deckState.reviewMode === "mixed") {
+      } else if (currentDeckState.reviewMode === "mixed") {
         isNextCardFlipped = Math.random() - 0.5 >= 0;
       }
       setFlipped(isNextCardFlipped);
@@ -176,88 +194,135 @@ export default function DeckViewPage({
     slideClass = slide.dir === "next" ? "slide-in-right" : "slide-in-left";
   }
 
+  async function onExport() {
+    await downloadFilePicker(
+      currentDeck.toText(),
+      `${currentDeck.name}.cards-stack.txt`,
+    );
+  }
+
+  const menuItems = [
+    { label: "review-mode", isSeparator: true },
+    {
+      label: "front side",
+      checked: currentDeckState.reviewMode === "front",
+      onClick: () => selectDeckReviewMode("front"),
+    },
+    {
+      label: "back side",
+      checked: currentDeckState.reviewMode === "back",
+      onClick: () => selectDeckReviewMode("back"),
+    },
+    {
+      label: "mixed sides",
+      checked: currentDeckState.reviewMode == "mixed",
+      onClick: () => selectDeckReviewMode("mixed"),
+    },
+    { label: "commands", isSeparator: true },
+    { label: "shuffle", onClick: shuffleCurrentDeckCards },
+    { label: "edit", onClick: () => selectPage(PAGE.EDIT_DECK) },
+    {
+      label: "move selected",
+      onClick: () => selectPage(PAGE.SELECT_DECK),
+    },
+    { label: "export", onClick: onExport },
+  ];
+
+  function onBack() {
+    selectPage(PAGE.HOME);
+  }
+
   return (
-    <div className="deck-view">
-      <div className="deck-view__stage">
-        <div
-          className={`deck-view__slider ${slideClass}`}
-          onAnimationEnd={handleAnimationEnd}
-        >
-          {/* key forces a fresh card per index, so it never animates a flip-back */}
-          <div
-            key={current}
-            className={`flip-card ${flipped ? "is-flipped" : ""}`}
-            onClick={flip}
-            role="button"
-            tabIndex={0}
-            aria-label={
-              flipped
-                ? "Card back side, click to flip"
-                : "Card front side, click to flip"
-            }
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                flip();
-              }
-            }}
-          >
-            <div className="flip-card__inner">
+    <>
+      <AppHeader
+        menuItems={menuItems}
+        onBack={onBack}
+        subTitle={currentDeck.name}
+      ></AppHeader>
+      <main>
+        <div className="deck-view">
+          <div className="deck-view__stage">
+            <div
+              className={`deck-view__slider ${slideClass}`}
+              onAnimationEnd={handleAnimationEnd}
+            >
+              {/* key forces a fresh card per index, so it never animates a flip-back */}
               <div
-                className="flip-card__face flip-card__face--front"
-                aria-hidden={flipped}
+                key={current}
+                className={`flip-card ${flipped ? "is-flipped" : ""}`}
+                onClick={flip}
+                role="button"
+                tabIndex={0}
+                aria-label={
+                  flipped
+                    ? "Card back side, click to flip"
+                    : "Card front side, click to flip"
+                }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    flip();
+                  }
+                }}
               >
-                <div className="check" onClick={onToggleCardSelection}>
-                  <CheckboxIcon checked={isSelected} />
-                </div>
-                <div className="flip-card__content">
-                  <Side lines={frontLines} />
-                </div>
-              </div>
-              <div
-                className="flip-card__face flip-card__face--back"
-                aria-hidden={!flipped}
-              >
-                <div className="check" onClick={onToggleCardSelection}>
-                  <CheckboxIcon checked={isSelected} />
-                </div>
-                <div className="flip-card__content">
-                  <Side lines={backLines} />
+                <div className="flip-card__inner">
+                  <div
+                    className="flip-card__face flip-card__face--front"
+                    aria-hidden={flipped}
+                  >
+                    <div className="check" onClick={onToggleCardSelection}>
+                      <CheckboxIcon checked={isSelected} />
+                    </div>
+                    <div className="flip-card__content">
+                      <Side lines={frontLines} />
+                    </div>
+                  </div>
+                  <div
+                    className="flip-card__face flip-card__face--back"
+                    aria-hidden={!flipped}
+                  >
+                    <div className="check" onClick={onToggleCardSelection}>
+                      <CheckboxIcon checked={isSelected} />
+                    </div>
+                    <div className="flip-card__content">
+                      <Side lines={backLines} />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <div className="deck-view__counter" aria-live="polite">
+            {current + 1} / {count}
+          </div>
+
+          <div className="deck-view__controls">
+            <button
+              type="button"
+              onClick={() => go("prev")}
+              disabled={busy || !canPrev}
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              onClick={flip}
+              disabled={busy}
+              className="deck-view__flip-btn"
+            >
+              Flip
+            </button>
+            <button
+              type="button"
+              onClick={() => go("next")}
+              disabled={busy || !canNext}
+            >
+              Next →
+            </button>
+          </div>
         </div>
-      </div>
-
-      <div className="deck-view__counter" aria-live="polite">
-        {current + 1} / {count}
-      </div>
-
-      <div className="deck-view__controls">
-        <button
-          type="button"
-          onClick={() => go("prev")}
-          disabled={busy || !canPrev}
-        >
-          ← Prev
-        </button>
-        <button
-          type="button"
-          onClick={flip}
-          disabled={busy}
-          className="deck-view__flip-btn"
-        >
-          Flip
-        </button>
-        <button
-          type="button"
-          onClick={() => go("next")}
-          disabled={busy || !canNext}
-        >
-          Next →
-        </button>
-      </div>
-    </div>
+      </main>
+    </>
   );
 }
