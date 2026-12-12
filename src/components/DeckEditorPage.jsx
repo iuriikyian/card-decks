@@ -39,8 +39,15 @@ export default function DeckEditorPage() {
 
   async function onDeckImport() {
     const data = await uploadFile();
+    const importDeck = Deck.fromText(data);
     if (data) {
-      setText(data);
+      const existingDeck = Deck.fromText(text);
+      if (existingDeck.cards.length === 0) {
+        setText(data);
+      } else {
+        existingDeck.cards = [...existingDeck.cards, ...importDeck.cards];
+        setText(existingDeck.toText());
+      }
     }
   }
 
