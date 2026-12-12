@@ -42,6 +42,10 @@ export default function DecksListPage() {
     { label: "backup", isSeparator: true },
     { label: "create backup", onClick: onBackup },
     { label: "restore from backup", onClick: onRestore },
+    {
+      label: "import from web",
+      onClick: () => selectPage(PAGE.IMPORT_WEB_DECK),
+    },
   ];
 
   return (

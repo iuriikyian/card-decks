@@ -1,0 +1,30 @@
+.import-decks-list {
+  width: 100%;
+}
+
+.import-decks-list ul {
+  /* width: 100%; */
+  padding-inline-start: 0;
+  margin-block-start: 0;
+  margin: var(--items-space);
+}
+
+.import-decks-list .deck {
+  display: flex;
+  flex-direction: column;
+  padding: var(--items-space);
+  margin: var(--items-space-2);
+  border: solid 1px var(--color-pale);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  box-shadow: var(--box-shadow);
+}
+
+.import-decks-list .deck .name {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+.import-decks-list .deck .file {
+  font-weight: 300;
+  font-style: italic;
+}

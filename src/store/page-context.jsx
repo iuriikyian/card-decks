@@ -7,6 +7,7 @@ export const PAGE = {
   EDIT_DECK: "edit-deck",
   HELP: "help",
   SELECT_DECK: "select-deck",
+  IMPORT_WEB_DECK: "import-web-deck",
 };
 
 export const PageContext = createContext({
