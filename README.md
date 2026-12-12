@@ -19,7 +19,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 - [x] Sample word stacks as text
 - [x] Prompt word stacks as text
-- [ ] Sample words stacks import selection dialog
+- [x] Sample words stacks import selection dialog
 - [x] Help page
 - [x] Common css styles
 - [x] Cards review modes
@@ -33,3 +33,4 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Menu-based commands
 - [x] Show cards stack name in cards view mode
 - [x] Idempotent movement of cards between decks
+- [ ] implement routing for navigation
