@@ -1,16 +1,12 @@
-import { use } from "react";
-import { fetchDecksIndex } from "../utils/http";
 import CardsDeckIcon from "../assets/CardsDeckIcon";
 import "./ImportDecksList.css";
 
-export default function ImportDecksList({ serverUrl, onSelected }) {
-  const decksList = use(fetchDecksIndex(serverUrl));
-
+export default function ImportDecksList({ serverUrl, onSelected, decks }) {
   return (
     <>
       <div className="import-decks-list">
         <ul>
-          {decksList.map((deck) => {
+          {decks.map((deck) => {
             return (
               <li
                 key={deck.file}
@@ -22,7 +18,9 @@ export default function ImportDecksList({ serverUrl, onSelected }) {
                 </div>
                 <div className="info">
                   <div className="name">{deck.name}</div>
-                  <div className="file">{deck.file}</div>
+                  <div className="file">
+                    {deck.size} cards in {deck.file}
+                  </div>
                 </div>
               </li>
             );

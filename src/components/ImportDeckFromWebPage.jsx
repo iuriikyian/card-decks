@@ -1,6 +1,7 @@
 import { Suspense, use, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Await } from "react-router-dom";
 
+import { fetchDecksIndex } from "../utils/http";
 import AppHeader from "./AppHeader";
 import { DecksContext } from "../store/decks-context";
 import ImportDecksList from "./ImportDecksList";
@@ -11,7 +12,6 @@ import { fetchDeck } from "../utils/http";
 const PUBLIC_DECKS_SRV = "http://localhost:5173/public-decks/";
 
 export default function ImportDeckFromWebPage() {
-  // const { selectPage } = use(PageContext);
   const navigate = useNavigate();
   const { createDeck } = use(DecksContext);
   const [deckForImport, setDeckForImport] = useState(null);
@@ -30,8 +30,9 @@ export default function ImportDeckFromWebPage() {
     modal.current.close();
     createDeck(deckForImport);
     navigate("..");
-    // selectPage(PAGE.HOME);
   }
+
+  const webDecksData = fetchDecksIndex(PUBLIC_DECKS_SRV);
 
   return (
     <>
@@ -56,10 +57,15 @@ export default function ImportDeckFromWebPage() {
         </Modal>
         <h2>Import from web</h2>
         <Suspense fallback={<p>Loading decks information...</p>}>
-          <ImportDecksList
-            serverUrl={PUBLIC_DECKS_SRV}
-            onSelected={onDeckSelected}
-          />
+          <Await resolve={webDecksData}>
+            {(loadedWebDecksData) => (
+              <ImportDecksList
+                decks={loadedWebDecksData}
+                serverUrl={PUBLIC_DECKS_SRV}
+                onSelected={onDeckSelected}
+              />
+            )}
+          </Await>
         </Suspense>
       </main>
     </>

@@ -24,6 +24,7 @@ function fetchFile(url, isJson = true) {
 }
 
 export function fetchDecksIndex(serverUrl) {
+  // returns Promise
   return fetchFile(serverUrl + "decks.json");
 }
 
