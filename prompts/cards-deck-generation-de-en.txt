@@ -1,0 +1,28 @@
+# for GPT-6 model
+Create data for a deck of 100 cards with texts for front and back sides.
+The front side contains most used German word. The back side - their translation in English.
+Strong german verbs must show their 3 forms. German nouns must have singular and plural forms.
+The data must be created as plain text in the format presented below (It is a sample for just 3 words.).
+All card must be in one list, separated with "==".
+
+==
+die Stadt
+die Städte
+--
+city
+==
+fahren
+fuhr
+gefahren
+--
+to go
+==
+neu
+--
+new
+==
+arbeiten
+--
+to work
+==
+<consequent words>

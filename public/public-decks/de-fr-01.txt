@@ -1,0 +1,532 @@
+de-fr-01
+==
+sein
+war
+gewesen
+--
+être
+==
+haben
+hatte
+gehabt
+--
+avoir
+==
+werden
+wurde
+geworden
+--
+devenir
+==
+können
+konnte
+gekonnt
+--
+pouvoir, être capable de
+==
+müssen
+musste
+gemusst
+--
+devoir
+==
+sagen
+sagte
+gesagt
+--
+dire
+==
+machen
+machte
+gemacht
+--
+faire
+==
+geben
+gab
+gegeben
+--
+donner
+==
+kommen
+kam
+gekommen
+--
+venir
+==
+sollen
+sollte
+gesollt
+--
+devoir, être censé
+==
+wollen
+wollte
+gewollt
+--
+vouloir
+==
+gehen
+ging
+gegangen
+--
+aller, marcher
+==
+wissen
+wusste
+gewusst
+--
+savoir
+==
+sehen
+sah
+gesehen
+--
+voir
+==
+lassen
+ließ
+gelassen
+--
+laisser
+==
+stehen
+stand
+gestanden
+--
+être debout
+==
+finden
+fand
+gefunden
+--
+trouver
+==
+bleiben
+blieb
+geblieben
+--
+rester
+==
+liegen
+lag
+gelegen
+--
+être couché, se trouver
+==
+heißen
+hieß
+geheißen
+--
+s'appeler
+==
+denken
+dachte
+gedacht
+--
+penser
+==
+nehmen
+nahm
+genommen
+--
+prendre
+==
+dürfen
+durfte
+gedurft
+--
+avoir le droit de
+==
+sprechen
+sprach
+gesprochen
+--
+parler
+==
+bringen
+brachte
+gebracht
+--
+apporter
+==
+fahren
+fuhr
+gefahren
+--
+aller, conduire
+==
+lesen
+las
+gelesen
+--
+lire
+==
+schreiben
+schrieb
+geschrieben
+--
+écrire
+==
+essen
+aß
+gegessen
+--
+manger
+==
+trinken
+trank
+getrunken
+--
+boire
+==
+schlafen
+schlief
+geschlafen
+--
+dormir
+==
+laufen
+lief
+gelaufen
+--
+courir, marcher
+==
+helfen
+half
+geholfen
+--
+aider
+==
+treffen
+traf
+getroffen
+--
+rencontrer
+==
+tragen
+trug
+getragen
+--
+porter
+==
+der Mensch
+die Menschen
+--
+l'être humain
+==
+die Frau
+die Frauen
+--
+la femme
+==
+der Mann
+die Männer
+--
+l'homme
+==
+das Kind
+die Kinder
+--
+l'enfant
+==
+die Familie
+die Familien
+--
+la famille
+==
+der Freund
+die Freunde
+--
+l'ami
+==
+die Zeit
+die Zeiten
+--
+le temps
+==
+der Tag
+die Tage
+--
+le jour
+==
+das Jahr
+die Jahre
+--
+l'année
+==
+die Woche
+die Wochen
+--
+la semaine
+==
+der Monat
+die Monate
+--
+le mois
+==
+die Nacht
+die Nächte
+--
+la nuit
+==
+das Leben
+die Leben
+--
+la vie
+==
+die Welt
+die Welten
+--
+le monde
+==
+das Haus
+die Häuser
+--
+la maison
+==
+die Stadt
+die Städte
+--
+la ville
+==
+das Land
+die Länder
+--
+le pays
+==
+die Arbeit
+die Arbeiten
+--
+le travail
+==
+die Schule
+die Schulen
+--
+l'école
+==
+das Buch
+die Bücher
+--
+le livre
+==
+das Wort
+die Wörter
+--
+le mot
+==
+die Frage
+die Fragen
+--
+la question
+==
+die Antwort
+die Antworten
+--
+la réponse
+==
+der Name
+die Namen
+--
+le nom
+==
+der Weg
+die Wege
+--
+le chemin
+==
+das Geld
+--
+l'argent
+==
+das Wasser
+--
+l'eau
+==
+das Essen
+--
+la nourriture
+==
+das Auto
+die Autos
+--
+la voiture
+==
+die Straße
+die Straßen
+--
+la rue
+==
+die Tür
+die Türen
+--
+la porte
+==
+der Kopf
+die Köpfe
+--
+la tête
+==
+die Hand
+die Hände
+--
+la main
+==
+das Auge
+die Augen
+--
+l'œil
+==
+der Körper
+die Körper
+--
+le corps
+==
+gut
+--
+bon, bien
+==
+neu
+--
+nouveau
+==
+groß
+--
+grand
+==
+klein
+--
+petit
+==
+alt
+--
+vieux, ancien
+==
+jung
+--
+jeune
+==
+schön
+--
+beau
+==
+wichtig
+--
+important
+==
+richtig
+--
+correct, juste
+==
+falsch
+--
+faux, incorrect
+==
+lang
+--
+long
+==
+kurz
+--
+court, bref
+==
+schnell
+--
+rapide, vite
+==
+langsam
+--
+lent, lentement
+==
+leicht
+--
+léger, facile
+==
+schwer
+--
+lourd, difficile
+==
+viel
+--
+beaucoup
+==
+wenig
+--
+peu
+==
+immer
+--
+toujours
+==
+nie
+--
+jamais
+==
+heute
+--
+aujourd'hui
+==
+morgen
+--
+demain
+==
+gestern
+--
+hier
+==
+hier
+--
+ici
+==
+dort
+--
+là-bas
+==
+jetzt
+--
+maintenant
+==
+später
+--
+plus tard
+==
+sehr
+--
+très
+==
+auch
+--
+aussi
+==
+nicht
+--
+ne... pas
+==
+aber
+--
+mais
+==
+und
+--
+et
+==
+oder
+--
+ou
+==
+weil
+--
+parce que
+==
+mit
+--
+avec
+==
+für
+--
+pour
+==
+von
+--
+de, depuis
+==

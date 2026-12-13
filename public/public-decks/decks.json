@@ -1,6 +1,17 @@
 [
   {
+    "name": "de-en-01",
+    "file": "de-en-01.txt",
+    "size": 107
+  },
+  {
+    "name": "de-fr-01",
+    "file": "de-fr-01.txt",
+    "size": 107
+  },
+  {
     "name": "de-ru-01",
-    "file": "de-ru-01.txt"
+    "file": "de-ru-01.txt",
+    "size": 108
   }
 ]
