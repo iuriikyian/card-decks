@@ -1,14 +1,12 @@
 import { useState } from "react";
 import DecksStorage from "../storage/DecksStorage";
-import { DecksContext } from "./decks-context";
 import Deck from "../utils/Deck";
+import { DecksContext } from "./decks-context";
 
 const storage = new DecksStorage("cdecks", localStorage);
 
 export function DecksContextProvider({ children }) {
   const [decksIndex, setDecksIndex] = useState(null);
-  const [currentDeck, setCurrentDeck] = useState(null);
-  const [currentDeckState, setCurrentDeckState] = useState(null);
 
   function reloadDecksIndex() {
     setDecksIndex(storage.load_index());
@@ -19,29 +17,26 @@ export function DecksContextProvider({ children }) {
     reloadDecksIndex();
   }
 
-  function selectCurrentDeck(deckId) {
-    let deck = null;
-    let deckState = null;
-    if (deckId) {
-      deck = storage.load(deckId);
-      deckState = storage.load_state(deckId);
-    }
-    setCurrentDeck(deck);
-    setCurrentDeckState(deckState);
+  function getDeck(deckId) {
+    return storage.load(deckId);
   }
 
-  function shuffleCurrentDeckCards() {
-    setCurrentDeck((prev) => prev.clone().shuffleCards());
+  function saveDeck(deck) {
+    storage.save(deck);
+    reloadDecksIndex();
+  }
+
+  function getDeckState(deckId) {
+    return storage.load_state(deckId);
+  }
+
+  function saveDeckState(deckId, deckState) {
+    storage.save_state(deckId, deckState);
+    reloadDecksIndex();
   }
 
   function createDeck(deck) {
     storage.save(deck, 0);
-    reloadDecksIndex();
-  }
-
-  function saveDeck(deck) {
-    const deckState = storage.load_state(deck.id);
-    storage.save(deck, deckState.getSelectedCount());
     reloadDecksIndex();
   }
 
@@ -71,73 +66,40 @@ export function DecksContextProvider({ children }) {
     }
   }
 
-  function saveCurrentDeckState() {
-    if (currentDeckState && currentDeck) {
-      storage.save_state(currentDeck.id, currentDeckState);
-      reloadDecksIndex();
-    }
-  }
-
-  function toggleCardSelection(cardSides) {
-    setCurrentDeckState((prev) => {
-      const state = prev.clone();
-      state.setSelected(cardSides, !prev.selected(cardSides));
-      return state;
-    });
-  }
-
-  function selectDeckReviewMode(reviewMode) {
-    setCurrentDeckState((prev) => {
-      const newState = prev.clone();
-      newState.reviewMode = reviewMode;
-      return newState;
-    });
-  }
-
-  function moveSelectedCards(targetDeckId) {
+  function moveSelectedCards(sourceDeckId, targetDeckId) {
     console.log("target: ", targetDeckId);
-    setCurrentDeck((prev) => {
-      const targetDeck = storage.load(targetDeckId);
-      const sourceCards = [];
-      prev.cards.forEach((card) => {
-        if (currentDeckState.selected(card)) {
-          if (!targetDeck.hasCard(card)) {
-            targetDeck.cards.push(card);
-          }
-        } else {
-          sourceCards.push(card);
+    const sourceDeck = getDeck(sourceDeckId);
+    const sourceDeckState = getDeckState(sourceDeckId);
+    const targetDeck = storage.load(targetDeckId);
+    const sourceCards = [];
+    sourceDeck.cards.forEach((card) => {
+      if (sourceDeckState.selected(card)) {
+        if (!targetDeck.hasCard(card)) {
+          targetDeck.cards.push(card);
         }
-      });
-      storage.save(targetDeck);
-      const newDeck = prev.clone();
-      newDeck.cards = sourceCards;
-      storage.save(newDeck);
-      return newDeck;
+      } else {
+        sourceCards.push(card);
+      }
     });
-    setCurrentDeckState((prev) => {
-      const newState = prev.clone(true);
-      storage.save_state(targetDeckId, newState);
-      return newState;
-    });
+    sourceDeck.cards = sourceCards;
+    storage.save(sourceDeck);
+    storage.save_state(sourceDeckId, sourceDeckState.clone(true));
+    storage.save(targetDeck);
     reloadDecksIndex();
   }
 
   const contextValue = {
-    decksIndex: decksIndex,
-    currentDeck: currentDeck,
-    currentDeckState: currentDeckState,
-    reloadDecksIndex: reloadDecksIndex,
-    selectCurrentDeck: selectCurrentDeck,
-    shuffleCurrentDeckCards: shuffleCurrentDeckCards,
+    decksIndex,
+    reloadDecksIndex,
     createDeck: createDeck,
-    saveDeck: saveDeck,
     deleteDeck: deleteDeck,
     getBackupData: getBackupData,
     restoreBackup: restoreBackup,
-    saveCurrentDeckState: saveCurrentDeckState,
-    toggleCardSelection: toggleCardSelection,
-    selectDeckReviewMode: selectDeckReviewMode,
     moveSelectedCards: moveSelectedCards,
+    getDeck,
+    saveDeck,
+    getDeckState,
+    saveDeckState,
   };
 
   return <DecksContext value={contextValue}>{children}</DecksContext>;

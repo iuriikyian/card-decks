@@ -1,14 +1,18 @@
 import { use, useRef, useState } from "react";
 import DecksList from "./DecksList";
+import AppHeader from "./AppHeader";
 import Modal from "./Modal";
 import "./TargetDeckSelectionPage.css";
 import { DecksContext } from "../store/decks-context";
-import { PageContext, PAGE } from "../store/page-context";
+import { useNavigate, useParams } from "react-router-dom";
 
 export default function TargetDeckSelectionPage() {
-  const { decksIndex, currentDeck, currentDeckState, moveSelectedCards } =
+  const navigate = useNavigate();
+  const { decksIndex, getDeck, getDeckState, moveSelectedCards } =
     use(DecksContext);
-  const { selectPage } = use(PageContext);
+  const params = useParams();
+  const [sourceDeck] = useState(getDeck(params.deckId));
+  const [sourceDeckState] = useState(getDeckState(params.deckId));
   const [targetDeckId, setTargetDeckId] = useState();
   const modal = useRef();
 
@@ -18,11 +22,11 @@ export default function TargetDeckSelectionPage() {
   }
   function onMoveCards() {
     modal.current.close();
-    moveSelectedCards(targetDeckId);
-    selectPage(PAGE.EDIT_DECK);
+    moveSelectedCards(params.deckId, targetDeckId);
+    navigate("..", { relative: "path" });
   }
 
-  const cardsCount = currentDeckState.getSelectedCount();
+  const cardsCount = sourceDeckState.getSelectedCount();
   const cardsSuffix = cardsCount === 1 ? "" : "s";
   const targetDeckName = targetDeckId
     ? decksIndex[targetDeckId].name
@@ -48,6 +52,10 @@ export default function TargetDeckSelectionPage() {
           </form>
         </section>
       </Modal>
+      <AppHeader
+        onBack={() => navigate("..", { relative: "path" })}
+        subTitle={sourceDeck.name}
+      ></AppHeader>{" "}
       <section className="target-selection">
         <header>
           Select target deck to move the selected {cardsCount} card{cardsSuffix}{" "}
@@ -56,7 +64,7 @@ export default function TargetDeckSelectionPage() {
         <section>
           {!hasTargetStacks && <p>Target cards stecks are not found.</p>}
           {hasTargetStacks && (
-            <DecksList skipDeckId={currentDeck.id} onSelected={onShowConfirm} />
+            <DecksList skipDeckId={params.deckId} onSelected={onShowConfirm} />
           )}
         </section>
       </section>

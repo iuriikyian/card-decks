@@ -1,15 +1,18 @@
-import AppHeader from "./AppHeader";
-import { PAGE, PageContext } from "../store/page-context";
-import { DecksContext } from "../store/decks-context";
 import { Suspense, use, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+import AppHeader from "./AppHeader";
+import { DecksContext } from "../store/decks-context";
 import ImportDecksList from "./ImportDecksList";
 import Modal from "./Modal";
 import { fetchDeck } from "../utils/http";
 
+// TODO: move in config / use current host
 const PUBLIC_DECKS_SRV = "http://localhost:5173/public-decks/";
 
 export default function ImportDeckFromWebPage() {
-  const { selectPage } = use(PageContext);
+  // const { selectPage } = use(PageContext);
+  const navigate = useNavigate();
   const { createDeck } = use(DecksContext);
   const [deckForImport, setDeckForImport] = useState(null);
   const modal = useRef();
@@ -26,13 +29,14 @@ export default function ImportDeckFromWebPage() {
   async function onImportDeck() {
     modal.current.close();
     createDeck(deckForImport);
-    selectPage(PAGE.HOME);
+    navigate("..");
+    // selectPage(PAGE.HOME);
   }
 
   return (
     <>
       <AppHeader
-        onBack={() => selectPage(PAGE.HOME)}
+        onBack={() => navigate("..")}
         subTitle="import deck"
       ></AppHeader>
       <main>

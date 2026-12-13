@@ -3,7 +3,6 @@ import { fetchDecksIndex } from "../utils/http";
 import "./ImportDecksList.css";
 
 export default function ImportDecksList({ serverUrl, onSelected }) {
-  console.log("rendering: ImportDecksList");
   const decksList = use(fetchDecksIndex(serverUrl));
 
   return (

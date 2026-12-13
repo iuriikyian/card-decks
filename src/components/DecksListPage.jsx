@@ -1,19 +1,15 @@
 import { use } from "react";
+import { Link, useNavigate } from "react-router-dom";
+
+import AppHeader from "./AppHeader";
 import DecksList from "./DecksList";
 import { DecksContext } from "../store/decks-context";
-import AppHeader from "./AppHeader";
-import { PageContext, PAGE } from "../store/page-context";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
 
 export default function DecksListPage() {
-  const { selectPage } = use(PageContext);
-  const {
-    decksIndex,
-    selectCurrentDeck,
-    restoreBackup,
-    getBackupData,
-    reloadDecksIndex,
-  } = use(DecksContext);
+  const { decksIndex, restoreBackup, getBackupData, reloadDecksIndex } =
+    use(DecksContext);
+  const navigate = useNavigate();
   const hasDecks = decksIndex && Object.keys(decksIndex).length > 0;
 
   async function onBackup() {
@@ -28,23 +24,21 @@ export default function DecksListPage() {
   }
 
   function onCreateDeck() {
-    selectCurrentDeck(null);
-    selectPage(PAGE.EDIT_DECK);
+    navigate("deck-create");
   }
 
   function onOpenDeck(deckId) {
-    selectCurrentDeck(deckId);
-    selectPage(PAGE.VIEW_DECK);
+    navigate(`deck/${deckId}`);
   }
   const menuItems = [
     { label: "create", onClick: onCreateDeck },
-    { label: "help", onClick: () => selectPage(PAGE.HELP) },
+    { label: "help", onClick: () => navigate("help") },
     { label: "backup", isSeparator: true },
     { label: "create backup", onClick: onBackup },
     { label: "restore from backup", onClick: onRestore },
     {
       label: "import from web",
-      onClick: () => selectPage(PAGE.IMPORT_WEB_DECK),
+      onClick: () => navigate("deck-import-web"),
     },
   ];
 
@@ -58,7 +52,9 @@ export default function DecksListPage() {
         {!hasDecks && (
           <div className="decks-list empty">
             <h2>There are no card decks</h2>
-            <button onClick={onCreateDeck}>Create deck</button>
+            <Link className="link-btn" to="deck-create">
+              Create deck
+            </Link>
           </div>
         )}
       </main>

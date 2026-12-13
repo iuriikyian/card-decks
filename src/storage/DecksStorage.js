@@ -80,17 +80,26 @@ export default class DecksStorage {
     }
     this.save_index();
   }
-  save(deck, selectedCount = 0) {
+  save(deck) {
     // save cards stack
     const key = this._get_key(KEY_PREFIX, deck.id);
     this.storage.setItem(key, deck.toText());
     // update index
     const index = this.get_index();
-    index[deck.id] = {
-      name: deck.name,
-      size: deck.cards.length,
-      selected: selectedCount,
-    };
+    const deckInfo = index[deck.id];
+    if (deckInfo) {
+      index[deck.id] = {
+        ...deckInfo,
+        name: deck.name,
+        size: deck.cards.length,
+      };
+    } else {
+      index[deck.id] = {
+        name: deck.name,
+        size: deck.cards.length,
+        selected: 0,
+      };
+    }
     this.save_index();
   }
   remove(deckId) {

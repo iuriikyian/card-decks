@@ -1,28 +1,32 @@
 import { useState, useRef, use } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import Deck from "../utils/Deck";
 import Modal from "./Modal";
-import "./DeckEditorPage.css";
 import AppHeader from "./AppHeader";
 import { DecksContext } from "../store/decks-context";
-import { PAGE, PageContext } from "../store/page-context";
 import { uploadFile } from "../utils/FileUtils";
+import "./DeckEditorPage.css";
 
 export default function DeckEditorPage() {
-  const { selectPage } = use(PageContext);
-  const { createDeck, saveDeck, currentDeck, selectCurrentDeck, deleteDeck } =
-    use(DecksContext);
-  const [text, setText] = useState(currentDeck ? currentDeck.toText() : "");
+  const params = useParams();
+  const { createDeck, saveDeck, deleteDeck, getDeck } = use(DecksContext);
+  const navigate = useNavigate();
+  let deck;
+  if (params.deckId) {
+    deck = getDeck(params.deckId);
+    // TODO: error handling
+  }
+  const [text, setText] = useState(deck ? deck.toText() : "");
   const modal = useRef();
 
   function onSave() {
     const deck = Deck.fromText(text);
-    if (currentDeck) {
+    if (params.deckId) {
       saveDeck(deck);
-      selectCurrentDeck(deck.id);
-      selectPage(PAGE.VIEW_DECK);
+      navigate("../deck/" + deck);
     } else {
       createDeck(deck);
-      selectPage(PAGE.HOME);
+      navigate("..");
     }
   }
 
@@ -32,9 +36,8 @@ export default function DeckEditorPage() {
 
   function onDeleteDeck() {
     modal.current.close();
-    deleteDeck(currentDeck.id);
-    selectCurrentDeck(null);
-    selectPage(PAGE.HOME);
+    deleteDeck(deck.id);
+    navigate("..");
   }
 
   async function onDeckImport() {
@@ -67,7 +70,11 @@ export default function DeckEditorPage() {
   ];
 
   function onBack() {
-    selectPage(currentDeck ? PAGE.VIEW_DECK : PAGE.HOME);
+    if (params.deckId) {
+      navigate("..", { relative: "path" });
+    } else {
+      navigate("..");
+    }
   }
 
   return (
@@ -77,10 +84,7 @@ export default function DeckEditorPage() {
           <h2>Confirmation</h2>
         </header>
         <section className="modal-delete">
-          <p>
-            Delete cards stack {currentDeck ? "'" + currentDeck.name + "'" : ""}
-            ?
-          </p>
+          <p>Delete cards stack {deck ? "'" + deck.name + "'" : ""}?</p>
           <form method="dialog" className="modal-commands">
             <button>Cancel</button>
             <button type="button" onClick={onDeleteDeck}>
@@ -93,7 +97,7 @@ export default function DeckEditorPage() {
       <AppHeader
         onBack={onBack}
         menuItems={menuItems}
-        subTitle={currentDeck ? currentDeck.name : "<< new deck >>"}
+        subTitle={deck ? deck.name : "<< new deck >>"}
       ></AppHeader>
       <main>
         <section className="deck-editor">

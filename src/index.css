@@ -37,3 +37,18 @@ main {
   display: flex;
   flex-direction: column;
 }
+
+.link-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.link-btn:hover {
+  background: #1d4ed8;
+}
+.link-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+}

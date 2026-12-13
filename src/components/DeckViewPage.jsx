@@ -1,9 +1,11 @@
 import { use, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+
+import AppHeader from "./AppHeader";
 import { CheckboxIcon } from "../assets/CheckboxIcon";
 import { DecksContext } from "../store/decks-context";
-import { PageContext, PAGE } from "../store/page-context";
 import { downloadFilePicker } from "../utils/FileUtils";
-import AppHeader from "./AppHeader";
+
 import "./DeckViewPage.css";
 
 /**
@@ -53,21 +55,21 @@ function isTypingTarget(el) {
 }
 
 export default function DeckViewPage({ loop = false, keyboard = true }) {
-  const { selectPage } = use(PageContext);
-  const {
-    currentDeck,
-    currentDeckState,
-    toggleCardSelection,
-    selectDeckReviewMode,
-    shuffleCurrentDeckCards,
-  } = use(DecksContext);
-  const cards = currentDeck.cards;
+  const params = useParams();
+  const navigate = useNavigate();
+  const { getDeck, saveDeck, getDeckState, saveDeckState } = use(DecksContext);
+  const [deck, setDeck] = useState(
+    params.deckId ? getDeck(params.deckId) : null,
+  );
+  const [deckState, setDeckState] = useState(
+    params.deckId ? getDeckState(params.deckId) : null,
+  );
+  // TODO: error handling
+  const cards = deck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
 
   const [index, setIndex] = useState(0);
-  const [flipped, setFlipped] = useState(
-    currentDeckState.reviewMode === "back",
-  );
+  const [flipped, setFlipped] = useState(deckState.reviewMode === "back");
   // phase: "idle" | "out" (current card leaving) | "in" (new card arriving)
   const [slide, setSlide] = useState({ phase: "idle", dir: null });
 
@@ -88,9 +90,13 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
         e.ctrlKey ||
         e.metaKey ||
         e.shiftKey
-      )
+      ) {
         return;
-      if (isTypingTarget(e.target)) return; // don't steal keys while typing
+      }
+      if (isTypingTarget(e.target)) {
+        return; // don't steal keys while typing
+      }
+      const currentCards = cards[current] ?? [[], []];
 
       switch (e.key) {
         case "ArrowLeft":
@@ -111,7 +117,11 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
           break;
         case " ":
           e.preventDefault();
-          toggleCardSelection(cards[current] ?? [[], []]);
+          setDeckState((prev) => {
+            const state = prev.clone();
+            state.setSelected(currentCards, !prev.selected(currentCards));
+            return state;
+          });
           break;
         default:
       }
@@ -119,19 +129,19 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [keyboard, busy, current, count, loop, cards, toggleCardSelection]);
+  }, [keyboard, busy, current, count, loop, cards]);
 
   if (count === 0) {
     const menuItems = [
       { label: "commands", isSeparator: true },
-      { label: "edit", onClick: () => selectPage(PAGE.EDIT_DECK) },
+      { label: "edit", onClick: () => navigate("edit") },
     ];
     return (
       <>
         <AppHeader
           menuItems={menuItems}
           onBack={onBack}
-          subTitle={currentDeck.name}
+          subTitle={deck.name}
         ></AppHeader>
         <div className="deck-view deck-view--empty">No cards to show.</div>
       </>
@@ -141,12 +151,16 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
   const [frontLines, backLines] = currentCardSides;
   const canPrev = getTargetIndex(current, "prev", count, loop) !== null;
   const canNext = getTargetIndex(current, "next", count, loop) !== null;
-  const isSelected = currentDeckState.selected(currentCardSides);
+  const isSelected = deckState.selected(currentCardSides);
 
   function onToggleCardSelection(evt) {
     evt.preventDefault();
     evt.stopPropagation();
-    toggleCardSelection(currentCardSides);
+    setDeckState((prev) => {
+      const state = prev.clone();
+      state.setSelected(currentCardSides, !prev.selected(currentCardSides));
+      return state;
+    });
   }
 
   const go = (dir) => {
@@ -174,9 +188,9 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
 
       // next card side selection
       let isNextCardFlipped = false;
-      if (currentDeckState.reviewMode === "back") {
+      if (deckState.reviewMode === "back") {
         isNextCardFlipped = true;
-      } else if (currentDeckState.reviewMode === "mixed") {
+      } else if (deckState.reviewMode === "mixed") {
         isNextCardFlipped = Math.random() - 0.5 >= 0;
       }
       setFlipped(isNextCardFlipped);
@@ -194,42 +208,58 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
     slideClass = slide.dir === "next" ? "slide-in-right" : "slide-in-left";
   }
 
+  function selectDeckReviewMode(reviewMode) {
+    setDeckState((prev) => {
+      const newState = prev.clone();
+      newState.reviewMode = reviewMode;
+      return newState;
+    });
+  }
+
+  function shuffleCurrentDeckCards() {
+    setDeck((prev) => prev.clone().shuffleCards());
+  }
+
   async function onExport() {
-    await downloadFilePicker(
-      currentDeck.toText(),
-      `${currentDeck.name}.cards-stack.txt`,
-    );
+    await downloadFilePicker(deck.toText(), `${deck.name}.cards-stack.txt`);
+  }
+
+  function onMoveSelectedCards() {
+    saveDeckState(params.deckId, deckState);
+    navigate("move-selected");
   }
 
   const menuItems = [
     { label: "review-mode", isSeparator: true },
     {
       label: "front side",
-      checked: currentDeckState.reviewMode === "front",
+      checked: deckState.reviewMode === "front",
       onClick: () => selectDeckReviewMode("front"),
     },
     {
       label: "back side",
-      checked: currentDeckState.reviewMode === "back",
+      checked: deckState.reviewMode === "back",
       onClick: () => selectDeckReviewMode("back"),
     },
     {
       label: "mixed sides",
-      checked: currentDeckState.reviewMode == "mixed",
+      checked: deckState.reviewMode == "mixed",
       onClick: () => selectDeckReviewMode("mixed"),
     },
     { label: "commands", isSeparator: true },
     { label: "shuffle", onClick: shuffleCurrentDeckCards },
-    { label: "edit", onClick: () => selectPage(PAGE.EDIT_DECK) },
+    { label: "edit", onClick: () => navigate("edit") },
     {
       label: "move selected",
-      onClick: () => selectPage(PAGE.SELECT_DECK),
+      onClick: onMoveSelectedCards,
     },
     { label: "export", onClick: onExport },
   ];
 
   function onBack() {
-    selectPage(PAGE.HOME);
+    saveDeck(deck);
+    saveDeckState(params.deckId, deckState);
+    navigate("..");
   }
 
   return (
@@ -237,7 +267,7 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
       <AppHeader
         menuItems={menuItems}
         onBack={onBack}
-        subTitle={currentDeck.name}
+        subTitle={deck.name}
       ></AppHeader>
       <main>
         <div className="deck-view">
