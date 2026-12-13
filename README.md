@@ -34,7 +34,7 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] Show cards stack name in cards view mode
 - [x] Idempotent movement of cards between decks
 - [x] implement routing for navigation
-- [ ] export to Email
+- [x] export to Email / Clipboard
 - [x] selection commands: all, invert, clear
 - [x] app icon
 - [x] deck item icon in decks list

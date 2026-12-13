@@ -248,6 +248,19 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
     await downloadFilePicker(deck.toText(), `${deck.name}.cards-stack.txt`);
   }
 
+  function onExportEmail() {
+    const subject = `cards deck: ${deck.name}`;
+    const body = deck.toText(false);
+    const href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    window.open(href, "_blank", "noopener,noreferrer");
+  }
+
+  async function onExportToClipboard() {
+    const body = deck.toText(false);
+    await navigator.clipboard.writeText(body);
+  }
+
   function onMoveSelectedCards() {
     saveDeckState(params.deckId, deckState);
     navigate("move-selected");
@@ -281,7 +294,9 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
     { label: "commands", isSeparator: true },
     { label: "shuffle", onClick: shuffleCurrentDeckCards },
     { label: "edit", onClick: () => navigate("edit") },
-    { label: "export", onClick: onExport },
+    { label: "export as File", onClick: onExport },
+    { label: "export as Email", onClick: onExportEmail },
+    { label: "export to Clipboard", onClick: onExportToClipboard },
   ];
 
   function onBack() {
