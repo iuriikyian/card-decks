@@ -36,5 +36,6 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] implement routing for navigation
 - [ ] export to Email
 - [x] selection commands: all, invert, clear
-- [ ] app icon
-- [ ] deck item icon in decks list
+- [x] app icon
+- [x] deck item icon in decks list
+- [x] empty state start view

@@ -11,13 +11,22 @@
 
 .decks-list .deck {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   padding: var(--items-space);
   margin: var(--items-space-2);
   border: solid 1px var(--color-pale);
   border-radius: var(--border-radius);
   cursor: pointer;
   box-shadow: var(--box-shadow);
+}
+
+.decks-list .deck .icon {
+  flex-grow: 0;
+}
+
+.decks-list .deck .info {
+  flex-grow: 2;
+  padding-left: var(--items-space);
 }
 
 .decks-list .deck .name {

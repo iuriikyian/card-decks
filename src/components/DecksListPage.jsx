@@ -5,6 +5,9 @@ import AppHeader from "./AppHeader";
 import DecksList from "./DecksList";
 import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
+import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
+
+import "./DecksListPage.css";
 
 export default function DecksListPage() {
   const { decksIndex, restoreBackup, getBackupData, reloadDecksIndex } =
@@ -45,12 +48,15 @@ export default function DecksListPage() {
   return (
     <>
       <AppHeader menuItems={menuItems}></AppHeader>
-      <main>
+      <main className="decks-list-page">
         {hasDecks && (
           <DecksList decksIndex={decksIndex} onSelected={onOpenDeck} />
         )}
         {!hasDecks && (
           <div className="decks-list empty">
+            <div className="logo">
+              <CardsDeckLargeIcon />
+            </div>
             <h2>There are no card decks</h2>
             <Link className="link-btn" to="deck-create">
               Create deck

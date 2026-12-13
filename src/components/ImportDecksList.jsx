@@ -1,5 +1,6 @@
 import { use } from "react";
 import { fetchDecksIndex } from "../utils/http";
+import CardsDeckIcon from "../assets/CardsDeckIcon";
 import "./ImportDecksList.css";
 
 export default function ImportDecksList({ serverUrl, onSelected }) {
@@ -16,8 +17,13 @@ export default function ImportDecksList({ serverUrl, onSelected }) {
                 className="deck"
                 onClick={() => onSelected(serverUrl + deck.file)}
               >
-                <div className="name">{deck.name}</div>
-                <div className="file">{deck.file}</div>
+                <div className="icon">
+                  <CardsDeckIcon size={32} />
+                </div>
+                <div className="info">
+                  <div className="name">{deck.name}</div>
+                  <div className="file">{deck.file}</div>
+                </div>
               </li>
             );
           })}

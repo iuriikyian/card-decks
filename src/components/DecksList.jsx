@@ -1,5 +1,6 @@
 import { use } from "react";
 import { DecksContext } from "../store/decks-context";
+import CardsDeckIcon from "../assets/CardsDeckIcon";
 import "./DecksList.css";
 
 export default function DecksList({ onSelected, skipDeckId = null }) {
@@ -26,9 +27,14 @@ export default function DecksList({ onSelected, skipDeckId = null }) {
                 className="deck"
                 onClick={() => onSelected(deckId)}
               >
-                <div className="name">{item.name}</div>
-                <div className="counts">
-                  {item.size} card{suffix}, {item.selected || 0} selected
+                <div className="icon">
+                  <CardsDeckIcon size={32} />
+                </div>
+                <div className="info">
+                  <div className="name">{item.name}</div>
+                  <div className="counts">
+                    {item.size} card{suffix}, {item.selected || 0} selected
+                  </div>
                 </div>
               </li>
             );

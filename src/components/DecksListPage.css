@@ -1,0 +1,11 @@
+.decks-list-page .logo {
+  text-align: center;
+}
+
+.decks-list-page .decks-list.empty {
+  text-align: center;
+}
+
+.decks-list-page .decks-list.empty h2 {
+  color: var(--color-text);
+}

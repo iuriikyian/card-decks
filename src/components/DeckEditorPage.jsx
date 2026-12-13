@@ -7,6 +7,18 @@ import { DecksContext } from "../store/decks-context";
 import { uploadFile } from "../utils/FileUtils";
 import "./DeckEditorPage.css";
 
+const PLACEHOLDER_TEXT = [
+  "deck-name",
+  "==",
+  "card 1 front side lines",
+  "--",
+  "card 1 back side lines",
+  "==",
+  "card 2 front side lines",
+  "--",
+  "card 2 back side lines",
+  "==",
+].join("\n");
 export default function DeckEditorPage() {
   const params = useParams();
   const { createDeck, saveDeck, deleteDeck, getDeck } = use(DecksContext);
@@ -103,6 +115,7 @@ export default function DeckEditorPage() {
         <section className="deck-editor">
           <div className="content">
             <textarea
+              placeholder={PLACEHOLDER_TEXT}
               value={text}
               onChange={(evt) => setText(evt.target.value)}
             ></textarea>
