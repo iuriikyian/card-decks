@@ -216,6 +216,30 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
     });
   }
 
+  function onChangeSelection(command) {
+    if (command === "clear") {
+      setDeckState((prev) => prev.clone(true));
+    } else if (command === "select-all") {
+      setDeckState((prev) => {
+        const newState = prev.clone();
+        deck.cards.forEach((card) => {
+          newState.setSelected(card, true);
+        });
+        return newState;
+      });
+    } else if (command === "invert") {
+      setDeckState((prev) => {
+        const newState = prev.clone(true);
+        deck.cards.forEach((card) => {
+          if (!prev.selected(card)) {
+            newState.setSelected(card, true);
+          }
+        });
+        return newState;
+      });
+    }
+  }
+
   function shuffleCurrentDeckCards() {
     setDeck((prev) => prev.clone().shuffleCards());
   }
@@ -246,13 +270,17 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
       checked: deckState.reviewMode == "mixed",
       onClick: () => selectDeckReviewMode("mixed"),
     },
-    { label: "commands", isSeparator: true },
-    { label: "shuffle", onClick: shuffleCurrentDeckCards },
-    { label: "edit", onClick: () => navigate("edit") },
+    { label: "selection", isSeparator: true },
+    { label: "select all", onClick: () => onChangeSelection("select-all") },
+    { label: "invert selection", onClick: () => onChangeSelection("invert") },
+    { label: "clear selection", onClick: () => onChangeSelection("clear") },
     {
       label: "move selected",
       onClick: onMoveSelectedCards,
     },
+    { label: "commands", isSeparator: true },
+    { label: "shuffle", onClick: shuffleCurrentDeckCards },
+    { label: "edit", onClick: () => navigate("edit") },
     { label: "export", onClick: onExport },
   ];
 
@@ -324,7 +352,7 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
           </div>
 
           <div className="deck-view__counter" aria-live="polite">
-            {current + 1} / {count}
+            {current + 1} / {count} (selected: {deckState.getSelectedCount()})
           </div>
 
           <div className="deck-view__controls">
