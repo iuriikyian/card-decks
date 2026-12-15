@@ -1,10 +1,12 @@
 import { use, useRef, useState } from "react";
-import DecksList from "./DecksList";
-import AppHeader from "./AppHeader";
-import Modal from "./Modal";
-import "./TargetDeckSelectionPage.css";
-import { DecksContext } from "../store/decks-context";
 import { useNavigate, useParams } from "react-router-dom";
+
+import DecksList from "../components/DecksList";
+import AppHeader from "../components/AppHeader";
+import Modal from "../components/Modal";
+import { DecksContext } from "../store/decks-context";
+
+import "./TargetDeckSelectionPage.css";
 
 export default function TargetDeckSelectionPage() {
   const navigate = useNavigate();

@@ -1,7 +1,7 @@
 import { use, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import AppHeader from "./AppHeader";
+import AppHeader from "../components/AppHeader";
 import { CheckboxIcon } from "../assets/CheckboxIcon";
 import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker } from "../utils/FileUtils";

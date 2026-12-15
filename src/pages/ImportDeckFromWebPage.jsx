@@ -1,11 +1,11 @@
 import { Suspense, use, useRef, useState } from "react";
 import { useNavigate, Await } from "react-router-dom";
 
+import AppHeader from "../components/AppHeader";
+import ImportDecksList from "../components/ImportDecksList";
+import Modal from "../components/Modal";
 import { fetchDecksIndex } from "../utils/http";
-import AppHeader from "./AppHeader";
 import { DecksContext } from "../store/decks-context";
-import ImportDecksList from "./ImportDecksList";
-import Modal from "./Modal";
 import { fetchDeck } from "../utils/http";
 
 // TODO: move in config / use current host

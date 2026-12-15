@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import AppHeader from "./AppHeader";
+import AppHeader from "../components/AppHeader";
 import "./HelpPage.css";
 
 export default function HelpPage() {

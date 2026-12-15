@@ -1,12 +1,12 @@
 import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
-import DeckEditorPage from "./components/DeckEditorPage";
-import DeckViewPage from "./components/DeckViewPage";
-import HelpPage from "./components/HelpPage";
-import TargetDeckSelectionPage from "./components/TargetDeckSelectionPage";
-import DecksListPage from "./components/DecksListPage";
-import ImportDeckFromWebPage from "./components/ImportDeckFromWebPage";
+import DeckEditorPage from "./pages/DeckEditorPage";
+import DeckViewPage from "./pages/DeckViewPage";
+import HelpPage from "./pages/HelpPage";
+import TargetDeckSelectionPage from "./pages/TargetDeckSelectionPage";
+import DecksListPage from "./pages/DecksListPage";
+import ImportDeckFromWebPage from "./pages/ImportDeckFromWebPage";
 
 export const router = createBrowserRouter([
   {

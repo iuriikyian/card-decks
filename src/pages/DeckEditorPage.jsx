@@ -1,8 +1,8 @@
 import { useState, useRef, use } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Deck from "../models/Deck";
-import Modal from "./Modal";
-import AppHeader from "./AppHeader";
+import Modal from "../components/Modal";
+import AppHeader from "../components/AppHeader";
 import { DecksContext } from "../store/decks-context";
 import { uploadFile } from "../utils/FileUtils";
 import "./DeckEditorPage.css";

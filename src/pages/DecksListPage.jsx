@@ -1,8 +1,8 @@
 import { use } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import AppHeader from "./AppHeader";
-import DecksList from "./DecksList";
+import AppHeader from "../components/AppHeader";
+import DecksList from "../components/DecksList";
 import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
 import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
