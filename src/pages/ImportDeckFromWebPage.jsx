@@ -8,6 +8,8 @@ import { fetchDecksIndex } from "../utils/http";
 import { DecksContext } from "../store/decks-context";
 import { fetchDeck } from "../utils/http";
 
+import "./ImportDeckFromWebPage.css";
+
 // TODO: move in config / use current host
 const PUBLIC_DECKS_SRV = "http://localhost:5173/public-decks/";
 
@@ -40,7 +42,7 @@ export default function ImportDeckFromWebPage() {
         onBack={() => navigate("..")}
         subTitle="import deck"
       ></AppHeader>
-      <main>
+      <main className="import-from-web">
         <Modal ref={modal}>
           <header>
             <h2>Deck Import</h2>

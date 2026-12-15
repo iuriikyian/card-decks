@@ -92,7 +92,7 @@ export default function HelpPage() {
               To work with cards you can open cards set by selection of it from
               the list of decks.
             </p>
-            <p>
+            <div>
               The cards can be reviewed in 3 modes:
               <ul>
                 <li>front side</li>
@@ -101,7 +101,7 @@ export default function HelpPage() {
               </ul>
               Switch between modes is done through menu commands in section
               <b>review-mode</b>. Any card can be flipped to see the other side.
-            </p>
+            </div>
             <p>
               Navigation and flipping of the cards is done with navigation
               buttons at the bottom.

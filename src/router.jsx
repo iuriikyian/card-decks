@@ -2,11 +2,18 @@ import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 import DeckEditorPage from "./pages/DeckEditorPage";
-import DeckViewPage from "./pages/DeckViewPage";
-import HelpPage from "./pages/HelpPage";
-import TargetDeckSelectionPage from "./pages/TargetDeckSelectionPage";
 import DecksListPage from "./pages/DecksListPage";
-import ImportDeckFromWebPage from "./pages/ImportDeckFromWebPage";
+import DeckViewPage from "./pages/DeckViewPage";
+
+import { lazy, Suspense } from "react";
+
+const HelpPage = lazy(() => import("./pages/HelpPage"));
+const TargetDeckSelectionPage = lazy(
+  () => import("./pages/TargetDeckSelectionPage"),
+);
+const ImportDeckFromWebPage = lazy(
+  () => import("./pages/ImportDeckFromWebPage"),
+);
 
 export const router = createBrowserRouter([
   {
@@ -15,14 +22,38 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <DecksListPage /> },
       { path: "deck-create", element: <DeckEditorPage /> },
-      { path: "deck-import-web", element: <ImportDeckFromWebPage /> },
+      {
+        path: "deck-import-web",
+        element: (
+          <>
+            <Suspense fallback="Loading ...">
+              <ImportDeckFromWebPage />
+            </Suspense>
+          </>
+        ),
+      },
       { path: "deck/:deckId", element: <DeckViewPage loop={true} /> },
       { path: "deck/:deckId/edit", element: <DeckEditorPage /> },
       {
         path: "deck/:deckId/move-selected",
-        element: <TargetDeckSelectionPage />,
+        element: (
+          <>
+            <Suspense fallback="Loading ...">
+              <TargetDeckSelectionPage />
+            </Suspense>
+          </>
+        ),
       },
-      { path: "help", element: <HelpPage /> },
+      {
+        path: "help",
+        element: (
+          <>
+            <Suspense fallback="Loading ...">
+              <HelpPage />
+            </Suspense>
+          </>
+        ),
+      },
     ],
   },
 ]);
