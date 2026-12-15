@@ -367,7 +367,10 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
           </div>
 
           <div className="deck-view__counter" aria-live="polite">
-            {current + 1} / {count} (selected: {deckState.getSelectedCount()})
+            {current + 1} / {count}
+            {deckState.getSelectedCount() > 0 && (
+              <span> (selected: {deckState.getSelectedCount()})</span>
+            )}
           </div>
 
           <div className="deck-view__controls">
