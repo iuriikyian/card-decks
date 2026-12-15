@@ -1,4 +1,4 @@
-import { cardSides2hash } from "./HashCode";
+import { cardSides2hash } from "../utils/HashCode";
 
 export default class DeckState {
   constructor(selectedSet, reviewMode) {

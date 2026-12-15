@@ -1,4 +1,4 @@
-import Deck from "./Deck";
+import Deck from "../models/Deck";
 
 const cache = new Map();
 

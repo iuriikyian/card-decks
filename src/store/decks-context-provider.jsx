@@ -1,6 +1,6 @@
 import { useState } from "react";
 import DecksStorage from "../storage/DecksStorage";
-import Deck from "../utils/Deck";
+import Deck from "../models/Deck";
 import { DecksContext } from "./decks-context";
 
 const storage = new DecksStorage("cdecks", localStorage);

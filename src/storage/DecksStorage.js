@@ -1,5 +1,5 @@
-import Deck from "../utils/Deck";
-import DeckState from "../utils/DeckState";
+import Deck from "../models/Deck";
+import DeckState from "../models/DeckState";
 
 const KEY_PREFIX = "deck";
 const KEY_STATE_PREFIX = "state";
