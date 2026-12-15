@@ -26,8 +26,11 @@ export default function DeckEditorPage() {
   let deck;
   if (params.deckId) {
     deck = getDeck(params.deckId);
-    // TODO: error handling
   }
+  if (deck === undefined) {
+    throw Error(`Deck is not found for id: ${params.deckId}`);
+  }
+
   const [text, setText] = useState(deck ? deck.toText() : "");
   const modal = useRef();
 

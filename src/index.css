@@ -1,5 +1,6 @@
 /* globals.css */
 :root {
+  --color-error: #ee4422;
   --color-text: #222;
   --color-primary: #0d78f2;
   --color-accent: #044895;

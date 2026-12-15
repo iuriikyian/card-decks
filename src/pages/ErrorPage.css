@@ -1,0 +1,7 @@
+.error-page {
+  text-align: center;
+}
+
+.error-page .error {
+  color: var(--color-error);
+}

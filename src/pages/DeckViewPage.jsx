@@ -58,13 +58,14 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
   const params = useParams();
   const navigate = useNavigate();
   const { getDeck, saveDeck, getDeckState, saveDeckState } = use(DecksContext);
-  const [deck, setDeck] = useState(
-    params.deckId ? getDeck(params.deckId) : null,
-  );
+  const deckFromStorage = params.deckId ? getDeck(params.deckId) : null;
+  const [deck, setDeck] = useState(deckFromStorage);
   const [deckState, setDeckState] = useState(
     params.deckId ? getDeckState(params.deckId) : null,
   );
-  // TODO: error handling
+  if (deckFromStorage === undefined) {
+    throw Error(`Deck is not found for id: ${params.deckId}`);
+  }
   const cards = deck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
 

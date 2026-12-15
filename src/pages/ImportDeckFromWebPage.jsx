@@ -10,8 +10,14 @@ import { fetchDeck } from "../utils/http";
 
 import "./ImportDeckFromWebPage.css";
 
-// TODO: move in config / use current host
-const PUBLIC_DECKS_SRV = "http://localhost:5173/public-decks/";
+function getPublicDecksServerUrl() {
+  const loc = window.location;
+  const url = `${loc.protocol}//${loc.hostname}${loc.port ? ":" + loc.port : ""}/public-decks/`;
+  return url;
+}
+
+const PUBLIC_DECKS_SRV = getPublicDecksServerUrl();
+console.log(PUBLIC_DECKS_SRV);
 
 export default function ImportDeckFromWebPage() {
   const navigate = useNavigate();
