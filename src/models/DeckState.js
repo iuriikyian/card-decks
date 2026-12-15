@@ -4,7 +4,7 @@ export default class DeckState {
   constructor(selectedSet, reviewMode) {
     this.reviewMode = reviewMode || "front";
     if (!selectedSet) {
-      this.selectedSet = Set();
+      this.selectedSet = new Set();
     } else {
       this.selectedSet = selectedSet;
     }

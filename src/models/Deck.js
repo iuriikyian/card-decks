@@ -12,7 +12,9 @@ export default class Deck {
   }
   toText(withId = true) {
     let lines = [this.name];
-    if (withId) lines.push(`${ID_PREFIX}${this.id}`);
+    if (withId) {
+      lines.push(`${ID_PREFIX}${this.id}`);
+    }
     for (const cardSides of this.cards) {
       lines.push(CARD_SEPARATOR);
       for (let i = 0; i < cardSides.length; i++) {
