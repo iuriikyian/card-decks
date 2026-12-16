@@ -50,7 +50,7 @@ export default class Deck {
   }
 }
 
-function create_uuid() {
+export function create_uuid() {
   let id = crypto?.randomUUID();
   if (!id) {
     // fallback

@@ -1,0 +1,8 @@
+.select-target-deck-page {
+  width: 100%;
+}
+.target-selection header {
+  text-align: center;
+  padding: var(--items-space-2);
+  color: var(--color-text);
+}

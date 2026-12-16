@@ -3,7 +3,11 @@ import { DecksContext } from "../store/decks-context";
 import CardsDeckIcon from "../assets/CardsDeckIcon";
 import "./DecksList.css";
 
-export default function DecksList({ onSelected, skipDeckId = null }) {
+export default function DecksList({
+  onSelected,
+  skipDeckId = null,
+  hasNewDeckOption = false,
+}) {
   const { decksIndex } = use(DecksContext);
 
   let index = decksIndex;
@@ -19,6 +23,21 @@ export default function DecksList({ onSelected, skipDeckId = null }) {
     <>
       <div className="decks-list">
         <ul>
+          {hasNewDeckOption && (
+            <li
+              key="new-deck"
+              className="deck"
+              onClick={() => onSelected(null)}
+            >
+              <div className="icon">
+                <CardsDeckIcon size={32} />
+              </div>
+              <div className="info">
+                <div className="name">Create New Deck</div>
+                <div className="counts"></div>
+              </div>
+            </li>
+          )}
           {Object.entries(index).map(([deckId, item]) => {
             const suffix = item.size == 1 ? "" : "s";
             return (

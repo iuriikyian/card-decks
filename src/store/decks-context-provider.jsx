@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import DecksStorage from "../storage/DecksStorage";
 import Deck from "../models/Deck";
 import { DecksContext } from "./decks-context";
@@ -7,6 +7,7 @@ const storage = new DecksStorage("cdecks", localStorage);
 
 export function DecksContextProvider({ children }) {
   const [decksIndex, setDecksIndex] = useState(null);
+  const [deckToImport, setDeckToImport] = useState(null);
 
   function reloadDecksIndex() {
     setDecksIndex(storage.load_index());
@@ -17,14 +18,14 @@ export function DecksContextProvider({ children }) {
     reloadDecksIndex();
   }
 
-  function getDeck(deckId) {
+  const getDeck = useCallback(function getDeck(deckId) {
     return storage.load(deckId);
-  }
+  }, []);
 
-  function saveDeck(deck) {
+  const saveDeck = useCallback(function saveDeck(deck) {
     storage.save(deck);
     reloadDecksIndex();
-  }
+  }, []);
 
   function getDeckState(deckId) {
     return storage.load_state(deckId);
@@ -66,27 +67,32 @@ export function DecksContextProvider({ children }) {
     }
   }
 
-  function moveSelectedCards(sourceDeckId, targetDeckId) {
-    console.log("target: ", targetDeckId);
-    const sourceDeck = getDeck(sourceDeckId);
-    const sourceDeckState = getDeckState(sourceDeckId);
-    const targetDeck = storage.load(targetDeckId);
-    const sourceCards = [];
-    sourceDeck.cards.forEach((card) => {
-      if (sourceDeckState.selected(card)) {
-        if (!targetDeck.hasCard(card)) {
-          targetDeck.cards.push(card);
+  const moveSelectedCards = useCallback(
+    function moveSelectedCards(sourceDeckId, targetDeckId) {
+      console.log("target: ", targetDeckId);
+      const sourceDeck = getDeck(sourceDeckId);
+      const sourceDeckState = getDeckState(sourceDeckId);
+      const targetDeck = storage.load(targetDeckId);
+      const sourceCards = [];
+      sourceDeck.cards.forEach((card) => {
+        if (sourceDeckState.selected(card)) {
+          if (!targetDeck.hasCard(card)) {
+            targetDeck.cards.push(card);
+          }
+        } else {
+          sourceCards.push(card);
         }
-      } else {
-        sourceCards.push(card);
-      }
-    });
-    sourceDeck.cards = sourceCards;
-    storage.save(sourceDeck);
-    storage.save_state(sourceDeckId, sourceDeckState.clone(true));
-    storage.save(targetDeck);
-    reloadDecksIndex();
-  }
+      });
+      const movedCardsCount = sourceDeck.cards.length - sourceCards.length;
+      sourceDeck.cards = sourceCards;
+      storage.save(sourceDeck);
+      storage.save_state(sourceDeckId, sourceDeckState.clone(true));
+      storage.save(targetDeck);
+      reloadDecksIndex();
+      return movedCardsCount;
+    },
+    [getDeck],
+  );
 
   const contextValue = {
     decksIndex,
@@ -100,6 +106,8 @@ export function DecksContextProvider({ children }) {
     saveDeck,
     getDeckState,
     saveDeckState,
+    deckToImport,
+    setDeckToImport,
   };
 
   return <DecksContext value={contextValue}>{children}</DecksContext>;

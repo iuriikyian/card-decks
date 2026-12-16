@@ -264,7 +264,7 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
 
   function onMoveSelectedCards() {
     saveDeckState(params.deckId, deckState);
-    navigate("move-selected");
+    navigate("move");
   }
 
   const menuItems = [
@@ -303,7 +303,7 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
   function onBack() {
     saveDeck(deck);
     saveDeckState(params.deckId, deckState);
-    navigate("..");
+    navigate("../..");
   }
 
   return (

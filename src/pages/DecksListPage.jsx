@@ -6,12 +6,18 @@ import DecksList from "../components/DecksList";
 import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
 import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
+import Deck from "../models/Deck";
 
 import "./DecksListPage.css";
 
 export default function DecksListPage() {
-  const { decksIndex, restoreBackup, getBackupData, reloadDecksIndex } =
-    use(DecksContext);
+  const {
+    decksIndex,
+    restoreBackup,
+    getBackupData,
+    reloadDecksIndex,
+    setDeckToImport,
+  } = use(DecksContext);
   const navigate = useNavigate();
   const hasDecks = decksIndex && Object.keys(decksIndex).length > 0;
 
@@ -27,11 +33,20 @@ export default function DecksListPage() {
   }
 
   function onCreateDeck() {
-    navigate("deck-create");
+    navigate("deck");
   }
 
   function onOpenDeck(deckId) {
     navigate(`deck/${deckId}`);
+  }
+
+  async function onImportFromFile() {
+    const data = await uploadFile();
+    if (data) {
+      const importDeck = Deck.fromText(data);
+      setDeckToImport(importDeck);
+      navigate("select-target-deck");
+    }
   }
   const menuItems = [
     { label: "create", onClick: onCreateDeck },
@@ -39,9 +54,10 @@ export default function DecksListPage() {
     { label: "backup", isSeparator: true },
     { label: "create backup", onClick: onBackup },
     { label: "restore from backup", onClick: onRestore },
+    { label: "import from file", onClick: onImportFromFile },
     {
       label: "import from web",
-      onClick: () => navigate("deck-import-web"),
+      onClick: () => navigate("deck/import/web"),
     },
   ];
 

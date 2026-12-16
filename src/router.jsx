@@ -6,11 +6,9 @@ import DeckEditorPage from "./pages/DeckEditorPage";
 import DecksListPage from "./pages/DecksListPage";
 import DeckViewPage from "./pages/DeckViewPage";
 import ErrorPage from "./pages/ErrorPage";
+import SelectTargetDeckPage from "./pages/SelectTargetDeckPage";
 
 const HelpPage = lazy(() => import("./pages/HelpPage"));
-const TargetDeckSelectionPage = lazy(
-  () => import("./pages/TargetDeckSelectionPage"),
-);
 const ImportDeckFromWebPage = lazy(
   () => import("./pages/ImportDeckFromWebPage"),
 );
@@ -22,28 +20,52 @@ export const router = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <DecksListPage /> },
-      { path: "deck-create", element: <DeckEditorPage /> },
       {
-        path: "deck-import-web",
-        element: (
-          <>
-            <Suspense fallback="Loading ...">
-              <ImportDeckFromWebPage />
-            </Suspense>
-          </>
-        ),
-      },
-      { path: "deck/:deckId", element: <DeckViewPage loop={true} /> },
-      { path: "deck/:deckId/edit", element: <DeckEditorPage /> },
-      {
-        path: "deck/:deckId/move-selected",
-        element: (
-          <>
-            <Suspense fallback="Loading ...">
-              <TargetDeckSelectionPage />
-            </Suspense>
-          </>
-        ),
+        path: "deck",
+        children: [
+          { index: true, element: <DeckEditorPage mode="new" /> },
+          {
+            path: "import",
+            children: [
+              { index: true, element: <DeckEditorPage mode="new-import" /> },
+              {
+                path: "web",
+                children: [
+                  { index: true, element: <ImportDeckFromWebPage /> },
+                  {
+                    path: "select-target",
+                    element: <SelectTargetDeckPage mode="web-import" />,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: ":deckId",
+            children: [
+              { index: true, element: <DeckViewPage loop={true} /> },
+              { path: "edit", element: <DeckEditorPage /> },
+              {
+                path: "import",
+                element: <DeckEditorPage mode="merge-import" />,
+              },
+              {
+                path: "move",
+                children: [
+                  { index: true, element: <SelectTargetDeckPage /> },
+                  {
+                    path: ":targetDeckId",
+                    element: <DeckEditorPage mode="move" />,
+                  },
+                  {
+                    path: "new",
+                    element: <DeckEditorPage mode="move-new" />,
+                  },
+                ],
+              },
+            ],
+          },
+        ],
       },
       {
         path: "help",
