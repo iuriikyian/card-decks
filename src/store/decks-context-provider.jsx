@@ -22,19 +22,27 @@ export function DecksContextProvider({ children }) {
     return storage.load(deckId);
   }, []);
 
-  const saveDeck = useCallback(function saveDeck(deck) {
+  const saveDeck = useCallback(function saveDeck(deck, reloadIndex = true) {
     storage.save(deck);
-    reloadDecksIndex();
+    if (reloadIndex) {
+      reloadDecksIndex();
+    }
   }, []);
 
-  function getDeckState(deckId) {
+  const getDeckState = useCallback(function getDeckState(deckId) {
     return storage.load_state(deckId);
-  }
+  }, []);
 
-  function saveDeckState(deckId, deckState) {
+  const saveDeckState = useCallback(function saveDeckState(
+    deckId,
+    deckState,
+    reloadIndex = true,
+  ) {
     storage.save_state(deckId, deckState);
-    reloadDecksIndex();
-  }
+    if (reloadIndex) {
+      reloadDecksIndex();
+    }
+  }, []);
 
   function createDeck(deck) {
     storage.save(deck, 0);
@@ -69,29 +77,20 @@ export function DecksContextProvider({ children }) {
 
   const moveSelectedCards = useCallback(
     function moveSelectedCards(sourceDeckId, targetDeckId) {
-      console.log("target: ", targetDeckId);
       const sourceDeck = getDeck(sourceDeckId);
       const sourceDeckState = getDeckState(sourceDeckId);
-      const targetDeck = storage.load(targetDeckId);
-      const sourceCards = [];
-      sourceDeck.cards.forEach((card) => {
-        if (sourceDeckState.isSelected(card)) {
-          if (!targetDeck.hasCard(card)) {
-            targetDeck.cards.push(card);
-          }
-        } else {
-          sourceCards.push(card);
-        }
-      });
-      const movedCardsCount = sourceDeck.cards.length - sourceCards.length;
-      sourceDeck.cards = sourceCards;
-      storage.save(sourceDeck);
-      storage.save_state(sourceDeckId, sourceDeckState.clone(true));
-      storage.save(targetDeck);
-      reloadDecksIndex();
-      return movedCardsCount;
+      const targetDeck = getDeck(targetDeckId);
+
+      const selectedCards = sourceDeckState.getSelectCards(sourceDeck.cards);
+      sourceDeck.cards = sourceDeckState.getNotSelectCards(sourceDeck.cards);
+      targetDeck.cards = [...targetDeck.cards, ...selectedCards];
+
+      saveDeck(sourceDeck, false);
+      saveDeckState(sourceDeckId, sourceDeckState.clone(true), false);
+      saveDeck(targetDeck);
+      return selectedCards.length;
     },
-    [getDeck],
+    [saveDeck, saveDeckState, getDeck, getDeckState],
   );
 
   const contextValue = {

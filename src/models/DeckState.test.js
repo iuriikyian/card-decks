@@ -82,4 +82,32 @@ describe("DeckState", () => {
     expect(state.isSelected(card0)).toBeFalsy();
     expect(state.isSelected(card1)).toBeTruthy();
   });
+  test("setSelectedCards", () => {
+    const card0 = [["a"], ["b"]];
+    const card1 = [["c"], ["d"]];
+    const state = new DeckState();
+    expect(state.getSelectedCount()).toEqual(0);
+    state.setSelectedCards([card0, card1], true);
+    expect(state.getSelectedCount()).toEqual(2);
+    expect(state.isSelected(card0)).toBeTruthy();
+    expect(state.isSelected(card1)).toBeTruthy();
+  });
+  test("getSelectedCards", () => {
+    const card0 = [["a"], ["b"]];
+    const card1 = [["c"], ["d"]];
+    const state = new DeckState();
+    state.setSelected(card0, true);
+    const selectedCards = state.getSelectCards([card0, card1]);
+    expect(selectedCards).toHaveLength(1);
+    expect(selectedCards[0][0][0]).toEqual(card0[0][0]);
+  });
+  test("getNotSelectedCards", () => {
+    const card0 = [["a"], ["b"]];
+    const card1 = [["c"], ["d"]];
+    const state = new DeckState();
+    state.setSelected(card0, true);
+    const notSelectedCards = state.getNotSelectCards([card0, card1]);
+    expect(notSelectedCards).toHaveLength(1);
+    expect(notSelectedCards[0][0][0]).toEqual(card1[0][0]);
+  });
 });

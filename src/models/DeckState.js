@@ -35,6 +35,9 @@ export default class DeckState {
       this.selectedSet.delete(hashValue);
     }
   }
+  setSelectedCards(cards, isSelected) {
+    cards.forEach((cardSides) => this.setSelected(cardSides, isSelected));
+  }
   getSelectedCount() {
     return this.selectedSet.size;
   }
@@ -56,6 +59,12 @@ export default class DeckState {
     });
     this.selectedSet = newSelectedSet;
     return this;
+  }
+  getSelectCards(allCards) {
+    return allCards.filter((cardSides) => this.isSelected(cardSides));
+  }
+  getNotSelectCards(allCards) {
+    return allCards.filter((cardSides) => !this.isSelected(cardSides));
   }
 }
 
