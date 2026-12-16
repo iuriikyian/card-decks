@@ -221,23 +221,9 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
     if (command === "clear") {
       setDeckState((prev) => prev.clone(true));
     } else if (command === "select-all") {
-      setDeckState((prev) => {
-        const newState = prev.clone();
-        deck.cards.forEach((card) => {
-          newState.setSelected(card, true);
-        });
-        return newState;
-      });
+      setDeckState((prev) => prev.clone().selectAll(deck.cards));
     } else if (command === "invert") {
-      setDeckState((prev) => {
-        const newState = prev.clone(true);
-        deck.cards.forEach((card) => {
-          if (!prev.selected(card)) {
-            newState.setSelected(card, true);
-          }
-        });
-        return newState;
-      });
+      setDeckState((prev) => prev.clone().invertSelection(deck.cards));
     }
   }
 

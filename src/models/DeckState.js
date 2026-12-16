@@ -38,6 +38,25 @@ export default class DeckState {
   getSelectedCount() {
     return this.selectedSet.size;
   }
+  selectAll(cards) {
+    this.selectedSet = new Set();
+    cards.forEach((cardSides) => {
+      const hashValue = cardSides2hash(cardSides);
+      this.selectedSet.add(hashValue);
+    });
+    return this;
+  }
+  invertSelection(allCards) {
+    const newSelectedSet = new Set();
+    allCards.forEach((cardSides) => {
+      const hashValue = cardSides2hash(cardSides);
+      if (!this.selectedSet.has(hashValue)) {
+        newSelectedSet.add(hashValue);
+      }
+    });
+    this.selectedSet = newSelectedSet;
+    return this;
+  }
 }
 
 DeckState.fromJSON = function (data) {
