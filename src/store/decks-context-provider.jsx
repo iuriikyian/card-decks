@@ -75,7 +75,7 @@ export function DecksContextProvider({ children }) {
       const targetDeck = storage.load(targetDeckId);
       const sourceCards = [];
       sourceDeck.cards.forEach((card) => {
-        if (sourceDeckState.selected(card)) {
+        if (sourceDeckState.isSelected(card)) {
           if (!targetDeck.hasCard(card)) {
             targetDeck.cards.push(card);
           }

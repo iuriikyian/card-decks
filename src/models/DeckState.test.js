@@ -27,12 +27,12 @@ describe("DeckState", () => {
     const card0 = [["a", "b"], ["c"]];
     const card1 = [["a"], ["c"]];
     const state = new DeckState();
-    expect(state.selected(card0)).toBeFalsy();
-    expect(state.selected(card1)).toBeFalsy();
+    expect(state.isSelected(card0)).toBeFalsy();
+    expect(state.isSelected(card1)).toBeFalsy();
     state.setSelected(card0, true);
     expect(state.getSelectedCount()).toEqual(1);
-    expect(state.selected(card0)).toBeTruthy();
-    expect(state.selected(card1)).toBeFalsy();
+    expect(state.isSelected(card0)).toBeTruthy();
+    expect(state.isSelected(card1)).toBeFalsy();
   });
   test("card deselection", () => {
     const card0 = [["a", "b"], ["c"]];
@@ -42,8 +42,8 @@ describe("DeckState", () => {
     state.setSelected(card1, true);
     expect(state.getSelectedCount()).toEqual(2);
     state.setSelected(card1, false);
-    expect(state.selected(card0)).toBeTruthy();
-    expect(state.selected(card1)).toBeFalsy();
+    expect(state.isSelected(card0)).toBeTruthy();
+    expect(state.isSelected(card1)).toBeFalsy();
     expect(state.getSelectedCount()).toEqual(1);
   });
   test("toJSON", () => {
@@ -61,5 +61,25 @@ describe("DeckState", () => {
     const state = DeckState.fromJSON(jsonData);
     expect(state.getSelectedCount()).toEqual(3);
     expect(state.reviewMode).toEqual("mixed");
+  });
+  test("selectAll", () => {
+    const card0 = [["a"], ["b"]];
+    const card1 = [["c"], ["d"]];
+    const state = new DeckState();
+    expect(state.getSelectedCount()).toEqual(0);
+    state.selectAll([card0, card1]);
+    expect(state.getSelectedCount()).toEqual(2);
+  });
+  test("invertSelection", () => {
+    const card0 = [["a"], ["b"]];
+    const card1 = [["c"], ["d"]];
+    const state = new DeckState();
+    expect(state.getSelectedCount()).toEqual(0);
+    state.setSelected(card0, true);
+    expect(state.isSelected(card0)).toBeTruthy();
+    expect(state.isSelected(card1)).toBeFalsy();
+    state.invertSelection([card0, card1]);
+    expect(state.isSelected(card0)).toBeFalsy();
+    expect(state.isSelected(card1)).toBeTruthy();
   });
 });

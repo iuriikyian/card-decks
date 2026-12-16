@@ -120,7 +120,7 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
           e.preventDefault();
           setDeckState((prev) => {
             const state = prev.clone();
-            state.setSelected(currentCards, !prev.selected(currentCards));
+            state.setSelected(currentCards, !prev.isSelected(currentCards));
             return state;
           });
           break;
@@ -152,14 +152,14 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
   const [frontLines, backLines] = currentCardSides;
   const canPrev = getTargetIndex(current, "prev", count, loop) !== null;
   const canNext = getTargetIndex(current, "next", count, loop) !== null;
-  const isSelected = deckState.selected(currentCardSides);
+  const isSelected = deckState.isSelected(currentCardSides);
 
   function onToggleCardSelection(evt) {
     evt.preventDefault();
     evt.stopPropagation();
     setDeckState((prev) => {
       const state = prev.clone();
-      state.setSelected(currentCardSides, !prev.selected(currentCardSides));
+      state.setSelected(currentCardSides, !prev.isSelected(currentCardSides));
       return state;
     });
   }

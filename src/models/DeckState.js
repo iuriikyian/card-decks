@@ -23,7 +23,7 @@ export default class DeckState {
     return res;
   }
 
-  selected(cardSides) {
+  isSelected(cardSides) {
     const hashValue = cardSides2hash(cardSides);
     return this.selectedSet.has(hashValue);
   }
