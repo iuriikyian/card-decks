@@ -4,7 +4,7 @@ import Deck, { create_uuid } from "../models/Deck";
 import Modal from "../components/Modal";
 import AppHeader from "../components/AppHeader";
 import { DecksContext } from "../store/decks-context";
-import storage from "../storage/index";
+import { getStorage } from "../storage/index";
 
 import "./DeckEditorPage.css";
 
@@ -31,7 +31,7 @@ function loader_new() {
 }
 
 function loader_edit({ params }) {
-  const deck = storage.load(params.deckId);
+  const deck = getStorage().load(params.deckId);
   if (deck === undefined) {
     throw Error(`Deck is not found for id: ${params.deckId}`);
   }
@@ -44,7 +44,7 @@ function loader_edit({ params }) {
 }
 
 function loader_newImport() {
-  const deck = storage.load_import();
+  const deck = getStorage().load_import();
   if (deck === undefined) {
     throw Error("Deck to import is not found");
   }
@@ -57,6 +57,7 @@ function loader_newImport() {
 }
 
 function loader_mergeImport({ params }) {
+  const storage = getStorage();
   let deck;
   if (params.deckId) {
     deck = storage.load(params.deckId);
@@ -78,6 +79,7 @@ function loader_mergeImport({ params }) {
 }
 
 function loader_move({ params }) {
+  const storage = getStorage();
   let sourceDeck;
   if (params.deckId) {
     sourceDeck = storage.load(params.deckId);
@@ -108,6 +110,7 @@ function loader_move({ params }) {
 }
 
 function loader_moveNew({ params }) {
+  const storage = getStorage();
   const deck = new Deck("", create_uuid(), []);
   const sourceDeck = storage.load(params.deckId);
   if (deck === undefined) {
@@ -152,7 +155,7 @@ export default function DeckEditorPage() {
 
   function onSave() {
     const deck = Deck.fromText(text);
-    storage.save(deck);
+    getStorage().save(deck);
     reloadDecksIndex();
 
     navigate(data.savePath(deck));

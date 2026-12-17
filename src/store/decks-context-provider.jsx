@@ -1,13 +1,13 @@
 import { useCallback, useState } from "react";
 import Deck from "../models/Deck";
 import { DecksContext } from "./decks-context";
-import storage from "../storage/index";
+import { getStorage } from "../storage/index";
 
 export function DecksContextProvider({ children }) {
   const [decksIndex, setDecksIndex] = useState(null);
 
   function reloadDecksIndex() {
-    setDecksIndex(storage.load_index());
+    setDecksIndex(getStorage().load_index());
   }
 
   if (!decksIndex) {
@@ -16,18 +16,18 @@ export function DecksContextProvider({ children }) {
   }
 
   const getDeck = useCallback(function getDeck(deckId) {
-    return storage.load(deckId);
+    return getStorage().load(deckId);
   }, []);
 
   const saveDeck = useCallback(function saveDeck(deck, reloadIndex = true) {
-    storage.save(deck);
+    getStorage().save(deck);
     if (reloadIndex) {
       reloadDecksIndex();
     }
   }, []);
 
   const getDeckState = useCallback(function getDeckState(deckId) {
-    return storage.load_state(deckId);
+    return getStorage().load_state(deckId);
   }, []);
 
   const saveDeckState = useCallback(function saveDeckState(
@@ -35,25 +35,25 @@ export function DecksContextProvider({ children }) {
     deckState,
     reloadIndex = true,
   ) {
-    storage.save_state(deckId, deckState);
+    getStorage().save_state(deckId, deckState);
     if (reloadIndex) {
       reloadDecksIndex();
     }
   }, []);
 
   function createDeck(deck) {
-    storage.save(deck, 0);
+    getStorage().save(deck, 0);
     reloadDecksIndex();
   }
 
   function deleteDeck(deckId) {
-    storage.remove(deckId);
+    getStorage().remove(deckId);
     reloadDecksIndex();
   }
 
   function getBackupData() {
     const decks = Object.keys(decksIndex).map((deckId) => {
-      return storage.load(deckId).toText();
+      return getStorage().load(deckId).toText();
     });
     return decks.join("\n**\n");
   }
@@ -66,29 +66,11 @@ export function DecksContextProvider({ children }) {
         .filter((chunk) => chunk !== "");
       chunks.forEach((chunk) => {
         const deck = Deck.fromText(chunk);
-        storage.save(deck);
+        getStorage().save(deck);
       });
       reloadDecksIndex();
     }
   }
-
-  const moveSelectedCards = useCallback(
-    function moveSelectedCards(sourceDeckId, targetDeckId) {
-      const sourceDeck = getDeck(sourceDeckId);
-      const sourceDeckState = getDeckState(sourceDeckId);
-      const targetDeck = getDeck(targetDeckId);
-
-      const selectedCards = sourceDeckState.getSelectCards(sourceDeck.cards);
-      sourceDeck.cards = sourceDeckState.getNotSelectCards(sourceDeck.cards);
-      targetDeck.cards = [...targetDeck.cards, ...selectedCards];
-
-      saveDeck(sourceDeck, false);
-      saveDeckState(sourceDeckId, sourceDeckState.clone(true), false);
-      saveDeck(targetDeck);
-      return selectedCards.length;
-    },
-    [saveDeck, saveDeckState, getDeck, getDeckState],
-  );
 
   const contextValue = {
     decksIndex,
@@ -97,7 +79,6 @@ export function DecksContextProvider({ children }) {
     deleteDeck: deleteDeck,
     getBackupData: getBackupData,
     restoreBackup: restoreBackup,
-    moveSelectedCards: moveSelectedCards,
     getDeck,
     saveDeck,
     getDeckState,

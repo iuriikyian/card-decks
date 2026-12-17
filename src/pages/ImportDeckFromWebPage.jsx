@@ -5,7 +5,7 @@ import AppHeader from "../components/AppHeader";
 import ImportDecksList from "../components/ImportDecksList";
 import { fetchDecksIndex } from "../utils/http";
 import { fetchDeck } from "../utils/http";
-import storage from "../storage/index";
+import { getStorage } from "../storage/index";
 
 import "./ImportDeckFromWebPage.css";
 
@@ -25,7 +25,7 @@ export default function ImportDeckFromWebPage() {
     console.log("import from file:", deckFileUrl);
     const deck = await fetchDeck(deckFileUrl);
     if (deck) {
-      storage.save_import(deck);
+      getStorage().save_import(deck);
       navigate("select-target");
     }
   }

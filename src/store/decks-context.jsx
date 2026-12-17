@@ -7,7 +7,6 @@ export const DecksContext = createContext({
   deleteDeck: (/*deckId*/) => {},
   getBackupData: () => {},
   restoreBackup: (/*data*/) => {},
-  moveSelectedCards: (/*sourceDeckId, targetDeckId*/) => {},
   getDeck: (/*deckId*/) => {},
   saveDeck: (/*deck*/) => {},
   getDeckState: (/*deckId*/) => {},
