@@ -7,17 +7,13 @@ import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
 import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
 import Deck from "../models/Deck";
+import storage from "../storage/index";
 
 import "./DecksListPage.css";
 
 export default function DecksListPage() {
-  const {
-    decksIndex,
-    restoreBackup,
-    getBackupData,
-    reloadDecksIndex,
-    setDeckToImport,
-  } = use(DecksContext);
+  const { decksIndex, restoreBackup, getBackupData, reloadDecksIndex } =
+    use(DecksContext);
   const navigate = useNavigate();
   const hasDecks = decksIndex && Object.keys(decksIndex).length > 0;
 
@@ -44,7 +40,7 @@ export default function DecksListPage() {
     const data = await uploadFile();
     if (data) {
       const importDeck = Deck.fromText(data);
-      setDeckToImport(importDeck);
+      storage.save_import(importDeck);
       navigate("select-target-deck");
     }
   }

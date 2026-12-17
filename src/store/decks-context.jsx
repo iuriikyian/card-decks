@@ -12,6 +12,4 @@ export const DecksContext = createContext({
   saveDeck: (/*deck*/) => {},
   getDeckState: (/*deckId*/) => {},
   saveDeckState: (/*deckId, deckState*/) => {},
-  setDeckToImport: (/*deck*/) => {},
-  deckToImport: {},
 });

@@ -4,6 +4,7 @@ import DeckState from "../models/DeckState";
 const KEY_PREFIX = "deck";
 const KEY_STATE_PREFIX = "state";
 const INDEX_KEY = "index";
+const IMPORT_KEY = "import";
 
 export default class DecksStorage {
   constructor(storageKey, storage = localStorage) {
@@ -19,7 +20,6 @@ export default class DecksStorage {
     return parts.join("-");
   }
   get_index() {
-    // object of  {id: {name, size}}
     if (this.index === undefined) {
       this.load_index();
     }
@@ -117,8 +117,7 @@ export default class DecksStorage {
       this.save_index();
     }
   }
-  load(deckId) {
-    const key = this._get_key(KEY_PREFIX, deckId);
+  _load_deck(key) {
     const data = this.storage.getItem(key);
     if (data) {
       try {
@@ -128,6 +127,10 @@ export default class DecksStorage {
       }
     }
     return undefined;
+  }
+  load(deckId) {
+    const key = this._get_key(KEY_PREFIX, deckId);
+    return this._load_deck(key);
   }
   load_state(deckId) {
     const key = this._get_key(KEY_STATE_PREFIX, deckId);
@@ -155,5 +158,13 @@ export default class DecksStorage {
     } catch {
       // ignore
     }
+  }
+  save_import(deck) {
+    const key = this._get_key(IMPORT_KEY);
+    this.storage.setItem(key, deck.toText());
+  }
+  load_import() {
+    const key = this._get_key(IMPORT_KEY);
+    return this._load_deck(key);
   }
 }

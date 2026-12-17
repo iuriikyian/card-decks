@@ -1,9 +1,11 @@
-import { useState, useRef, use, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useState, useRef, use } from "react";
+import { useNavigate, useLoaderData } from "react-router-dom";
 import Deck, { create_uuid } from "../models/Deck";
 import Modal from "../components/Modal";
 import AppHeader from "../components/AppHeader";
 import { DecksContext } from "../store/decks-context";
+import storage from "../storage/index";
+
 import "./DeckEditorPage.css";
 
 const PLACEHOLDER_TEXT = [
@@ -19,132 +21,154 @@ const PLACEHOLDER_TEXT = [
   "==",
 ].join("\n");
 
-// modes: new|edit(default)|new-import|merge-import|move-import
-export default function DeckEditorPage({ mode = "edit" }) {
-  const params = useParams();
-  const {
-    createDeck,
-    saveDeck,
-    deleteDeck,
-    getDeck,
-    deckToImport,
-    moveSelectedCards,
-  } = use(DecksContext);
-  const navigate = useNavigate();
+function loader_new() {
+  return {
+    title: "<< new deck >>",
+    text: "",
+    backPath: "..",
+    savePath: (deck) => deck.id,
+  };
+}
 
+function loader_edit({ params }) {
+  const deck = storage.load(params.deckId);
+  if (deck === undefined) {
+    throw Error(`Deck is not found for id: ${params.deckId}`);
+  }
+  return {
+    title: deck.name,
+    text: deck.toText(),
+    backPath: "..",
+    savePath: () => "..",
+  };
+}
+
+function loader_newImport() {
+  const deck = storage.load_import();
+  if (deck === undefined) {
+    throw Error("Deck to import is not found");
+  }
+  return {
+    title: deck.name,
+    text: deck.toText(),
+    backPath: "../..",
+    savePath: (deck) => `../${deck.id}`,
+  };
+}
+
+function loader_mergeImport({ params }) {
   let deck;
-  if (mode === "edit") {
-    if (params.deckId) {
-      deck = getDeck(params.deckId);
-    }
-    if (deck === undefined) {
-      throw Error(`Deck is not found for id: ${params.deckId}`);
-    }
-  } else if (mode === "new-import") {
-    if (deckToImport === undefined) {
-      throw Error("Deck to import is not found");
-    }
-    deck = deckToImport.clone();
-  } else if (mode === "merge-import") {
-    if (params.deckId) {
-      deck = getDeck(params.deckId);
-    }
-    if (deck === undefined) {
-      throw Error(`Deck is not found for id: ${params.deckId}`);
-    }
-    if (deckToImport === undefined) {
-      throw Error("Deck to import is not found");
-    }
-    deck.cards = [...deck.cards, ...deckToImport.cards];
-  } else if (mode === "move") {
-    deck = getDeck(params.targetDeckId);
-    if (deck === undefined) {
-      throw Error(`Deck is not found for id: ${params.targetDeckId}`);
-    }
-  } else if (mode === "move-new") {
-    deck = new Deck("new-deck", create_uuid(), []);
-    saveDeck(deck);
-    moveSelectedCards(params.deckId, deck.id);
-    deck = getDeck(deck.id);
-  } else {
-    console.log("TODO: handle unknown state");
+  if (params.deckId) {
+    deck = storage.load(params.deckId);
+  }
+  if (deck === undefined) {
+    throw Error(`Deck is not found for id: ${params.deckId}`);
+  }
+  const deckToImport = storage.load_import();
+  if (deckToImport === undefined) {
+    throw Error("Deck to import is not found");
+  }
+  deck.cards = [...deck.cards, ...deckToImport.cards];
+  return {
+    title: deck.name,
+    text: deck.toText(),
+    backPath: "..",
+    savePath: () => "../../..",
+  };
+}
+
+function loader_move({ params }) {
+  let sourceDeck;
+  if (params.deckId) {
+    sourceDeck = storage.load(params.deckId);
+  }
+  if (sourceDeck === undefined) {
+    console.error(`Source deck is not found for id: ${params.deckId}`);
+  }
+  const deck = storage.load(params.targetDeckId);
+  if (deck === undefined) {
+    throw Error(`Deck is not found for id: ${params.targetDeckId}`);
   }
 
-  const [text, setText] = useState(deck ? deck.toText() : "");
-  const modal = useRef();
+  const sourceDeckState = storage.load_state(params.deckId);
+  deck.cards = [
+    ...deck.cards,
+    ...sourceDeckState.getSelectCards(sourceDeck.cards),
+  ];
+  sourceDeck.cards = sourceDeckState.getNotSelectCards(sourceDeck.cards);
+  storage.save(sourceDeck);
+  storage.save_state(params.deckId, sourceDeckState.clone(true));
 
-  useEffect(() => {
-    if (mode === "move") {
-      let sourceDeck;
-      if (params.deckId) {
-        sourceDeck = getDeck(params.deckId);
-      }
-      if (sourceDeck === undefined) {
-        console.error(`Source deck is not found for id: ${params.deckId}`);
-      }
-      let deck = getDeck(params.targetDeckId);
-      if (deck === undefined) {
-        console.error(`Deck is not found for id: ${params.targetDeckId}`);
-      }
-      const movedCardsCount = moveSelectedCards(
-        params.deckId,
-        params.targetDeckId,
-      );
-      if (movedCardsCount === 0) {
-        return;
-      }
-      deck = getDeck(params.targetDeckId);
-      const cardText = deck.toText();
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setText(cardText);
-    }
-    if (mode === "move-new") {
-      let deck = new Deck("new-deck", create_uuid(), []);
-      saveDeck(deck);
-      const movedCardsCount = moveSelectedCards(params.deckId, deck.id);
-      if (movedCardsCount === 0) {
-        return;
-      }
-      deck = getDeck(deck.id);
-      const cardText = deck.toText();
-      setText(cardText);
-    }
-  }, [params, getDeck, saveDeck, mode, moveSelectedCards, text]);
+  return {
+    title: deck.name,
+    text: deck.toText(),
+    backPath: "../..",
+    savePath: () => `../../../${sourceDeck.id}`,
+  };
+}
+
+function loader_moveNew({ params }) {
+  const deck = new Deck("", create_uuid(), []);
+  const sourceDeck = storage.load(params.deckId);
+  if (deck === undefined) {
+    throw Error(`Source deck is not found for id: ${params.deckId}`);
+  }
+  const sourceDeckState = storage.load_state(params.deckId);
+  deck.cards = sourceDeckState.getSelectCards(sourceDeck.cards);
+  sourceDeck.cards = sourceDeckState.getNotSelectCards(sourceDeck.cards);
+  storage.save(sourceDeck);
+  storage.save_state(params.deckId, sourceDeckState.clone(true));
+
+  return {
+    title: "<< new deck >>",
+    text: deck.toText(),
+    backPath: "../..",
+    savePath: () => "../..",
+  };
+}
+const loaders_map = {
+  new: loader_new,
+  edit: loader_edit,
+  "new-import": loader_newImport,
+  "merge-import": loader_mergeImport,
+  move: loader_move,
+  "move-new": loader_moveNew,
+};
+
+// modes: new|edit(default)|new-import|merge-import|move-import
+export function loaderFactory(mode) {
+  return loaders_map[mode];
+}
+
+export default function DeckEditorPage() {
+  const data = useLoaderData();
+
+  const { reloadDecksIndex } = use(DecksContext);
+  const navigate = useNavigate();
+
+  const [text, setText] = useState(data.text);
+  const [deckTitle, setDeckTitle] = useState(data.title);
+  const modal = useRef();
 
   function onSave() {
     const deck = Deck.fromText(text);
-    if (params.deckId) {
-      saveDeck(deck);
-    } else {
-      createDeck(deck);
-    }
-    if (mode === "new") {
-      navigate(deck.id);
-    }
-    if (mode === "edit") {
-      navigate("..");
-    }
-    if (mode == "new-import") {
-      navigate(`../${deck.id}`);
-    }
-    if (mode == "merge-import") {
-      navigate("..");
-    }
-    if (mode == "move") {
-      navigate("../..");
-    }
-    if (mode == "move-new") {
-      navigate("../..");
-    }
+    storage.save(deck);
+    reloadDecksIndex();
+
+    navigate(data.savePath(deck));
   }
 
   function confirmDeletion() {
+    const deck = Deck.fromText(text);
+    setDeckTitle(deck.name);
     modal.current.open();
   }
 
   function onDeleteDeck() {
     modal.current.close();
-    deleteDeck(deck.id);
+    const deck = Deck.fromText(text);
+    loaderFactory.remove(deck.id);
+    loaderFactory.remove_state(deck.id);
     navigate("/");
   }
 
@@ -160,20 +184,7 @@ export default function DeckEditorPage({ mode = "edit" }) {
   ];
 
   function onBack() {
-    if (mode === "new") {
-      navigate("..");
-    }
-    if (mode === "edit") {
-      navigate("..");
-    }
-    if (mode === "new-import") {
-      navigate("../..");
-    }
-    if (mode === "merge-import") {
-      navigate("../../..");
-    } else if (mode === "move-import") {
-      navigate(`../../${params.sourceDeckId}`);
-    }
+    navigate(data.backPath);
   }
 
   return (
@@ -183,7 +194,7 @@ export default function DeckEditorPage({ mode = "edit" }) {
           <h2>Confirmation</h2>
         </header>
         <section className="modal-delete">
-          <p>Delete cards stack {deck ? "'" + deck.name + "'" : ""}?</p>
+          <p>Delete cards decl "{deckTitle}"?</p>
           <form method="dialog" className="modal-commands">
             <button>Cancel</button>
             <button type="button" onClick={onDeleteDeck}>
@@ -196,7 +207,7 @@ export default function DeckEditorPage({ mode = "edit" }) {
       <AppHeader
         onBack={onBack}
         menuItems={menuItems}
-        subTitle={deck ? deck.name : "<< new deck >>"}
+        subTitle={deckTitle}
       ></AppHeader>
       <main>
         <section className="deck-editor">

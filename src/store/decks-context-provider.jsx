@@ -1,13 +1,10 @@
 import { useCallback, useState } from "react";
-import DecksStorage from "../storage/DecksStorage";
 import Deck from "../models/Deck";
 import { DecksContext } from "./decks-context";
-
-const storage = new DecksStorage("cdecks", localStorage);
+import storage from "../storage/index";
 
 export function DecksContextProvider({ children }) {
   const [decksIndex, setDecksIndex] = useState(null);
-  const [deckToImport, setDeckToImport] = useState(null);
 
   function reloadDecksIndex() {
     setDecksIndex(storage.load_index());
@@ -105,8 +102,6 @@ export function DecksContextProvider({ children }) {
     saveDeck,
     getDeckState,
     saveDeckState,
-    deckToImport,
-    setDeckToImport,
   };
 
   return <DecksContext value={contextValue}>{children}</DecksContext>;

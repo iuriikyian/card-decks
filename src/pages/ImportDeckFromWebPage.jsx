@@ -1,11 +1,11 @@
-import { Suspense, use } from "react";
+import { Suspense } from "react";
 import { useNavigate, Await } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
 import ImportDecksList from "../components/ImportDecksList";
 import { fetchDecksIndex } from "../utils/http";
-import { DecksContext } from "../store/decks-context";
 import { fetchDeck } from "../utils/http";
+import storage from "../storage/index";
 
 import "./ImportDeckFromWebPage.css";
 
@@ -20,13 +20,12 @@ console.log(PUBLIC_DECKS_SRV);
 
 export default function ImportDeckFromWebPage() {
   const navigate = useNavigate();
-  const { setDeckToImport } = use(DecksContext);
 
   async function onDeckSelected(deckFileUrl) {
     console.log("import from file:", deckFileUrl);
     const deck = await fetchDeck(deckFileUrl);
     if (deck) {
-      setDeckToImport(deck);
+      storage.save_import(deck);
       navigate("select-target");
     }
   }

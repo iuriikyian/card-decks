@@ -2,7 +2,9 @@ import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
-import DeckEditorPage from "./pages/DeckEditorPage";
+import DeckEditorPage, {
+  loaderFactory as editorLoaderFactory,
+} from "./pages/DeckEditorPage";
 import DecksListPage from "./pages/DecksListPage";
 import DeckViewPage from "./pages/DeckViewPage";
 import ErrorPage from "./pages/ErrorPage";
@@ -23,11 +25,19 @@ export const router = createBrowserRouter([
       {
         path: "deck",
         children: [
-          { index: true, element: <DeckEditorPage mode="new" /> },
+          {
+            index: true,
+            element: <DeckEditorPage />,
+            loader: editorLoaderFactory("new"),
+          },
           {
             path: "import",
             children: [
-              { index: true, element: <DeckEditorPage mode="new-import" /> },
+              {
+                index: true,
+                element: <DeckEditorPage />,
+                loader: editorLoaderFactory("new-import"),
+              },
               {
                 path: "web",
                 children: [
@@ -44,10 +54,15 @@ export const router = createBrowserRouter([
             path: ":deckId",
             children: [
               { index: true, element: <DeckViewPage loop={true} /> },
-              { path: "edit", element: <DeckEditorPage /> },
+              {
+                path: "edit",
+                element: <DeckEditorPage />,
+                loader: editorLoaderFactory("edit"),
+              },
               {
                 path: "import",
-                element: <DeckEditorPage mode="merge-import" />,
+                element: <DeckEditorPage />,
+                loader: editorLoaderFactory("merge-import"),
               },
               {
                 path: "move",
@@ -55,11 +70,13 @@ export const router = createBrowserRouter([
                   { index: true, element: <SelectTargetDeckPage /> },
                   {
                     path: ":targetDeckId",
-                    element: <DeckEditorPage mode="move" />,
+                    element: <DeckEditorPage />,
+                    loader: editorLoaderFactory("move"),
                   },
                   {
                     path: "new",
-                    element: <DeckEditorPage mode="move-new" />,
+                    element: <DeckEditorPage />,
+                    loader: editorLoaderFactory("move-new"),
                   },
                 ],
               },
