@@ -1,25 +1,25 @@
-.app-header {
+.appHeader {
   border-bottom: solid 1px var(--color-pale);
   position: relative;
   display: flex;
 }
 
-.app-header .title {
+.title {
   text-align: center;
   flex-grow: 1;
 }
-.app-header .title h1 {
+.title h1 {
   margin: 0;
   padding: var(--items-space);
   color: var(--color-primary);
 }
-.app-header .title h4 {
+.title h4 {
   margin: 0;
   padding: 0 0 var(--items-space);
   color: var(--color-accent);
 }
 
-.app-header button {
+button {
   margin: var(--items-space);
   background: transparent;
   color: inherit;

@@ -1,29 +1,18 @@
-import "./AppHeader.css";
+import { BackIcon } from "../assets/BackIcon";
 import PopupMenu from "./PopupMenu";
+import classes from "./AppHeader.module.css";
 
 export default function AppHeader({ onBack, menuItems, subTitle }) {
   return (
-    <header className="app-header">
+    <header className={classes.appHeader}>
       {onBack && (
-        <button className="button-back" onClick={onBack}>
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M16 10H4M9 5l-5 5 5 5" />
-          </svg>
+        <button onClick={onBack} data-testid="back-button">
+          <BackIcon />
         </button>
       )}
-      <div className="title">
+      <div className={classes.title}>
         <h1>Card Decks</h1>
-        {subTitle && <h4>{subTitle}</h4>}
+        {subTitle && <h4 data-testid="sub-title">{subTitle}</h4>}
       </div>
       {menuItems && <PopupMenu items={menuItems}></PopupMenu>}
     </header>
