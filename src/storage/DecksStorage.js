@@ -21,7 +21,7 @@ export default class DecksStorage {
   }
   get_index() {
     if (this.index === undefined) {
-      this.load_index();
+      return this.load_index();
     }
     return this.index;
   }

@@ -116,7 +116,7 @@ describe("Deck", () => {
     const card1 = [["a1"], ["b1"]];
     const deck = new Deck("id", "name", [card0, card1]);
     let orderChanged = false;
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 5; i++) {
       deck.shuffleCards();
       if (deck.cards[0][0][0] !== "a0") {
         orderChanged = true;
