@@ -1,15 +1,4 @@
-.import-decks-list {
-  width: 100%;
-}
-
-.import-decks-list ul {
-  /* width: 100%; */
-  padding-inline-start: 0;
-  margin-block-start: 0;
-  margin: var(--items-space);
-}
-
-.import-decks-list .deck {
+.deck {
   display: flex;
   flex-direction: row;
   padding: var(--items-space);
@@ -20,20 +9,20 @@
   box-shadow: var(--box-shadow);
 }
 
-.import-decks-list .deck .icon {
+.icon {
   flex-grow: 0;
 }
 
-.import-decks-list .deck .info {
+.info {
   flex-grow: 1;
   padding-left: var(--items-space);
 }
 
-.import-decks-list .deck .name {
+.name {
   font-weight: bold;
   color: var(--color-primary);
 }
-.import-decks-list .deck .file {
+.counts {
   font-weight: 300;
   font-style: italic;
 }

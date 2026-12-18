@@ -1,28 +1,22 @@
-import CardsDeckIcon from "../assets/CardsDeckIcon";
-import "./ImportDecksList.css";
+import DecksListItem from "./DecksListItem";
+import classes from "./ImportDecksList.module.css";
 
 export default function ImportDecksList({ serverUrl, onSelected, decks }) {
   return (
     <>
-      <div className="import-decks-list">
+      <div className={classes.decksList}>
         <ul>
           {decks.map((deck) => {
+            const deckId = serverUrl + deck.file;
             return (
-              <li
+              <DecksListItem
                 key={deck.file}
-                className="deck"
-                onClick={() => onSelected(serverUrl + deck.file)}
-              >
-                <div className="icon">
-                  <CardsDeckIcon size={32} />
-                </div>
-                <div className="info">
-                  <div className="name">{deck.name}</div>
-                  <div className="file">
-                    {deck.size} cards in {deck.file}
-                  </div>
-                </div>
-              </li>
+                deckId={deckId}
+                name={deck.name}
+                deckSize={deck.size}
+                fileName={deck.file}
+                onClick={() => onSelected(deckId)}
+              />
             );
           })}
         </ul>

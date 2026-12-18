@@ -1,63 +1,84 @@
-import { use, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 
 import DecksList from "../components/DecksList";
 import AppHeader from "../components/AppHeader";
-import { DecksContext } from "../store/decks-context";
 
 import "./SelectTargetDeckPage.css";
+import { getStorage } from "../storage";
 
-export default function SelectTargetDeckPage({ mode = "move" }) {
+export function loader_move({ params }) {
+  const storage = getStorage();
+  const decksIndex = storage.get_index();
+  const deckState = storage.load_state(params.deckId);
+
+  const filteredDeckIds = Object.keys(decksIndex).filter(
+    (stackId) => stackId != params.deckId,
+  );
+  const index = Object.fromEntries(
+    filteredDeckIds.map((deckId) => [deckId, decksIndex[deckId]]),
+  );
+  const deckInIndex = decksIndex[params.deckId];
+  return {
+    decksIndex: index,
+    subTitle: deckInIndex.name,
+    cardsCount: deckState.getSelectedCount(),
+    onSelect: (targetId) => (targetId ? targetId : "new"),
+  };
+}
+
+export function loader_webImport() {
+  const index = getStorage().get_index();
+  return {
+    decksIndex: index,
+    subTitle: "import",
+    cardsCount: -1,
+    onSelect: (targetId) =>
+      targetId ? `../../../${targetId}/import` : "../..",
+  };
+}
+
+const LOADER_MAP = {
+  move: loader_move,
+  "web-import": loader_webImport,
+};
+
+// moded: move, web-import
+export function loaderFactory(mode) {
+  return LOADER_MAP[mode];
+}
+
+export default function SelectTargetDeckPage() {
+  const data = useLoaderData();
   const navigate = useNavigate();
-  const { decksIndex, getDeck, getDeckState } = use(DecksContext);
-  const params = useParams();
-  const [sourceDeck] = useState(getDeck(params.deckId));
-  const [sourceDeckState] = useState(getDeckState(params.deckId));
 
   function onSelected(targetId) {
-    if (targetId) {
-      if (mode === "move") {
-        navigate(targetId);
-      }
-      if (mode === "web-import") {
-        navigate(`../../../${targetId}/import`);
-      }
-    } else {
-      if (mode === "move") {
-        navigate("new");
-      }
-      if (mode === "web-import") {
-        navigate("../..");
-      }
-    }
+    navigate(data.onSelect(targetId));
   }
 
-  const cardsCount = sourceDeckState.getSelectedCount();
-  const cardsSuffix = cardsCount === 1 ? "" : "s";
-  // const targetDeckName = targetDeckId
-  //   ? decksIndex[targetDeckId].name
-  //   : "unknown";
-
-  const headerSubtitle =
-    sourceDeck && sourceDeck.id ? sourceDeck.name : "import";
-
-  const hasTargetStacks = Object.keys(decksIndex).length - 1 > 0;
+  const cardsSuffix = data.cardsCount === 1 ? "" : "s";
+  const hasCardsCount = data.cardsCount >= 0;
+  const hasTargetStacks = Object.keys(data.decksIndex).length - 1 > 0;
   return (
     <>
       <AppHeader
         onBack={() => navigate("..", { relative: "path" })}
-        subTitle={headerSubtitle}
+        subTitle={data.subTitle}
       ></AppHeader>{" "}
       <section className="target-selection">
         <header>
-          Select target deck to move the selected {cardsCount} card{cardsSuffix}{" "}
-          in.
+          {hasCardsCount && (
+            <span>
+              Select target deck to move the selected {data.cardsCount} card
+              {cardsSuffix} in.
+            </span>
+          )}
+          {!hasCardsCount && <span>Select target deck for cards import.</span>}
         </header>
         <section>
           {!hasTargetStacks && <p>Target cards decks are not found.</p>}
           {hasTargetStacks && (
             <DecksList
-              skipDeckId={params.deckId}
+              decksIndex={data.decksIndex}
               onSelected={onSelected}
               hasNewDeckOption={true}
             />

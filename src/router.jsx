@@ -5,10 +5,14 @@ import MainLayout from "./layouts/MainLayout";
 import DeckEditorPage, {
   loaderFactory as editorLoaderFactory,
 } from "./pages/DeckEditorPage";
-import DecksListPage from "./pages/DecksListPage";
+import DecksListPage, {
+  loader as decksIndexLoader,
+} from "./pages/DecksListPage";
 import DeckViewPage from "./pages/DeckViewPage";
 import ErrorPage from "./pages/ErrorPage";
-import SelectTargetDeckPage from "./pages/SelectTargetDeckPage";
+import SelectTargetDeckPage, {
+  loaderFactory as selectTargetDeckLoaderFactory,
+} from "./pages/SelectTargetDeckPage";
 
 const HelpPage = lazy(() => import("./pages/HelpPage"));
 const ImportDeckFromWebPage = lazy(
@@ -21,7 +25,7 @@ export const router = createBrowserRouter([
     element: <MainLayout />,
     errorElement: <ErrorPage />,
     children: [
-      { index: true, element: <DecksListPage /> },
+      { index: true, element: <DecksListPage />, loader: decksIndexLoader },
       {
         path: "deck",
         children: [
@@ -44,7 +48,8 @@ export const router = createBrowserRouter([
                   { index: true, element: <ImportDeckFromWebPage /> },
                   {
                     path: "select-target",
-                    element: <SelectTargetDeckPage mode="web-import" />,
+                    element: <SelectTargetDeckPage />,
+                    loader: selectTargetDeckLoaderFactory("web-import"),
                   },
                 ],
               },
@@ -67,7 +72,11 @@ export const router = createBrowserRouter([
               {
                 path: "move",
                 children: [
-                  { index: true, element: <SelectTargetDeckPage /> },
+                  {
+                    index: true,
+                    element: <SelectTargetDeckPage />,
+                    loader: selectTargetDeckLoaderFactory("move"),
+                  },
                   {
                     path: ":targetDeckId",
                     element: <DeckEditorPage />,

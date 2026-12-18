@@ -1,5 +1,5 @@
 import { use } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLoaderData, useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
 import DecksList from "../components/DecksList";
@@ -11,9 +11,13 @@ import { getStorage } from "../storage/index";
 
 import "./DecksListPage.css";
 
+export function loader() {
+  return getStorage().get_index();
+}
+
 export default function DecksListPage() {
-  const { decksIndex, restoreBackup, getBackupData, reloadDecksIndex } =
-    use(DecksContext);
+  const decksIndex = useLoaderData();
+  const { restoreBackup, getBackupData, reloadDecksIndex } = use(DecksContext);
   const navigate = useNavigate();
   const hasDecks = decksIndex && Object.keys(decksIndex).length > 0;
 

@@ -35,7 +35,11 @@ export default function PopupMenu({ label = "More options", items = [] }) {
   };
 
   return (
-    <div ref={wrapperRef} className="popup-menu wrapper">
+    <div
+      ref={wrapperRef}
+      className="popup-menu wrapper"
+      data-testid="popup-menu"
+    >
       <button
         className="trigger"
         ref={buttonRef}

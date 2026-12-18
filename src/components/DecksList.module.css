@@ -1,0 +1,10 @@
+.decksList {
+  width: 100%;
+}
+
+.decksList ul {
+  /* width: 100%; */
+  padding-inline-start: 0;
+  margin-block-start: 0;
+  margin: var(--items-space);
+}

@@ -1,63 +1,44 @@
-import { use } from "react";
-import { DecksContext } from "../store/decks-context";
-import CardsDeckIcon from "../assets/CardsDeckIcon";
-import "./DecksList.css";
+import DecksListItem from "./DecksListItem";
+import classes from "./DecksList.module.css";
 
 export default function DecksList({
+  decksIndex,
   onSelected,
-  skipDeckId = null,
   hasNewDeckOption = false,
 }) {
-  const { decksIndex } = use(DecksContext);
-
-  let index = decksIndex;
-  if (skipDeckId) {
-    const filteredDeckIds = Object.keys(index).filter(
-      (stackId) => stackId != skipDeckId,
-    );
-    index = Object.fromEntries(
-      filteredDeckIds.map((deckId) => [deckId, decksIndex[deckId]]),
-    );
+  let preparedDecksIndex = { ...(decksIndex ? decksIndex : {}) };
+  if (hasNewDeckOption) {
+    preparedDecksIndex = {
+      __new_deck__: {
+        name: "Create New Deck",
+        size: null,
+        selected: 0,
+      },
+      ...preparedDecksIndex,
+    };
   }
+  function onSelectedDeck(deckId) {
+    onSelected(deckId === "__new_deck__" ? null : deckId);
+  }
+
   return (
     <>
-      <div className="decks-list">
-        <ul>
-          {hasNewDeckOption && (
-            <li
-              key="new-deck"
-              className="deck"
-              onClick={() => onSelected(null)}
-            >
-              <div className="icon">
-                <CardsDeckIcon size={32} />
-              </div>
-              <div className="info">
-                <div className="name">Create New Deck</div>
-                <div className="counts"></div>
-              </div>
-            </li>
-          )}
-          {Object.entries(index).map(([deckId, item]) => {
-            const suffix = item.size == 1 ? "" : "s";
-            return (
-              <li
-                key={deckId}
-                className="deck"
-                onClick={() => onSelected(deckId)}
-              >
-                <div className="icon">
-                  <CardsDeckIcon size={32} />
-                </div>
-                <div className="info">
-                  <div className="name">{item.name}</div>
-                  <div className="counts">
-                    {item.size} card{suffix}, {item.selected || 0} selected
-                  </div>
-                </div>
-              </li>
-            );
-          })}
+      <div className={classes.decksList}>
+        <ul data-testid="decks-list">
+          {preparedDecksIndex &&
+            Object.entries(preparedDecksIndex).map(([deckId, item]) => {
+              return (
+                <DecksListItem
+                  key={deckId}
+                  deckId={deckId}
+                  name={item.name}
+                  deckSize={item.size}
+                  fileName={item.file}
+                  selectedCount={item.selected || 0}
+                  onSelected={onSelectedDeck}
+                />
+              );
+            })}
         </ul>
       </div>
     </>
