@@ -86,7 +86,7 @@ function loader_move({ params }) {
     sourceDeck = storage.load(params.deckId);
   }
   if (sourceDeck === undefined) {
-    console.error(`Source deck is not found for id: ${params.deckId}`);
+    throw Error(`Source deck is not found for id: ${params.deckId}`);
   }
   const deck = storage.load(params.targetDeckId);
   if (deck === undefined) {
@@ -112,12 +112,12 @@ function loader_move({ params }) {
 
 function loader_moveNew({ params }) {
   const storage = getStorage();
-  const deck = new Deck("", create_uuid(), []);
   const sourceDeck = storage.load(params.deckId);
-  if (deck === undefined) {
+  if (sourceDeck === undefined) {
     throw Error(`Source deck is not found for id: ${params.deckId}`);
   }
   const sourceDeckState = storage.load_state(params.deckId);
+  const deck = new Deck(create_uuid(), "", []);
   deck.cards = sourceDeckState.getSelectCards(sourceDeck.cards);
   sourceDeck.cards = sourceDeckState.getNotSelectCards(sourceDeck.cards);
   storage.save(sourceDeck);
@@ -213,7 +213,7 @@ export default function DeckEditorPage() {
         menuItems={menuItems}
         subTitle={deckTitle}
       ></AppHeader>
-      <main class={classes.editor}>
+      <main className={classes.editor}>
         <div className={classes.content}>
           <textarea
             placeholder={PLACEHOLDER_TEXT}
