@@ -64,7 +64,7 @@ export default function SelectTargetDeckPage() {
         onBack={() => navigate("..", { relative: "path" })}
         subTitle={data.subTitle}
       ></AppHeader>{" "}
-      <section>
+      <main>
         <header className={classes.header}>
           {hasCardsCount && (
             <span>
@@ -74,17 +74,15 @@ export default function SelectTargetDeckPage() {
           )}
           {!hasCardsCount && <span>Select target deck for cards import.</span>}
         </header>
-        <section>
-          {!hasTargetStacks && <p>Target cards decks are not found.</p>}
-          {hasTargetStacks && (
-            <DecksList
-              decksIndex={data.decksIndex}
-              onSelected={onSelected}
-              hasNewDeckOption={true}
-            />
-          )}
-        </section>
-      </section>
+        {!hasTargetStacks && <p>Target cards decks are not found.</p>}
+        {hasTargetStacks && (
+          <DecksList
+            decksIndex={data.decksIndex}
+            onSelected={onSelected}
+            newDeckKey="_new_deck_"
+          />
+        )}
+      </main>
     </>
   );
 }

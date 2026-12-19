@@ -4,12 +4,12 @@ import classes from "./DecksList.module.css";
 export default function DecksList({
   decksIndex,
   onSelected,
-  hasNewDeckOption = false,
+  newDeckKey = null, // if not null -> key for new deck entry
 }) {
   let preparedDecksIndex = { ...(decksIndex ? decksIndex : {}) };
-  if (hasNewDeckOption) {
+  if (newDeckKey) {
     preparedDecksIndex = {
-      __new_deck__: {
+      [newDeckKey]: {
         name: "Create New Deck",
         size: null,
         selected: 0,
@@ -18,7 +18,7 @@ export default function DecksList({
     };
   }
   function onSelectedDeck(deckId) {
-    onSelected(deckId === "__new_deck__" ? null : deckId);
+    onSelected(deckId === newDeckKey ? null : deckId);
   }
 
   return (
