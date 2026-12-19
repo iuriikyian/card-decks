@@ -4,7 +4,7 @@ import classes from "./DecksListItem.module.css";
 export default function DecksListItem({
   deckId,
   name,
-  deckSize,
+  deckSize = null,
   selectedCount = 0,
   fileName = null,
   onSelected,
@@ -22,7 +22,7 @@ export default function DecksListItem({
       <div className={classes.info}>
         <div className={classes.name}>{name}</div>
         <div className={classes.counts}>
-          {deckSize && (
+          {deckSize !== null && (
             <span>
               {deckSize} card{suffix}
             </span>
