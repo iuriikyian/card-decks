@@ -1,0 +1,11 @@
+.logo {
+  text-align: center;
+}
+
+.emptyList {
+  text-align: center;
+}
+
+.emptyList h2 {
+  color: var(--color-text);
+}

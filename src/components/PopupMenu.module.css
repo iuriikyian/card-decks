@@ -1,8 +1,8 @@
-.popup-menu.wrapper {
+.wrapper {
   position: relative;
   display: inline-block;
 }
-.popup-menu .menu {
+.menu {
   position: absolute;
   top: calc(100% + 4px);
   /* left: 0; */
@@ -19,7 +19,7 @@
   z-index: 1000;
 }
 
-.popup-menu .trigger {
+.trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -33,7 +33,7 @@
   cursor: pointer;
 }
 
-.popup-menu .item {
+.item {
   display: block;
   width: 100%;
   padding: 2px 12px;
@@ -44,16 +44,16 @@
   cursor: pointer;
 }
 
-.popup-menu .separator {
+.separator {
   display: flex;
 }
 
-.popup-menu .separator .line {
+.separator .line {
   border-top: solid 1px var(--color-pale);
   margin-top: 10px;
   flex-grow: 1;
 }
 
-.popup-menu .separator .label {
+.separator .label {
   margin: 0 var(--items-space);
 }

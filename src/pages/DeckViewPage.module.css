@@ -1,6 +1,9 @@
+.page {
+  display: flex;
+}
 /* ---------- Layout ---------- */
-.deck-view {
-  --card-width: 100%;
+.deckView {
+  --card-width: 99%;
   --card-height: 400px;
   --flip-duration: 0.6s;
   --slide-duration: 0.3s;
@@ -19,41 +22,41 @@
     sans-serif;
 }
 
-.deck-view--empty {
+.emptyDeck {
   /* color: #6b7280; */
   color: var(--color-pale);
   padding: 24px;
 }
 
-.deck-view__stage {
+.stage {
   width: min(100%, var(--card-width));
   perspective: 1000px;
   overflow: hidden; /* hide the card while it slides out */
-  padding: 8px; /* room for the shadow */
+  padding: 4px 8px 8px; /* room for the shadow */
   box-sizing: content-box;
   flex-grow: 1;
 }
 
-.deck-view__slider {
+.slider {
   width: 100%;
   height: 100%;
 }
 
 /* ---------- Card + flip ---------- */
-.flip-card {
+.flipCard {
   width: 100%;
   height: 100%;
   cursor: pointer;
   outline: none;
 }
 
-.flip-card:focus-visible .flip-card__inner {
+.flipCard:focus-visible .flipCardInner {
   box-shadow:
     0 0 0 3px rgba(47, 75, 124, 0.45),
     0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
-.flip-card__inner {
+.flipCardInner {
   position: relative;
   width: 100%;
   height: 100%;
@@ -63,11 +66,11 @@
   box-shadow: var(--box-shadow);
 }
 
-.flip-card.is-flipped .flip-card__inner {
+.flipCard.isFlipped .flipCardInner {
   transform: rotateY(180deg);
 }
 
-.flip-card__face {
+.flipCardFace {
   position: absolute;
   inset: 0;
   display: flex; /* child uses margin:auto to centre safely when it overflows */
@@ -82,46 +85,46 @@
   line-height: 1.4;
 }
 
-.flip-card__face .check {
+.flipCardFace .check {
   height: 24px;
 }
 
 /* Wrapper keeps the lines centred but lets long content scroll from the top */
-.flip-card__content {
+.flipCardContent {
   margin: auto;
   display: flex;
   flex-direction: column;
   gap: var(--items-space);
 }
 
-.flip-card__line {
+.flipCard_line {
   margin: 0;
   white-space: pre-wrap; /* keeps line breaks inside a string */
 }
 
-.flip-card__face--front {
+.flipCardFace_front {
   background: var(--card-front-bg);
   color: var(--card-front-color);
   border: 1px solid var(--color-pale);
 }
 
-.flip-card__face--back {
+.flipCardFace_back {
   background: var(--card-back-bg);
   color: var(--card-back-color);
   transform: rotateY(180deg);
 }
 
 /* ---------- Slide animations ---------- */
-.slide-out-left {
+.slideOutLeft {
   animation: fc-out-left var(--slide-duration) ease-in forwards;
 }
-.slide-out-right {
+.slideOutRight {
   animation: fc-out-right var(--slide-duration) ease-in forwards;
 }
-.slide-in-right {
+.slideInRight {
   animation: fc-in-right var(--slide-duration) ease-out forwards;
 }
-.slide-in-left {
+.slideInLeft {
   animation: fc-in-left var(--slide-duration) ease-out forwards;
 }
 
@@ -167,18 +170,18 @@
 }
 
 /* ---------- Counter + buttons ---------- */
-.deck-view__counter {
+.counter {
   font-size: 0.9rem;
   color: #6b7280;
 }
 
-.deck-view__controls {
+.controls {
   display: flex;
   gap: var(--items-space-2);
   padding-bottom: var(--items-space-2);
 }
 
-.deck-view__controls button {
+.controls button {
   min-width: 96px;
   padding: 10px 16px;
   font-size: var(--button-font-size);
@@ -193,21 +196,21 @@
     opacity 0.15s;
 }
 
-.deck-view__controls button:hover:not(:disabled) {
+.controls button:hover:not(:disabled) {
   background: var(--color-accent);
   color: var(--color-bg);
 }
 
-.deck-view__controls .deck-view__flip-btn {
+.controls .flipBtn {
   background: var(--color-accent);
   color: var(--color-bg);
 }
 
-.deck-view__controls .deck-view__flip-btn:hover:not(:disabled) {
+.controls .flipBtn:hover:not(:disabled) {
   filter: brightness(1.15);
 }
 
-.deck-view__controls button:disabled {
+.controls button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }

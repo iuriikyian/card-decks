@@ -1,13 +1,13 @@
 import { Link, useRouteError } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
-import "./ErrorPage.css";
+import classes from "./ErrorPage.module.css";
 
 export default function ErrorPage() {
   const error = useRouteError();
   return (
     <>
       <AppHeader></AppHeader>
-      <main className="error-page">
+      <main className={classes.page}>
         <header>
           <h2>Ups! Something wrong...</h2>
         </header>
@@ -15,7 +15,7 @@ export default function ErrorPage() {
           {error && error.message && (
             <>
               <h4>Error:</h4>
-              <p className="error">{error.message}</p>
+              <p className={classes.error}>{error.message}</p>
             </>
           )}
           {error && error.error && error.error.message && (
@@ -25,7 +25,7 @@ export default function ErrorPage() {
             </>
           )}
         </div>
-        <div className="commands">
+        <div className={classes.commands}>
           <Link to="/">Go to Home</Link>
         </div>
       </main>

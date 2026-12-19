@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import "./PopupMenu.css";
+import classes from "./PopupMenu.module.css";
 
 export default function PopupMenu({ label = "More options", items = [] }) {
   const [open, setOpen] = useState(false);
@@ -35,13 +35,9 @@ export default function PopupMenu({ label = "More options", items = [] }) {
   };
 
   return (
-    <div
-      ref={wrapperRef}
-      className="popup-menu wrapper"
-      data-testid="popup-menu"
-    >
+    <div ref={wrapperRef} className={classes.wrapper} data-testid="popup-menu">
       <button
-        className="trigger"
+        className={classes.trigger}
         ref={buttonRef}
         type="button"
         aria-label={label}
@@ -64,20 +60,20 @@ export default function PopupMenu({ label = "More options", items = [] }) {
 
       {open && (
         <div style={{ marginLeft: "auto" }}>
-          <ul id={menuId} className="menu">
+          <ul id={menuId} className={classes.menu}>
             {items.map((item) => (
               <li key={item.label}>
                 {item.isSeparator && (
-                  <div className="separator">
-                    <span className="line" />
-                    <span className="label">{item.label}</span>
-                    <span className="line" />
+                  <div className={classes.separator}>
+                    <span className={classes.line} />
+                    <span className={classes.label}>{item.label}</span>
+                    <span className={classes.line} />
                   </div>
                 )}
                 {!item.isSeparator && (
                   <button
                     type="button"
-                    className="item"
+                    className={classes.item}
                     onClick={() => handleSelect(item)}
                   >
                     {item.checked && "[X] "}

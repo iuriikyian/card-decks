@@ -19,6 +19,7 @@
   --backdrop-color: rgba(4, 72, 149, 0.9);
   --items-space: 4px;
   --items-space-2: 8px;
+  --max-width: 600px;
 }
 
 html,
@@ -35,8 +36,15 @@ body {
 }
 
 main {
-  display: flex;
-  flex-direction: column;
+  display: block;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  border-left: solid 1px var(--color-pale);
+  border-right: solid 1px var(--color-pale);
+  flex-grow: 1;
+  /* display: flex;
+  flex-direction: column; */
 }
 
 .link-btn {

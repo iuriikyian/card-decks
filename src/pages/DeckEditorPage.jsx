@@ -6,7 +6,7 @@ import AppHeader from "../components/AppHeader";
 import { DecksContext } from "../store/decks-context";
 import { getStorage } from "../storage/index";
 
-import "./DeckEditorPage.css";
+import classes from "./DeckEditorPage.module.css";
 
 const PLACEHOLDER_TEXT = [
   "deck-name",
@@ -196,9 +196,9 @@ export default function DeckEditorPage() {
         <header>
           <h2>Confirmation</h2>
         </header>
-        <section className="modal-delete">
+        <section className={classes.modalDelete}>
           <p>Delete cards decl "{deckTitle}"?</p>
-          <form method="dialog" className="modal-commands">
+          <form method="dialog" className={classes.modalForm}>
             <button>Cancel</button>
             <button type="button" onClick={onDeleteDeck}>
               Delete
@@ -212,16 +212,14 @@ export default function DeckEditorPage() {
         menuItems={menuItems}
         subTitle={deckTitle}
       ></AppHeader>
-      <main>
-        <section className="deck-editor">
-          <div className="content">
-            <textarea
-              placeholder={PLACEHOLDER_TEXT}
-              value={text}
-              onChange={(evt) => setText(evt.target.value)}
-            ></textarea>
-          </div>
-        </section>
+      <main class={classes.editor}>
+        <div className={classes.content}>
+          <textarea
+            placeholder={PLACEHOLDER_TEXT}
+            value={text}
+            onChange={(evt) => setText(evt.target.value)}
+          ></textarea>
+        </div>
       </main>
     </>
   );

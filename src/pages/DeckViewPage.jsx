@@ -6,7 +6,7 @@ import { CheckboxIcon } from "../assets/CheckboxIcon";
 import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker } from "../utils/FileUtils";
 
-import "./DeckViewPage.css";
+import classes from "./DeckViewPage.module.css";
 
 /**
  * CardsStackView
@@ -28,7 +28,7 @@ import "./DeckViewPage.css";
 function Side({ lines }) {
   const list = Array.isArray(lines) ? lines : [];
   return list.map((line, i) => (
-    <p key={i} className="flip-card__line">
+    <p key={i} className={classes.flipCard_line}>
       {line}
     </p>
   ));
@@ -144,7 +144,9 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
           onBack={onBack}
           subTitle={deck.name}
         ></AppHeader>
-        <div className="deck-view deck-view--empty">No cards to show.</div>
+        <div className={`${classes.deckView} ${classes.emptyDeck}`}>
+          No cards to show.
+        </div>
       </>
     );
   }
@@ -204,9 +206,11 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
 
   let slideClass = "";
   if (slide.phase === "out") {
-    slideClass = slide.dir === "next" ? "slide-out-left" : "slide-out-right";
+    slideClass =
+      slide.dir === "next" ? classes.slideOutLeft : classes.slideOutRight;
   } else if (slide.phase === "in") {
-    slideClass = slide.dir === "next" ? "slide-in-right" : "slide-in-left";
+    slideClass =
+      slide.dir === "next" ? classes.slideInRight : classes.slideInLeft;
   }
 
   function selectDeckReviewMode(reviewMode) {
@@ -299,17 +303,17 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
         onBack={onBack}
         subTitle={deck.name}
       ></AppHeader>
-      <main>
-        <div className="deck-view">
-          <div className="deck-view__stage">
+      <main className={classes.page}>
+        <div className={classes.deckView}>
+          <div className={classes.stage}>
             <div
-              className={`deck-view__slider ${slideClass}`}
+              className={`${classes.slider} ${slideClass}`}
               onAnimationEnd={handleAnimationEnd}
             >
               {/* key forces a fresh card per index, so it never animates a flip-back */}
               <div
                 key={current}
-                className={`flip-card ${flipped ? "is-flipped" : ""}`}
+                className={`${classes.flipCard} ${flipped ? classes.isFlipped : ""}`}
                 onClick={flip}
                 role="button"
                 tabIndex={0}
@@ -325,26 +329,26 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
                   }
                 }}
               >
-                <div className="flip-card__inner">
+                <div className={classes.flipCardInner}>
                   <div
-                    className="flip-card__face flip-card__face--front"
+                    className={`${classes.flipCardFace} ${classes.flipCardFace_front}`}
                     aria-hidden={flipped}
                   >
                     <div className="check" onClick={onToggleCardSelection}>
                       <CheckboxIcon checked={isSelected} />
                     </div>
-                    <div className="flip-card__content">
+                    <div className={classes.flipCardContent}>
                       <Side lines={frontLines} />
                     </div>
                   </div>
                   <div
-                    className="flip-card__face flip-card__face--back"
+                    className={`${classes.flipCardFace} ${classes.flipCardFace_back}`}
                     aria-hidden={!flipped}
                   >
                     <div className="check" onClick={onToggleCardSelection}>
                       <CheckboxIcon checked={isSelected} />
                     </div>
-                    <div className="flip-card__content">
+                    <div className={classes.flipCardContent}>
                       <Side lines={backLines} />
                     </div>
                   </div>
@@ -353,14 +357,14 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
             </div>
           </div>
 
-          <div className="deck-view__counter" aria-live="polite">
+          <div className={classes.counter} aria-live="polite">
             {current + 1} / {count}
             {deckState.getSelectedCount() > 0 && (
               <span> (selected: {deckState.getSelectedCount()})</span>
             )}
           </div>
 
-          <div className="deck-view__controls">
+          <div className={classes.controls}>
             <button
               type="button"
               onClick={() => go("prev")}
@@ -372,7 +376,7 @@ export default function DeckViewPage({ loop = false, keyboard = true }) {
               type="button"
               onClick={flip}
               disabled={busy}
-              className="deck-view__flip-btn"
+              className={classes.flipBtn}
             >
               Flip
             </button>

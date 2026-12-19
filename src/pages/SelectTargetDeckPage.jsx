@@ -3,7 +3,7 @@ import { useLoaderData, useNavigate } from "react-router-dom";
 import DecksList from "../components/DecksList";
 import AppHeader from "../components/AppHeader";
 
-import "./SelectTargetDeckPage.css";
+import classes from "./SelectTargetDeckPage.module.css";
 import { getStorage } from "../storage";
 
 export function loader_move({ params }) {
@@ -64,8 +64,8 @@ export default function SelectTargetDeckPage() {
         onBack={() => navigate("..", { relative: "path" })}
         subTitle={data.subTitle}
       ></AppHeader>{" "}
-      <section className="target-selection">
-        <header>
+      <section>
+        <header className={classes.header}>
           {hasCardsCount && (
             <span>
               Select target deck to move the selected {data.cardsCount} card

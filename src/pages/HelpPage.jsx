@@ -1,13 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
-import "./HelpPage.css";
+import classes from "./HelpPage.module.css";
 
 export default function HelpPage() {
   const navigate = useNavigate();
   return (
     <>
       <AppHeader onBack={() => navigate("..")}></AppHeader>
-      <main className="help-page">
+      <main className={classes.page}>
         <header>
           <h2>Cards Decks Help</h2>
         </header>

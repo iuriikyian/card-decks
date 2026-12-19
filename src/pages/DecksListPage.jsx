@@ -9,7 +9,7 @@ import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
 import Deck from "../models/Deck";
 import { getStorage } from "../storage/index";
 
-import "./DecksListPage.css";
+import classes from "./DecksListPage.module.css";
 
 export function loader() {
   return getStorage().get_index();
@@ -64,13 +64,13 @@ export default function DecksListPage() {
   return (
     <>
       <AppHeader menuItems={menuItems}></AppHeader>
-      <main className="decks-list-page">
+      <main>
         {hasDecks && (
           <DecksList decksIndex={decksIndex} onSelected={onOpenDeck} />
         )}
         {!hasDecks && (
-          <div className="decks-list empty">
-            <div className="logo">
+          <div className={classes.emptyList}>
+            <div className={classes.logo}>
               <CardsDeckLargeIcon />
             </div>
             <h2>There are no card decks</h2>

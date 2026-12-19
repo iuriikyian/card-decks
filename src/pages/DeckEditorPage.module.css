@@ -1,16 +1,16 @@
-.deck-editor {
+.editor {
   display: flex;
   flex-direction: column;
   width: 100%;
   flex-grow: 1;
 }
-.deck-editor .content {
+.content {
   display: flex;
   flex-direction: column;
   flex-grow: 1;
 }
 
-.deck-editor .content textarea {
+.content textarea {
   flex-grow: 1;
   margin: var(--items-space);
   border-radius: var(--border-radius);
@@ -18,12 +18,13 @@
   border: solid 1px var(--color-pale);
   background-color: var(--bg-color);
   box-shadow: var(--box-shadow);
+  padding: var(--items-space);
 }
 
-.modal-delete {
+.modalDelete {
   text-align: center;
 }
-.modal-delete form {
+.modalForm {
   width: 300px;
   display: flex;
   flex-direction: row;

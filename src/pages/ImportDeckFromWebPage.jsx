@@ -7,7 +7,7 @@ import { fetchDecksIndex } from "../utils/http";
 import { fetchDeck } from "../utils/http";
 import { getStorage } from "../storage/index";
 
-import "./ImportDeckFromWebPage.css";
+import classes from "./ImportDeckFromWebPage.module.css";
 
 function getPublicDecksServerUrl() {
   const loc = window.location;
@@ -38,8 +38,8 @@ export default function ImportDeckFromWebPage() {
         onBack={() => navigate("../../..")}
         subTitle="import deck"
       ></AppHeader>
-      <main className="import-from-web">
-        <h2>Import from web</h2>
+      <main>
+        <h2 className={classes.header}>Import from web</h2>
         <Suspense fallback={<p>Loading decks information...</p>}>
           <Await resolve={webDecksData}>
             {(loadedWebDecksData) => (
