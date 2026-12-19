@@ -6,54 +6,53 @@ import DecksList from "./DecksList";
 describe("DecksList", () => {
   test("empty", () => {
     render(<DecksList />);
-    const newDeckOption = screen.queryByTestId("new-deck-option");
-    expect(newDeckOption).toBeNull();
     expect(screen.getByRole("list")).toBeEmptyDOMElement();
   });
 
-  // test("not empty", () => {
-  //   render(
-  //     <DecksList decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }} />,
-  //   );
-  //   const newDeckOption = screen.queryByTestId("new-deck-option");
-  //   expect(newDeckOption).toBeNull();
-  //   expect(screen.getByRole("list")).not.toBeEmptyDOMElement();
-  // });
+  test("not empty", () => {
+    render(
+      <DecksList decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }} />,
+    );
+    const options = screen.getAllByRole("listitem");
+    expect(options).toHaveLength(1);
+    expect(screen.getByRole("list")).not.toBeEmptyDOMElement();
+  });
 
-  // test("not empty with newDeck option", () => {
-  //   render(
-  //     <DecksList
-  //       decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }}
-  //       hasNewDeckOption={true}
-  //     />,
-  //   );
-  //   const newDeckOption = screen.queryByTestId("new-deck-option");
-  //   expect(newDeckOption).toBeTruthy();
-  //   expect(screen.getByRole("list")).not.toBeEmptyDOMElement();
-  // });
+  test("not empty with newDeck option", () => {
+    render(
+      <DecksList
+        decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }}
+        newDeckKey="_new_"
+      />,
+    );
+    const options = screen.getAllByRole("listitem");
+    expect(options).toHaveLength(2);
+    expect(screen.getByRole("list")).not.toBeEmptyDOMElement();
+  });
 
-  // test("onSelect new", async () => {
-  //   const onSelected = vi.fn();
-  //   render(
-  //     <DecksList
-  //       decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }}
-  //       hasNewDeckOption={true}
-  //       onSelected={onSelected}
-  //     />,
-  //   );
+  test("onSelect new", async () => {
+    const onSelected = vi.fn();
+    render(
+      <DecksList
+        decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }}
+        newDeckKey="_new_"
+        onSelected={onSelected}
+      />,
+    );
 
-  //   const newDeckOption = screen.queryByTestId("new-deck-option");
-  //   await userEvent.click(newDeckOption);
+    const options = screen.getAllByRole("listitem");
+    await userEvent.click(options[0]);
 
-  //   expect(onSelected).toHaveBeenCalledOnce();
-  //   expect(onSelected).toHaveBeenCalledWith(null);
-  // });
+    expect(onSelected).toHaveBeenCalledOnce();
+    expect(onSelected).toHaveBeenCalledWith(null);
+  });
+
   test("onSelect existing", async () => {
     const onSelected = vi.fn();
     render(
       <DecksList
         decksIndex={{ a: { id: "a", name: "a-deck", size: 2 } }}
-        hasNewDeckOption={true}
+        newDeckKey="_new_"
         onSelected={onSelected}
       />,
     );
