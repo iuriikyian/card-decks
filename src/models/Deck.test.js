@@ -47,7 +47,7 @@ describe("Deck", () => {
     ].join("\n");
     expect(text).toEqual(EXPECTED_TEXT);
   });
-  test("toText wiht id", () => {
+  test("toText with id", () => {
     const card0 = [["a", "b"], ["c"]];
     const card1 = [["a"], ["c"]];
     const deck = new Deck("id", "name", [card0, card1]);
@@ -66,6 +66,12 @@ describe("Deck", () => {
       "c",
       "==",
     ].join("\n");
+    expect(text).toEqual(EXPECTED_TEXT);
+  });
+  test("toText without cards", () => {
+    const deck = new Deck("id", "name", []);
+    const text = deck.toText(true);
+    const EXPECTED_TEXT = ["name", "id:id"].join("\n");
     expect(text).toEqual(EXPECTED_TEXT);
   });
   test("fromText with id", () => {
@@ -110,6 +116,81 @@ describe("Deck", () => {
     expect(deck.cards).toHaveLength(2);
     expect(deck.cards[0][0]).toHaveLength(2);
     expect(deck.cards[0][1]).toHaveLength(1);
+  });
+  test("fromText with empty card sides", () => {
+    const TEXT = [
+      "name",
+      "id:id-3",
+      "==",
+      "a",
+      "--",
+      "==",
+      "--",
+      "b",
+      "==",
+    ].join("\n");
+    const deck = Deck.fromText(TEXT);
+    expect(deck.name).toEqual("name");
+    expect(deck.id).toEqual("id-3");
+    expect(deck.cards).toHaveLength(2);
+    expect(deck.cards[0][0]).toHaveLength(1);
+    expect(deck.cards[0][1]).toHaveLength(0);
+    expect(deck.cards[1][0]).toHaveLength(0);
+    expect(deck.cards[1][1]).toHaveLength(1);
+  });
+  test("fromText with empty card sides and not finished", () => {
+    const TEXT = ["name", "id:id-3", "==", "a", "--", "==", "--", "b"].join(
+      "\n",
+    );
+    const deck = Deck.fromText(TEXT);
+    expect(deck.name).toEqual("name");
+    expect(deck.id).toEqual("id-3");
+    expect(deck.cards).toHaveLength(2);
+    expect(deck.cards[0][0]).toHaveLength(1);
+    expect(deck.cards[0][1]).toHaveLength(0);
+    expect(deck.cards[1][0]).toHaveLength(0);
+    expect(deck.cards[1][1]).toHaveLength(1);
+  });
+  test("fromText with empty last card not finished", () => {
+    const TEXT = ["name", "id:id-3", "==", "a", "--", "==", "--"].join("\n");
+    const deck = Deck.fromText(TEXT);
+    expect(deck.name).toEqual("name");
+    expect(deck.id).toEqual("id-3");
+    expect(deck.cards).toHaveLength(1);
+    expect(deck.cards[0][0]).toHaveLength(1);
+    expect(deck.cards[0][1]).toHaveLength(0);
+  });
+  test("fromText skip empty lines", () => {
+    const TEXT = ["name", "id:id-4", "==", "a", "", "--", " ", "b", "=="].join(
+      "\n",
+    );
+    const deck = Deck.fromText(TEXT);
+    expect(deck.name).toEqual("name");
+    expect(deck.id).toEqual("id-4");
+    expect(deck.cards).toHaveLength(1);
+    expect(deck.cards[0][0]).toHaveLength(1);
+    expect(deck.cards[0][0][0]).toEqual("a");
+    expect(deck.cards[0][1][0]).toEqual("b");
+  });
+  test("fromText skip empty cards", () => {
+    const TEXT = [
+      "name",
+      "id:id-5",
+      "==",
+      "--",
+      "==",
+      "a",
+      "--",
+      "b",
+      "==",
+    ].join("\n");
+    const deck = Deck.fromText(TEXT);
+    expect(deck.name).toEqual("name");
+    expect(deck.id).toEqual("id-5");
+    expect(deck.cards).toHaveLength(1);
+    expect(deck.cards[0][0]).toHaveLength(1);
+    expect(deck.cards[0][0][0]).toEqual("a");
+    expect(deck.cards[0][1][0]).toEqual("b");
   });
   test("shuffleCards", () => {
     const card0 = [["a0"], ["b0"]];

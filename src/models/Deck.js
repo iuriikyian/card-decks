@@ -1,4 +1,5 @@
 import { cardSides2hash } from "../utils/HashCode";
+import { create_uuid } from "../utils/uuid";
 
 const CARD_SEPARATOR = "==";
 const SIDE_SEPARATOR = "--";
@@ -50,19 +51,6 @@ export default class Deck {
   }
 }
 
-export function create_uuid() {
-  let id = crypto?.randomUUID();
-  if (!id) {
-    // fallback
-    const bytes = crypto.getRandomValues(new Uint8Array(16));
-    bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
-    bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant
-    const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
-    id = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
-  }
-  return id;
-}
-
 Deck.fromText = function (text) {
   const cards = [];
   let name = "";
@@ -83,10 +71,8 @@ Deck.fromText = function (text) {
     } else if (state === "02-side-0") {
       if (line.startsWith(SIDE_SEPARATOR)) {
         state = "03-side-1";
-      } else {
-        if (line) {
-          side0.push(line);
-        }
+      } else if (line) {
+        side0.push(line);
       }
     } else if (state === "03-side-1") {
       if (line.startsWith(CARD_SEPARATOR)) {
@@ -96,15 +82,14 @@ Deck.fromText = function (text) {
         side0 = [];
         side1 = [];
         state = "02-side-0";
-      } else {
-        if (line) {
-          side1.push(line);
-        }
+      } else if (line) {
+        side1.push(line);
       }
-    } else {
-      console.error("not known state:", state);
-      break;
     }
+    // else { // for testing
+    //   console.error("not known state:", state);
+    //   break;
+    // }
   }
   if (side0.length > 0 || side1.length > 0) {
     cards.push([side0, side1]);

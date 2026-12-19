@@ -1,6 +1,7 @@
 import { useState, useRef, use } from "react";
 import { useNavigate, useLoaderData } from "react-router-dom";
-import Deck, { create_uuid } from "../models/Deck";
+import Deck from "../models/Deck";
+import { create_uuid } from "../utils/uuid";
 import Modal from "../components/Modal";
 import AppHeader from "../components/AppHeader";
 import { DecksContext } from "../store/decks-context";
