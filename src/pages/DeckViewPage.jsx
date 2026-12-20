@@ -28,7 +28,7 @@ export default function DeckViewPage() {
   const navigate = useNavigate();
   const [deck, setDeck] = useState(data.deck);
   const [deckState, setDeckState] = useState(data.deckState);
-  const [modalIsVisible, setModalIsVisible] = useState();
+  const [modalIsVisible, setModalIsVisible] = useState(false);
 
   const cards = deck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
@@ -116,6 +116,10 @@ export default function DeckViewPage() {
     navigate("/");
   }
 
+  function onModalEscapeClose() {
+    setModalIsVisible(false);
+  }
+
   const menuItems = [
     { label: "review-mode", isSeparator: true },
     {
@@ -159,22 +163,20 @@ export default function DeckViewPage() {
 
   return (
     <>
-      {modalIsVisible && (
-        <Modal open={modalIsVisible}>
-          <header>
-            <h2>Confirmation</h2>
-          </header>
-          <section className={classes.modalDelete}>
-            <p>Delete cards deck "{deck.name}"?</p>
-            <form method="dialog" className={classes.modalForm}>
-              <button>Cancel</button>
-              <button type="button" onClick={onDeleteDeck}>
-                Delete
-              </button>
-            </form>
-          </section>
-        </Modal>
-      )}
+      <Modal open={modalIsVisible} onClose={onModalEscapeClose}>
+        <header>
+          <h2>Confirmation</h2>
+        </header>
+        <section className={classes.modalDelete}>
+          <p>Delete cards deck "{deck.name}"?</p>
+          <form method="dialog" className={classes.modalForm}>
+            <button>Cancel</button>
+            <button type="button" onClick={onDeleteDeck}>
+              Delete
+            </button>
+          </form>
+        </section>
+      </Modal>
 
       <AppHeader
         menuItems={menuItems}
