@@ -15,7 +15,7 @@ export default function ImportDecksList({ serverUrl, onSelected, decks }) {
                 name={deck.name}
                 deckSize={deck.size}
                 fileName={deck.file}
-                onClick={() => onSelected(deckId)}
+                onSelected={() => onSelected(deckId)}
               />
             );
           })}
