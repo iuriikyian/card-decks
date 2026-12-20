@@ -31,7 +31,7 @@ export default class DecksStorage {
     const data = this.storage.getItem(key);
     if (data) {
       try {
-        this.index = JSON.parse(data) || {};
+        this.index = JSON.parse(data || {});
       } catch {
         // ignore
       }
