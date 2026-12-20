@@ -8,7 +8,7 @@ import DeckEditorPage, {
 import DecksListPage, {
   loader as decksIndexLoader,
 } from "./pages/DecksListPage";
-import DeckViewPage from "./pages/DeckViewPage";
+import DeckViewPage, { loader as deckViewLoader } from "./pages/DeckViewPage";
 import ErrorPage from "./pages/ErrorPage";
 import SelectTargetDeckPage, {
   loaderFactory as selectTargetDeckLoaderFactory,
@@ -58,7 +58,11 @@ export const router = createBrowserRouter([
           {
             path: ":deckId",
             children: [
-              { index: true, element: <DeckViewPage loop={true} /> },
+              {
+                index: true,
+                element: <DeckViewPage />,
+                loader: deckViewLoader,
+              },
               {
                 path: "edit",
                 element: <DeckEditorPage />,

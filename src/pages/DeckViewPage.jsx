@@ -1,25 +1,31 @@
-import { use, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { useLoaderData, useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
-import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker } from "../utils/FileUtils";
 import DeckView from "../components/DeckView";
 
 import classes from "./DeckViewPage.module.css";
+import { getStorage } from "../storage";
+
+export function loader({ params }) {
+  const storage = getStorage();
+  const deck = storage.load(params.deckId);
+  if (deck === undefined) {
+    throw new Error(`deck is not found for id: ${params.deckId}`);
+  }
+  const deckState = storage.load_state(params.deckId);
+  return {
+    deck,
+    deckState,
+  };
+}
 
 export default function DeckViewPage() {
-  const params = useParams();
+  const data = useLoaderData();
   const navigate = useNavigate();
-  const { getDeck, saveDeck, getDeckState, saveDeckState } = use(DecksContext);
-  const deckFromStorage = params.deckId ? getDeck(params.deckId) : null;
-  const [deck, setDeck] = useState(deckFromStorage);
-  const [deckState, setDeckState] = useState(
-    params.deckId ? getDeckState(params.deckId) : null,
-  );
-  if (deckFromStorage === undefined) {
-    throw Error(`Deck is not found for id: ${params.deckId}`);
-  }
+  const [deck, setDeck] = useState(data.deck);
+  const [deckState, setDeckState] = useState(data.deckState);
   const cards = deck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
 
@@ -82,7 +88,7 @@ export default function DeckViewPage() {
   }
 
   function onMoveSelectedCards() {
-    saveDeckState(params.deckId, deckState);
+    getStorage().save_state(deck.id, deckState);
     navigate("move");
   }
 
@@ -128,8 +134,9 @@ export default function DeckViewPage() {
   ];
 
   function onBack() {
-    saveDeck(deck);
-    saveDeckState(params.deckId, deckState);
+    const storage = getStorage();
+    storage.save(deck);
+    getStorage().save_state(deck.id, deckState);
     navigate("../..");
   }
 

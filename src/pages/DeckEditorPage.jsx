@@ -1,10 +1,9 @@
-import { useState, useRef, use } from "react";
+import { useState, useRef } from "react";
 import { useNavigate, useLoaderData } from "react-router-dom";
 import Deck from "../models/Deck";
 import { create_uuid } from "../utils/uuid";
 import Modal from "../components/Modal";
 import AppHeader from "../components/AppHeader";
-import { DecksContext } from "../store/decks-context";
 import { getStorage } from "../storage/index";
 
 import classes from "./DeckEditorPage.module.css";
@@ -146,8 +145,6 @@ export function loaderFactory(mode) {
 
 export default function DeckEditorPage() {
   const data = useLoaderData();
-
-  const { reloadDecksIndex } = use(DecksContext);
   const navigate = useNavigate();
 
   const [text, setText] = useState(data.text);
@@ -157,8 +154,6 @@ export default function DeckEditorPage() {
   function onSave() {
     const deck = Deck.fromText(text);
     getStorage().save(deck);
-    reloadDecksIndex();
-
     navigate(data.savePath(deck));
   }
 
@@ -171,8 +166,9 @@ export default function DeckEditorPage() {
   function onDeleteDeck() {
     modal.current.close();
     const deck = Deck.fromText(text);
-    loaderFactory.remove(deck.id);
-    loaderFactory.remove_state(deck.id);
+    const storage = getStorage();
+    storage.remove(deck.id);
+    storage.remove_state(deck.id);
     navigate("/");
   }
 

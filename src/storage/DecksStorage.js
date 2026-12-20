@@ -167,4 +167,24 @@ export default class DecksStorage {
     const key = this._get_key(IMPORT_KEY);
     return this._load_deck(key);
   }
+  get_backup() {
+    const decksIndex = this.get_index();
+    const decks = Object.keys(decksIndex).map((deckId) => {
+      return this.load(deckId).toText();
+    });
+    return decks.join("\n**\n");
+  }
+  restore_backup(data) {
+    if (data) {
+      const chunks = data
+        .split(/^\*\*.*$/m) // cut at lines starting with **
+        .map((chunk) => chunk.trim())
+        .filter((chunk) => chunk !== "");
+      chunks.forEach((chunk) => {
+        const deck = Deck.fromText(chunk);
+        this.save(deck);
+      });
+      this.load_index();
+    }
+  }
 }

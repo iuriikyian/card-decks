@@ -1,9 +1,7 @@
-import { use } from "react";
 import { Link, useLoaderData, useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
 import DecksList from "../components/DecksList";
-import { DecksContext } from "../store/decks-context";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
 import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
 import Deck from "../models/Deck";
@@ -17,19 +15,17 @@ export function loader() {
 
 export default function DecksListPage() {
   const decksIndex = useLoaderData();
-  const { restoreBackup, getBackupData, reloadDecksIndex } = use(DecksContext);
   const navigate = useNavigate();
   const hasDecks = decksIndex && Object.keys(decksIndex).length > 0;
 
   async function onBackup() {
-    const content = getBackupData();
-    await downloadFilePicker(content, "decks.backup.txt");
-    reloadDecksIndex();
+    const data = getStorage().get_backup();
+    await downloadFilePicker(data, "decks.backup.txt");
   }
 
   async function onRestore() {
     const data = await uploadFile();
-    restoreBackup(data);
+    getStorage().restore_backup(data);
   }
 
   function onCreateDeck() {
