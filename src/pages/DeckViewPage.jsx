@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
@@ -28,7 +28,7 @@ export default function DeckViewPage() {
   const navigate = useNavigate();
   const [deck, setDeck] = useState(data.deck);
   const [deckState, setDeckState] = useState(data.deckState);
-  const modal = useRef();
+  const [modalIsVisible, setModalIsVisible] = useState();
 
   const cards = deck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
@@ -105,11 +105,11 @@ export default function DeckViewPage() {
   }
 
   function confirmDeletion() {
-    modal.current.open();
+    setModalIsVisible(true);
   }
 
   function onDeleteDeck() {
-    modal.current.close();
+    setModalIsVisible(false);
     const storage = getStorage();
     storage.remove(deck.id);
     storage.remove_state(deck.id);
@@ -159,20 +159,22 @@ export default function DeckViewPage() {
 
   return (
     <>
-      <Modal ref={modal}>
-        <header>
-          <h2>Confirmation</h2>
-        </header>
-        <section className={classes.modalDelete}>
-          <p>Delete cards deck "{deck.name}"?</p>
-          <form method="dialog" className={classes.modalForm}>
-            <button>Cancel</button>
-            <button type="button" onClick={onDeleteDeck}>
-              Delete
-            </button>
-          </form>
-        </section>
-      </Modal>
+      {modalIsVisible && (
+        <Modal open={modalIsVisible}>
+          <header>
+            <h2>Confirmation</h2>
+          </header>
+          <section className={classes.modalDelete}>
+            <p>Delete cards deck "{deck.name}"?</p>
+            <form method="dialog" className={classes.modalForm}>
+              <button>Cancel</button>
+              <button type="button" onClick={onDeleteDeck}>
+                Delete
+              </button>
+            </form>
+          </section>
+        </Modal>
+      )}
 
       <AppHeader
         menuItems={menuItems}
