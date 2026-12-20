@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useLoaderData, useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
-import { downloadFilePicker } from "../utils/FileUtils";
+import Modal from "../components/Modal";
 import DeckView from "../components/DeckView";
 
-import classes from "./DeckViewPage.module.css";
+import { downloadFilePicker } from "../utils/FileUtils";
 import { getStorage } from "../storage";
+
+import classes from "./DeckViewPage.module.css";
 
 export function loader({ params }) {
   const storage = getStorage();
@@ -26,6 +28,8 @@ export default function DeckViewPage() {
   const navigate = useNavigate();
   const [deck, setDeck] = useState(data.deck);
   const [deckState, setDeckState] = useState(data.deckState);
+  const modal = useRef();
+
   const cards = deck.cards;
   const count = Array.isArray(cards) ? cards.length : 0;
 
@@ -100,6 +104,18 @@ export default function DeckViewPage() {
     });
   }
 
+  function confirmDeletion() {
+    modal.current.open();
+  }
+
+  function onDeleteDeck() {
+    modal.current.close();
+    const storage = getStorage();
+    storage.remove(deck.id);
+    storage.remove_state(deck.id);
+    navigate("/");
+  }
+
   const menuItems = [
     { label: "review-mode", isSeparator: true },
     {
@@ -128,6 +144,7 @@ export default function DeckViewPage() {
     { label: "commands", isSeparator: true },
     { label: "shuffle", onClick: shuffleCurrentDeckCards },
     { label: "edit", onClick: () => navigate("edit") },
+    { label: "delete", onClick: confirmDeletion },
     { label: "export as File", onClick: onExport },
     { label: "export as Email", onClick: onExportEmail },
     { label: "export to Clipboard", onClick: onExportToClipboard },
@@ -142,6 +159,21 @@ export default function DeckViewPage() {
 
   return (
     <>
+      <Modal ref={modal}>
+        <header>
+          <h2>Confirmation</h2>
+        </header>
+        <section className={classes.modalDelete}>
+          <p>Delete cards deck "{deck.name}"?</p>
+          <form method="dialog" className={classes.modalForm}>
+            <button>Cancel</button>
+            <button type="button" onClick={onDeleteDeck}>
+              Delete
+            </button>
+          </form>
+        </section>
+      </Modal>
+
       <AppHeader
         menuItems={menuItems}
         onBack={onBack}

@@ -40,4 +40,4 @@ If you are developing a production application, we recommend using TypeScript wi
 - [x] deck item icon in decks list
 - [x] empty state start view
 - [x] swicth deck aditor at using loader
-- [ ] move deletion at the deck view page level
+- [x] move deletion at the deck view page level

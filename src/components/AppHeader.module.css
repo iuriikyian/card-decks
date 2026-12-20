@@ -34,3 +34,9 @@ button {
   width: var(--header-button-size);
   height: var(--header-button-size);
 }
+
+.backButton {
+  position: absolute;
+  left: 0;
+  top: var(--items-space);
+}

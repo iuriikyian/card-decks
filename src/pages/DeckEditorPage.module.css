@@ -30,3 +30,22 @@
   flex-direction: row;
   justify-content: space-evenly;
 }
+
+.saveButton {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: solid 1px var(--color-pale);
+  padding: var(--items-space) var(--items-space-2);
+  border-radius: var(--border-radius);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  width: auto;
+  box-shadow: var(--box-shadow);
+}
+
+.saveButton:disabled {
+  cursor: default;
+  background: transparent;
+  color: var(--color-pale);
+}

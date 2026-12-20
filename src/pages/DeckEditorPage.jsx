@@ -1,8 +1,7 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { useNavigate, useLoaderData } from "react-router-dom";
 import Deck from "../models/Deck";
 import { create_uuid } from "../utils/uuid";
-import Modal from "../components/Modal";
 import AppHeader from "../components/AppHeader";
 import { getStorage } from "../storage/index";
 
@@ -148,8 +147,7 @@ export default function DeckEditorPage() {
   const navigate = useNavigate();
 
   const [text, setText] = useState(data.text);
-  const [deckTitle, setDeckTitle] = useState(data.title);
-  const modal = useRef();
+  const [changed, setChanged] = useState(false);
 
   function onSave() {
     const deck = Deck.fromText(text);
@@ -157,64 +155,41 @@ export default function DeckEditorPage() {
     navigate(data.savePath(deck));
   }
 
-  function confirmDeletion() {
-    const deck = Deck.fromText(text);
-    setDeckTitle(deck.name);
-    modal.current.open();
-  }
-
-  function onDeleteDeck() {
-    modal.current.close();
-    const deck = Deck.fromText(text);
-    const storage = getStorage();
-    storage.remove(deck.id);
-    storage.remove_state(deck.id);
-    navigate("/");
-  }
-
-  const menuItems = [
-    {
-      label: "save",
-      onClick: onSave,
-    },
-    {
-      label: "delete",
-      onClick: confirmDeletion,
-    },
-  ];
-
   function onBack() {
     navigate(data.backPath);
   }
 
+  function onChanged(evt) {
+    const changedText = evt.target.value;
+    setText(changedText);
+    setChanged(changedText !== data.text);
+  }
+
+  const rightButton = (
+    <button
+      className={classes.saveButton}
+      onClick={onSave}
+      data-testid="save-button"
+      disabled={!changed}
+    >
+      Save & Close
+    </button>
+  );
+
   return (
     <>
-      <Modal ref={modal}>
-        <header>
-          <h2>Confirmation</h2>
-        </header>
-        <section className={classes.modalDelete}>
-          <p>Delete cards decl "{deckTitle}"?</p>
-          <form method="dialog" className={classes.modalForm}>
-            <button>Cancel</button>
-            <button type="button" onClick={onDeleteDeck}>
-              Delete
-            </button>
-          </form>
-        </section>
-      </Modal>
-
       <AppHeader
+        subTitle={data.title}
         onBack={onBack}
-        menuItems={menuItems}
-        subTitle={deckTitle}
+        onSave={onSave}
+        rightButton={rightButton}
       ></AppHeader>
       <main className={classes.editor}>
         <div className={classes.content}>
           <textarea
             placeholder={PLACEHOLDER_TEXT}
             value={text}
-            onChange={(evt) => setText(evt.target.value)}
+            onChange={onChanged}
           ></textarea>
         </div>
       </main>
