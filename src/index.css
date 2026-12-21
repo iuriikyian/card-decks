@@ -61,3 +61,11 @@ main {
 .link-btn:focus-visible {
   outline: 3px solid #93c5fd;
 }
+
+.footer {
+  border-top: solid 1px var(--color-pale);
+  max-width: 600px;
+  width: 100%;
+  height: var(--items-space);
+  margin: 0 auto;
+}

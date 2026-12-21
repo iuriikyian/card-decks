@@ -1,5 +1,10 @@
 import { Outlet } from "react-router-dom";
 
 export default function MainLayout() {
-  return <Outlet></Outlet>;
+  return (
+    <>
+      <Outlet></Outlet>
+      <footer className="footer"></footer>
+    </>
+  );
 }
