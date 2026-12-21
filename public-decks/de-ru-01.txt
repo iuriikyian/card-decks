@@ -1,0 +1,532 @@
+de-ru-01
+==
+sein
+war
+gewesen
+--
+быть
+==
+haben
+hatte
+gehabt
+--
+иметь
+==
+werden
+wurde
+geworden
+--
+становиться
+==
+können
+konnte
+gekonnt
+--
+мочь, уметь
+==
+müssen
+musste
+gemusst
+--
+быть должным, быть обязанным
+==
+sagen
+sagte
+gesagt
+--
+говорить, сказать
+==
+machen
+machte
+gemacht
+--
+делать
+==
+geben
+gab
+gegeben
+--
+давать
+==
+kommen
+kam
+gekommen
+--
+приходить, приезжать
+==
+sollen
+sollte
+gesollt
+--
+быть должным, следовать
+==
+wollen
+wollte
+gewollt
+--
+хотеть
+==
+gehen
+ging
+gegangen
+--
+идти, ходить
+==
+wissen
+wusste
+gewusst
+--
+знать
+==
+sehen
+sah
+gesehen
+--
+видеть
+==
+lassen
+ließ
+gelassen
+--
+позволять, оставлять
+==
+stehen
+stand
+gestanden
+--
+стоять
+==
+finden
+fand
+gefunden
+--
+находить
+==
+bleiben
+blieb
+geblieben
+--
+оставаться
+==
+liegen
+lag
+gelegen
+--
+лежать, находиться
+==
+heißen
+hieß
+geheißen
+--
+называться
+==
+denken
+dachte
+gedacht
+--
+думать
+==
+nehmen
+nahm
+genommen
+--
+брать
+==
+dürfen
+durfte
+gedurft
+--
+иметь разрешение, мочь
+==
+sprechen
+sprach
+gesprochen
+--
+говорить, разговаривать
+==
+bringen
+brachte
+gebracht
+--
+приносить, привозить
+==
+fahren
+fuhr
+gefahren
+--
+ехать, ездить
+==
+lesen
+las
+gelesen
+--
+читать
+==
+schreiben
+schrieb
+geschrieben
+--
+писать
+==
+essen
+aß
+gegessen
+--
+есть, кушать
+==
+trinken
+trank
+getrunken
+--
+пить
+==
+schlafen
+schlief
+geschlafen
+--
+спать
+==
+laufen
+lief
+gelaufen
+--
+бегать, ходить
+==
+helfen
+half
+geholfen
+--
+помогать
+==
+treffen
+traf
+getroffen
+--
+встречать
+==
+tragen
+trug
+getragen
+--
+носить
+==
+der Mensch
+die Menschen
+--
+человек
+==
+die Frau
+die Frauen
+--
+женщина
+==
+der Mann
+die Männer
+--
+мужчина
+==
+das Kind
+die Kinder
+--
+ребёнок
+==
+die Familie
+die Familien
+--
+семья
+==
+der Freund
+die Freunde
+--
+друг
+==
+die Zeit
+die Zeiten
+--
+время
+==
+der Tag
+die Tage
+--
+день
+==
+das Jahr
+die Jahre
+--
+год
+==
+die Woche
+die Wochen
+--
+неделя
+==
+der Monat
+die Monate
+--
+месяц
+==
+die Nacht
+die Nächte
+--
+ночь
+==
+das Leben
+die Leben
+--
+жизнь
+==
+die Welt
+die Welten
+--
+мир
+==
+das Haus
+die Häuser
+--
+дом
+==
+die Stadt
+die Städte
+--
+город
+==
+das Land
+die Länder
+--
+страна
+==
+die Arbeit
+die Arbeiten
+--
+работа
+==
+die Schule
+die Schulen
+--
+школа
+==
+das Buch
+die Bücher
+--
+книга
+==
+das Wort
+die Wörter
+--
+слово
+==
+die Frage
+die Fragen
+--
+вопрос
+==
+die Antwort
+die Antworten
+--
+ответ
+==
+der Name
+die Namen
+--
+имя
+==
+der Weg
+die Wege
+--
+путь, дорога
+==
+das Geld
+--
+деньги
+==
+das Wasser
+--
+вода
+==
+das Essen
+--
+еда
+==
+das Auto
+die Autos
+--
+автомобиль
+==
+die Straße
+die Straßen
+--
+улица, дорога
+==
+die Tür
+die Türen
+--
+дверь
+==
+der Kopf
+die Köpfe
+--
+голова
+==
+die Hand
+die Hände
+--
+рука, кисть
+==
+das Auge
+die Augen
+--
+глаз
+==
+der Körper
+die Körper
+--
+тело
+==
+gut
+--
+хороший, хорошо
+==
+neu
+--
+новый
+==
+groß
+--
+большой, высокий
+==
+klein
+--
+маленький
+==
+alt
+--
+старый
+==
+jung
+--
+молодой
+==
+schön
+--
+красивый
+==
+wichtig
+--
+важный
+==
+richtig
+--
+правильный
+==
+falsch
+--
+неправильный, ошибочный
+==
+lang
+--
+длинный
+==
+kurz
+--
+короткий
+==
+schnell
+--
+быстрый, быстро
+==
+langsam
+--
+медленный, медленно
+==
+leicht
+--
+лёгкий
+==
+schwer
+--
+тяжёлый, трудный
+==
+viel
+--
+много
+==
+wenig
+--
+мало
+==
+immer
+--
+всегда
+==
+nie
+--
+никогда
+==
+heute
+--
+сегодня
+==
+morgen
+--
+завтра
+==
+gestern
+--
+вчера
+==
+hier
+--
+здесь
+==
+dort
+--
+там
+==
+jetzt
+--
+сейчас
+==
+später
+--
+позже
+==
+sehr
+--
+очень
+==
+auch
+--
+тоже, также
+==
+nicht
+--
+не
+==
+aber
+--
+но
+==
+und
+--
+и
+==
+oder
+--
+или
+==
+weil
+--
+потому что
+==
+mit
+--
+с
+==
+für
+--
+для
+==
+von
+--
+от, из
+==

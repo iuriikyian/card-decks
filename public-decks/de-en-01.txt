@@ -1,0 +1,521 @@
+de-en-01
+==
+sein
+war
+gewesen
+--
+to be
+==
+haben
+hatte
+gehabt
+--
+to have
+==
+werden
+wurde
+geworden
+--
+to become
+==
+können
+konnte
+gekonnt
+--
+can / to be able to
+==
+müssen
+musste
+gemusst
+--
+must / to have to
+==
+sagen
+sagte
+gesagt
+--
+to say
+==
+machen
+--
+to do / to make
+==
+geben
+gab
+gegeben
+--
+to give
+==
+kommen
+kam
+gekommen
+--
+to come
+==
+sollen
+sollte
+gesollt
+--
+should / to be supposed to
+==
+wollen
+wollte
+gewollt
+--
+to want
+==
+gehen
+ging
+gegangen
+--
+to go / to walk
+==
+wissen
+wusste
+gewusst
+--
+to know
+==
+sehen
+sah
+gesehen
+--
+to see
+==
+lassen
+ließ
+gelassen
+--
+to let / to leave
+==
+stehen
+stand
+gestanden
+--
+to stand
+==
+finden
+fand
+gefunden
+--
+to find
+==
+bleiben
+blieb
+geblieben
+--
+to stay / to remain
+==
+liegen
+lag
+gelegen
+--
+to lie / to be located
+==
+heißen
+hieß
+geheißen
+--
+to be called
+==
+denken
+dachte
+gedacht
+--
+to think
+==
+nehmen
+nahm
+genommen
+--
+to take
+==
+dürfen
+durfte
+gedurft
+--
+may / to be allowed to
+==
+sprechen
+sprach
+gesprochen
+--
+to speak
+==
+bringen
+brachte
+gebracht
+--
+to bring
+==
+fahren
+fuhr
+gefahren
+--
+to drive / to travel
+==
+leben
+--
+to live
+==
+meinen
+--
+to mean / to think
+==
+fragen
+--
+to ask
+==
+arbeiten
+--
+to work
+==
+das Jahr
+die Jahre
+--
+year
+==
+der Tag
+die Tage
+--
+day
+==
+die Zeit
+die Zeiten
+--
+time
+==
+der Mensch
+die Menschen
+--
+person / human being
+==
+das Leben
+die Leben
+--
+life
+==
+die Frau
+die Frauen
+--
+woman
+==
+der Mann
+die Männer
+--
+man
+==
+das Kind
+die Kinder
+--
+child
+==
+die Familie
+die Familien
+--
+family
+==
+der Freund
+die Freunde
+--
+friend
+==
+die Stadt
+die Städte
+--
+city
+==
+das Haus
+die Häuser
+--
+house
+==
+die Welt
+die Welten
+--
+world
+==
+das Land
+die Länder
+--
+country
+==
+die Arbeit
+die Arbeiten
+--
+work / job
+==
+das Problem
+die Probleme
+--
+problem
+==
+die Frage
+die Fragen
+--
+question
+==
+die Antwort
+die Antworten
+--
+answer
+==
+das Buch
+die Bücher
+--
+book
+==
+das Wort
+die Wörter
+--
+word
+==
+die Sprache
+die Sprachen
+--
+language
+==
+der Name
+die Namen
+--
+name
+==
+der Weg
+die Wege
+--
+way / path
+==
+der Tag
+die Tage
+--
+day
+==
+die Nacht
+die Nächte
+--
+night
+==
+das Wasser
+--
+water
+==
+das Geld
+--
+money
+==
+die Zeit
+die Zeiten
+--
+time
+==
+der Kopf
+die Köpfe
+--
+head
+==
+die Hand
+die Hände
+--
+hand
+==
+das Auge
+die Augen
+--
+eye
+==
+der Körper
+die Körper
+--
+body
+==
+die Tür
+die Türen
+--
+door
+==
+das Auto
+die Autos
+--
+car
+==
+die Straße
+die Straßen
+--
+street / road
+==
+der Platz
+die Plätze
+--
+place / square
+==
+die Schule
+die Schulen
+--
+school
+==
+die Stadt
+die Städte
+--
+city
+==
+das Essen
+--
+food
+==
+das Kind
+die Kinder
+--
+child
+==
+gut
+--
+good
+==
+neu
+--
+new
+==
+groß
+--
+big / tall
+==
+klein
+--
+small
+==
+alt
+--
+old
+==
+jung
+--
+young
+==
+schön
+--
+beautiful
+==
+wichtig
+--
+important
+==
+richtig
+--
+correct / right
+==
+falsch
+--
+wrong / incorrect
+==
+lang
+--
+long
+==
+kurz
+--
+short
+==
+schnell
+--
+fast
+==
+langsam
+--
+slow
+==
+leicht
+--
+easy / light
+==
+schwer
+--
+difficult / heavy
+==
+gut
+--
+good / well
+==
+viel
+--
+much / many
+==
+wenig
+--
+little / few
+==
+immer
+--
+always
+==
+nie
+--
+never
+==
+heute
+--
+today
+==
+morgen
+--
+tomorrow
+==
+gestern
+--
+yesterday
+==
+hier
+--
+here
+==
+dort
+--
+there
+==
+jetzt
+--
+now
+==
+später
+--
+later
+==
+sehr
+--
+very
+==
+auch
+--
+also / too
+==
+nicht
+--
+not
+==
+aber
+--
+but
+==
+und
+--
+and
+==
+oder
+--
+or
+==
+weil
+--
+because
+==
+mit
+--
+with
+==
+für
+--
+for
+==
+von
+--
+from / of
+==
