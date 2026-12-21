@@ -1,13 +1,13 @@
-import { Link, useLoaderData, useNavigate } from "react-router-dom";
+import { useLoaderData, useNavigate } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
 import DecksList from "../components/DecksList";
 import { downloadFilePicker, uploadFile } from "../utils/FileUtils";
-import CardsDeckLargeIcon from "../assets/CardsDeckLargeIcon";
 import Deck from "../models/Deck";
 import { getStorage } from "../storage/index";
 
-import classes from "./DecksListPage.module.css";
+import EmptyState from "../components/EmptyState";
+import About from "../components/About";
 
 export function loader() {
   return getStorage().get_index();
@@ -28,10 +28,6 @@ export default function DecksListPage() {
     getStorage().restore_backup(data);
   }
 
-  function onCreateDeck() {
-    navigate("deck");
-  }
-
   function onOpenDeck(deckId) {
     navigate(`deck/${deckId}`);
   }
@@ -45,16 +41,13 @@ export default function DecksListPage() {
     }
   }
   const menuItems = [
-    { label: "create", onClick: onCreateDeck },
+    { label: "create", onClick: () => navigate("deck") },
     { label: "help", onClick: () => navigate("help") },
     { label: "backup", isSeparator: true },
     { label: "create backup", onClick: onBackup },
     { label: "restore from backup", onClick: onRestore },
     { label: "import from file", onClick: onImportFromFile },
-    {
-      label: "import from web",
-      onClick: () => navigate("deck/import/web"),
-    },
+    { label: "import from web", onClick: () => navigate("deck/import/web") },
   ];
 
   return (
@@ -65,15 +58,15 @@ export default function DecksListPage() {
           <DecksList decksIndex={decksIndex} onSelected={onOpenDeck} />
         )}
         {!hasDecks && (
-          <div className={classes.emptyList}>
-            <div className={classes.logo}>
-              <CardsDeckLargeIcon />
-            </div>
-            <h2>There are no card decks</h2>
-            <Link className="link-btn" to="deck-create">
-              Create deck
-            </Link>
-          </div>
+          <>
+            <EmptyState
+              newDeckLink="deck"
+              helpLink="help"
+              importFromWebLink="deck/import/web"
+              onImportFromFile={onImportFromFile}
+            />
+            <About />
+          </>
         )}
       </main>
     </>

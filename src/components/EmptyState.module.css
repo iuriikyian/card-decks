@@ -1,0 +1,31 @@
+.logo {
+  text-align: center;
+}
+
+.root {
+  text-align: center;
+}
+
+h2 {
+  color: var(--color-text);
+}
+
+.commands {
+  list-style-type: none;
+  text-align: center;
+  padding-inline-start: 0;
+  width: 50%;
+  max-width: 200px;
+  margin: 0 auto;
+}
+.commands li {
+  padding: var(--items-space);
+}
+
+.linkButton {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px;
+  font-family: Times;
+}

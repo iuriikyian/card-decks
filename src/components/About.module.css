@@ -1,0 +1,22 @@
+.root {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--color-accent);
+}
+
+.root header {
+  border-top: solid 1px var(--color-pale);
+  max-width: 200px;
+  padding-top: 1rem;
+  margin: 0 auto;
+}
+
+.root h1 {
+  font-size: 1rem;
+  margin: 0.1rem;
+}
+
+.root h2 {
+  font-size: 0.8rem;
+  margin: 0.1rem;
+}
