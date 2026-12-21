@@ -19,94 +19,97 @@ const ImportDeckFromWebPage = lazy(
   () => import("./pages/ImportDeckFromWebPage"),
 );
 
-export const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <MainLayout />,
-    errorElement: <ErrorPage />,
-    children: [
-      { index: true, element: <DecksListPage />, loader: decksIndexLoader },
-      {
-        path: "deck",
-        children: [
-          {
-            index: true,
-            element: <DeckEditorPage />,
-            loader: editorLoaderFactory("new"),
-          },
-          {
-            path: "import",
-            children: [
-              {
-                index: true,
-                element: <DeckEditorPage />,
-                loader: editorLoaderFactory("new-import"),
-              },
-              {
-                path: "web",
-                children: [
-                  { index: true, element: <ImportDeckFromWebPage /> },
-                  {
-                    path: "select-target",
-                    element: <SelectTargetDeckPage />,
-                    loader: selectTargetDeckLoaderFactory("web-import"),
-                  },
-                ],
-              },
-            ],
-          },
-          {
-            path: ":deckId",
-            children: [
-              {
-                index: true,
-                element: <DeckViewPage />,
-                loader: deckViewLoader,
-              },
-              {
-                path: "edit",
-                element: <DeckEditorPage />,
-                loader: editorLoaderFactory("edit"),
-              },
-              {
-                path: "import",
-                element: <DeckEditorPage />,
-                loader: editorLoaderFactory("merge-import"),
-              },
-              {
-                path: "move",
-                children: [
-                  {
-                    index: true,
-                    element: <SelectTargetDeckPage />,
-                    loader: selectTargetDeckLoaderFactory("move"),
-                  },
-                  {
-                    path: ":targetDeckId",
-                    element: <DeckEditorPage />,
-                    loader: editorLoaderFactory("move"),
-                  },
-                  {
-                    path: "new",
-                    element: <DeckEditorPage />,
-                    loader: editorLoaderFactory("move-new"),
-                  },
-                ],
-              },
-            ],
-          },
-        ],
-      },
-      {
-        path: "help",
-        element: (
-          <>
-            <Suspense fallback="Loading ...">
-              <HelpPage />
-            </Suspense>
-          </>
-        ),
-      },
-    ],
-  },
-]);
+export const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <MainLayout />,
+      errorElement: <ErrorPage />,
+      children: [
+        { index: true, element: <DecksListPage />, loader: decksIndexLoader },
+        {
+          path: "deck",
+          children: [
+            {
+              index: true,
+              element: <DeckEditorPage />,
+              loader: editorLoaderFactory("new"),
+            },
+            {
+              path: "import",
+              children: [
+                {
+                  index: true,
+                  element: <DeckEditorPage />,
+                  loader: editorLoaderFactory("new-import"),
+                },
+                {
+                  path: "web",
+                  children: [
+                    { index: true, element: <ImportDeckFromWebPage /> },
+                    {
+                      path: "select-target",
+                      element: <SelectTargetDeckPage />,
+                      loader: selectTargetDeckLoaderFactory("web-import"),
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              path: ":deckId",
+              children: [
+                {
+                  index: true,
+                  element: <DeckViewPage />,
+                  loader: deckViewLoader,
+                },
+                {
+                  path: "edit",
+                  element: <DeckEditorPage />,
+                  loader: editorLoaderFactory("edit"),
+                },
+                {
+                  path: "import",
+                  element: <DeckEditorPage />,
+                  loader: editorLoaderFactory("merge-import"),
+                },
+                {
+                  path: "move",
+                  children: [
+                    {
+                      index: true,
+                      element: <SelectTargetDeckPage />,
+                      loader: selectTargetDeckLoaderFactory("move"),
+                    },
+                    {
+                      path: ":targetDeckId",
+                      element: <DeckEditorPage />,
+                      loader: editorLoaderFactory("move"),
+                    },
+                    {
+                      path: "new",
+                      element: <DeckEditorPage />,
+                      loader: editorLoaderFactory("move-new"),
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          path: "help",
+          element: (
+            <>
+              <Suspense fallback="Loading ...">
+                <HelpPage />
+              </Suspense>
+            </>
+          ),
+        },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);
