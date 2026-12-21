@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import classes from "./HelpPage.module.css";
+import About from "../components/About";
 
 export default function HelpPage() {
   const navigate = useNavigate();
@@ -9,7 +10,7 @@ export default function HelpPage() {
       <AppHeader onBack={() => navigate("..")}></AppHeader>
       <main className={classes.page}>
         <header>
-          <h2>Cards Decks Help</h2>
+          <h2>Help</h2>
         </header>
         <section>
           <header>
@@ -67,12 +68,18 @@ export default function HelpPage() {
             </header>
             <p>
               If you have already prepared deck as text file, you can import it.
-              For this start creation of a new deck as described above. On the
-              editor page opene menu <b>import</b> and select a file for import.
+              For this start import with menu command <b>import from file</b>{" "}
+              and select a file for import. Then select a deck to import deck
+              cards into. It is possible to create a completely new deck from
+              the imported file with choosing option <b>Create New Deck</b>.
             </p>
             <p>
               After the file content is imported, it can be modified before
               saving with menu <b>save</b>.
+            </p>
+            <p>
+              It is possible to import existing card deck from predefined decks
+              from web. See menu items <b>import from web</b>.
             </p>
           </section>
           <section>
@@ -81,7 +88,8 @@ export default function HelpPage() {
             </header>
             <p>
               Any deck in the app can be exported as a plain file from the deck
-              view with menu <b>export</b>.
+              view with menu <b>export</b>. Also it is possible to export deck
+              in Clipboard, or as a new E-mail.
             </p>
           </section>
           <section>
@@ -110,8 +118,15 @@ export default function HelpPage() {
               The order of cards can be randomized with menu command{" "}
               <b>shuffle</b>
             </p>
+            <p>
+              Any card of a deck can be selected to be moved with menu command{" "}
+              <b>move selected</b>. The set of selected cards can be managed
+              with menu commands <b>select all</b>, <b>invert selection</b>,{" "}
+              <b>clear selection</b>.
+            </p>
           </section>
         </section>
+        <About className={classes.about} />
       </main>
     </>
   );

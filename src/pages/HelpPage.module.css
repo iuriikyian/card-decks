@@ -2,3 +2,7 @@
 .page section {
   padding: 0 var(--items-space);
 }
+
+.about {
+  margin-bottom: 2rem;
+}
