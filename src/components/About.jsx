@@ -1,4 +1,5 @@
 import classes from "./About.module.css";
+import pkg from "../../package.json";
 
 export default function About({ className }) {
   return (
@@ -6,6 +7,7 @@ export default function About({ className }) {
       <header>
         <h2>About</h2>
         <h1>Card Decks</h1>
+        <div>Version: {pkg.version}</div>
       </header>
       <section>
         <div>Author: Iurii Kyian</div>
