@@ -57,7 +57,6 @@ export default function SelectTargetDeckPage() {
 
   const cardsSuffix = data.cardsCount === 1 ? "" : "s";
   const hasCardsCount = data.cardsCount >= 0;
-  const hasTargetStacks = Object.keys(data.decksIndex).length - 1 > 0;
   return (
     <>
       <AppHeader
@@ -74,14 +73,11 @@ export default function SelectTargetDeckPage() {
           )}
           {!hasCardsCount && <span>Select target deck for cards import.</span>}
         </header>
-        {!hasTargetStacks && <p>Target cards decks are not found.</p>}
-        {hasTargetStacks && (
-          <DecksList
-            decksIndex={data.decksIndex}
-            onSelected={onSelected}
-            newDeckKey="_new_deck_"
-          />
-        )}
+        <DecksList
+          decksIndex={data.decksIndex}
+          onSelected={onSelected}
+          newDeckKey="_new_deck_"
+        />
       </main>
     </>
   );
