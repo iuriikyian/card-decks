@@ -9,10 +9,14 @@ import { getStorage } from "../storage/index";
 
 import classes from "./ImportDeckFromWebPage.module.css";
 
+const PUBLIC_INDEX =
+  "https://raw.githubusercontent.com/iuriikyian/card-decks/main/public/public-decks/";
+
 function getPublicDecksServerUrl() {
-  const loc = window.location;
-  const url = `${loc.protocol}//${loc.hostname}${loc.port ? ":" + loc.port : ""}/public-decks/`;
-  return url;
+  // const loc = window.location;
+  // const url = `${loc.protocol}//${loc.hostname}${loc.port ? ":" + loc.port : ""}/public-decks/`;
+  // return url;
+  return PUBLIC_INDEX;
 }
 
 const PUBLIC_DECKS_SRV = getPublicDecksServerUrl();

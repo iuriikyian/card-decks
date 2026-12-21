@@ -26,6 +26,7 @@ function loader_new() {
     text: "",
     backPath: "..",
     savePath: (deck) => deck.id,
+    isNew: true,
   };
 }
 
@@ -52,6 +53,7 @@ function loader_newImport() {
     text: deck.toText(),
     backPath: "../..",
     savePath: (deck) => `../${deck.id}`,
+    isNew: true,
   };
 }
 
@@ -126,6 +128,7 @@ function loader_moveNew({ params }) {
     text: deck.toText(),
     backPath: "../..",
     savePath: () => "../..",
+    isNew: true,
   };
 }
 const loaders_map = {
@@ -147,7 +150,7 @@ export default function DeckEditorPage() {
   const navigate = useNavigate();
 
   const [text, setText] = useState(data.text);
-  const [changed, setChanged] = useState(false);
+  const [changed, setChanged] = useState(data.isNew ? true : false);
 
   function onSave() {
     const deck = Deck.fromText(text);

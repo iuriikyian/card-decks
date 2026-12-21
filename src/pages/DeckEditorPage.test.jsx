@@ -138,6 +138,7 @@ describe("DeckEditorPage", () => {
       const res = loader();
       expect(res.title).toEqual("<< new deck >>");
       expect(res.text).toEqual("");
+      expect(res.isNew).toBeTruthy();
       expect(res.backPath).toEqual("..");
       expect(res.savePath({ id: "123" })).toEqual("123");
     });
@@ -154,6 +155,7 @@ describe("DeckEditorPage", () => {
       expect(res.text).toEqual(EXPECTED_DECK_TEXT);
       expect(res.backPath).toEqual("..");
       expect(res.savePath()).toEqual("..");
+      expect(res.isNew).toBeFalsy();
     });
 
     test("loader_edit with wrong id", () => {
@@ -179,6 +181,7 @@ describe("DeckEditorPage", () => {
       expect(res.text).toEqual(EXPECTED_DECK_TEXT);
       expect(res.backPath).toEqual("../..");
       expect(res.savePath({ id: "aa" })).toEqual("../aa");
+      expect(res.isNew).toBeTruthy();
     });
 
     test("loader_newImport with missing import deck", () => {
@@ -226,6 +229,7 @@ describe("DeckEditorPage", () => {
       expect(res.text).toEqual(mergedDeckText);
       expect(res.backPath).toEqual("..");
       expect(res.savePath()).toEqual("../../..");
+      expect(res.isNew).toBeFalsy();
     });
     test("loader_move", () => {
       const decks = {
@@ -253,6 +257,7 @@ describe("DeckEditorPage", () => {
       expect(res.text).toEqual(mergedDeckText);
       expect(res.backPath).toEqual("../..");
       expect(res.savePath()).toEqual("../../../123");
+      expect(res.isNew).toBeFalsy();
     });
 
     test("loader_move with wrong id", () => {
@@ -304,6 +309,7 @@ describe("DeckEditorPage", () => {
       expect(newDeck.cards).toHaveLength(1);
       expect(res.backPath).toEqual("../..");
       expect(res.savePath()).toEqual("../..");
+      expect(res.isNew).toBeTruthy();
     });
 
     test("loader_moveNew with wrong id", () => {
