@@ -45,9 +45,7 @@ export default function DeckViewPage() {
           onBack={onBack}
           subTitle={deck.name}
         ></AppHeader>
-        <div className={`${classes.deckView} ${classes.emptyDeck}`}>
-          No cards to show.
-        </div>
+        <main className={classes.empty}>No cards to show.</main>
       </>
     );
   }

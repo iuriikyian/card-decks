@@ -1,0 +1,4 @@
+.empty {
+  text-align: center;
+  padding: var(--items-space-2);
+}
