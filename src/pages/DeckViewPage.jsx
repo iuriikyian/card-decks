@@ -20,6 +20,7 @@ export function loader({ params }) {
   return {
     deck,
     deckState,
+    settings: storage.load_settings(),
   };
 }
 
@@ -186,6 +187,7 @@ export default function DeckViewPage() {
         deckState={deckState}
         onToggleSelection={onToggleSelection}
         loop
+        showControls={!data.settings.hideNavigationButtons}
       />
     </>
   );

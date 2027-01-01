@@ -42,6 +42,7 @@ export default function DecksListPage() {
   }
   const menuItems = [
     { label: "create", onClick: () => navigate("deck") },
+    { label: "settings", onClick: () => navigate("settings") },
     { label: "help", onClick: () => navigate("help") },
     { label: "backup", isSeparator: true },
     { label: "create backup", onClick: onBackup },

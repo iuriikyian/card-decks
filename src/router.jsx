@@ -13,6 +13,9 @@ import ErrorPage from "./pages/ErrorPage";
 import SelectTargetDeckPage, {
   loaderFactory as selectTargetDeckLoaderFactory,
 } from "./pages/SelectTargetDeckPage";
+import SettingsPage, {
+  loader as settingsLoader,
+} from "./pages/SettingsPage";
 
 const HelpPage = lazy(() => import("./pages/HelpPage"));
 const ImportDeckFromWebPage = lazy(
@@ -97,6 +100,11 @@ export const router = createBrowserRouter(
               ],
             },
           ],
+        },
+        {
+          path: "settings",
+          element: <SettingsPage />,
+          loader: settingsLoader,
         },
         {
           path: "help",

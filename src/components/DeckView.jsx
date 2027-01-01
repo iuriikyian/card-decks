@@ -16,6 +16,7 @@ import classes from "./DeckView.module.css";
  *   loop     : boolean – wrap around at the ends (default: false)
  *   keyboard : boolean – arrow-key control (default: true)
  *              ← previous card, → next card, ↑ / ↓ flip the card
+ *   showControls : boolean – show Prev / Flip / Next buttons (default: true)
  *
  * Swipe (touch or mouse drag): left → next card, right → previous card,
  *        up / down → flip the card. A two-finger horizontal trackpad swipe
@@ -62,6 +63,7 @@ export default function DeckView({
   onToggleSelection,
   loop = false,
   keyboard = true,
+  showControls = true,
 }) {
   const count = Array.isArray(cards) ? cards.length : 0;
 
@@ -256,30 +258,32 @@ export default function DeckView({
             )}
           </div>
 
-          <div className={classes.controls}>
-            <button
-              type="button"
-              onClick={() => go("prev")}
-              disabled={busy || !canPrev}
-            >
-              ← Prev
-            </button>
-            <button
-              type="button"
-              onClick={flip}
-              disabled={busy}
-              className={classes.flipBtn}
-            >
-              Flip
-            </button>
-            <button
-              type="button"
-              onClick={() => go("next")}
-              disabled={busy || !canNext}
-            >
-              Next →
-            </button>
-          </div>
+          {showControls && (
+            <div className={classes.controls}>
+              <button
+                type="button"
+                onClick={() => go("prev")}
+                disabled={busy || !canPrev}
+              >
+                ← Prev
+              </button>
+              <button
+                type="button"
+                onClick={flip}
+                disabled={busy}
+                className={classes.flipBtn}
+              >
+                Flip
+              </button>
+              <button
+                type="button"
+                onClick={() => go("next")}
+                disabled={busy || !canNext}
+              >
+                Next →
+              </button>
+            </div>
+          )}
         </div>
       </main>
     </>

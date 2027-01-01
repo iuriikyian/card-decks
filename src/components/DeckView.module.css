@@ -178,6 +178,12 @@
   color: #6b7280;
 }
 
+/* Navigation buttons are hidden: match the space above the counter
+   (bottom padding of .stage + gap of .deckView) to centre it below the card */
+.counter:last-child {
+  padding-bottom: calc(8px + var(--items-space));
+}
+
 .controls {
   display: flex;
   gap: var(--items-space-2);

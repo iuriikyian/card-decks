@@ -5,6 +5,11 @@ const KEY_PREFIX = "deck";
 const KEY_STATE_PREFIX = "state";
 const INDEX_KEY = "index";
 const IMPORT_KEY = "import";
+const SETTINGS_KEY = "settings";
+
+const DEFAULT_SETTINGS = {
+  hideNavigationButtons: false,
+};
 
 export default class DecksStorage {
   constructor(storageKey, storage = localStorage) {
@@ -166,6 +171,21 @@ export default class DecksStorage {
   load_import() {
     const key = this._get_key(IMPORT_KEY);
     return this._load_deck(key);
+  }
+  load_settings() {
+    const data = this.storage.getItem(this._get_key(SETTINGS_KEY));
+    if (data) {
+      try {
+        return { ...DEFAULT_SETTINGS, ...JSON.parse(data) };
+      } catch {
+        // ignore
+      }
+    }
+    return { ...DEFAULT_SETTINGS };
+  }
+  save_settings(settings) {
+    const key = this._get_key(SETTINGS_KEY);
+    this.storage.setItem(key, JSON.stringify(settings));
   }
   get_backup() {
     const decksIndex = this.get_index();

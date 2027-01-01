@@ -1,0 +1,24 @@
+.section {
+  padding: 0 var(--items-space-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--items-space-2);
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}

@@ -118,6 +118,11 @@ export default function HelpPage() {
               swipe left or right with two fingers.
             </p>
             <p>
+              The navigation buttons can be hidden with the option{" "}
+              <b>Hide navigation buttons</b> in <b>settings</b>, which is opened
+              from the menu of the home page.
+            </p>
+            <p>
               The order of cards can be randomized with menu command{" "}
               <b>shuffle</b>
             </p>
