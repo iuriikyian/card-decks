@@ -35,6 +35,9 @@
   padding: 4px 8px 8px; /* room for the shadow */
   box-sizing: content-box;
   flex-grow: 1;
+  /* dragging swipes the card instead of selecting its text */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .slider {
@@ -67,7 +70,7 @@
 }
 
 .flipCard.isFlipped .flipCardInner {
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 }
 
 .flipCardFace {
@@ -111,7 +114,7 @@
 .flipCardFace_back {
   background: var(--card-back-bg);
   color: var(--card-back-color);
-  transform: rotateY(180deg);
+  transform: rotateX(180deg);
 }
 
 /* ---------- Slide animations ---------- */

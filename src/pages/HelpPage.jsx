@@ -112,7 +112,10 @@ export default function HelpPage() {
             </div>
             <p>
               Navigation and flipping of the cards is done with navigation
-              buttons at the bottom.
+              buttons at the bottom. You can also swipe the card (with a
+              finger, or by dragging it with the mouse): left or right to go to
+              the next or previous card, up or down to flip it. On a trackpad
+              swipe left or right with two fingers.
             </p>
             <p>
               The order of cards can be randomized with menu command{" "}

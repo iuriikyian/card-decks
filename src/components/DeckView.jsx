@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckboxIcon } from "../assets/CheckboxIcon";
+import { useSwipe } from "../hooks/useSwipe";
 
 import classes from "./DeckView.module.css";
 
@@ -15,6 +16,10 @@ import classes from "./DeckView.module.css";
  *   loop     : boolean – wrap around at the ends (default: false)
  *   keyboard : boolean – arrow-key control (default: true)
  *              ← previous card, → next card, ↑ / ↓ flip the card
+ *
+ * Swipe (touch or mouse drag): left → next card, right → previous card,
+ *        up / down → flip the card. A two-finger horizontal trackpad swipe
+ *        also navigates.
  *
  * Example:
  *   const cards = [
@@ -143,6 +148,17 @@ export default function DeckView({
     }
   };
 
+  const stageRef = useRef(null);
+  useSwipe(stageRef, (direction) => {
+    if (direction === "left") {
+      go("next");
+    } else if (direction === "right") {
+      go("prev");
+    } else {
+      flip();
+    }
+  });
+
   const handleAnimationEnd = (e) => {
     if (e.target !== e.currentTarget) {
       return; // ignore bubbling from children
@@ -181,7 +197,7 @@ export default function DeckView({
     <>
       <main className={classes.page}>
         <div className={classes.deckView}>
-          <div className={classes.stage}>
+          <div className={classes.stage} ref={stageRef}>
             <div
               className={`${classes.slider} ${slideClass}`}
               onAnimationEnd={handleAnimationEnd}
