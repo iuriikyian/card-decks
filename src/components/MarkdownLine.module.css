@@ -1,0 +1,6 @@
+/* keep the distance between lines the same with sub- and superscripts */
+.line sub,
+.line sup {
+  font-size: 0.7em;
+  line-height: 0;
+}

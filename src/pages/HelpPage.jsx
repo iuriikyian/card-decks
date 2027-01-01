@@ -2,6 +2,15 @@ import { useNavigate } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import classes from "./HelpPage.module.css";
 import About from "../components/About";
+import MarkdownLine from "../components/MarkdownLine";
+
+const MARKDOWN_EXAMPLES = [
+  ["bold", "das **Haus**"],
+  ["italic", "das *Haus*"],
+  ["subscript", "H~2~O"],
+  ["superscript", "20 m^2^"],
+  ["combined", "**das *Haus***"],
+];
 
 export default function HelpPage() {
   const navigate = useNavigate();
@@ -131,6 +140,45 @@ export default function HelpPage() {
               <b>move selected</b>. The set of selected cards can be managed
               with menu commands <b>select all</b>, <b>invert selection</b>,{" "}
               <b>clear selection</b>.
+            </p>
+          </section>
+          <section>
+            <header>
+              <h4>Markdown in cards</h4>
+            </header>
+            <p>
+              Text in card lines can be styled with markdown. To see the styles
+              in the deck view, turn on the option{" "}
+              <b>Render markdown in cards</b> in <b>settings</b>. Otherwise the
+              text is shown exactly as entered.
+            </p>
+            <table className={classes.markdown}>
+              <thead>
+                <tr>
+                  <th>Style</th>
+                  <th>You type</th>
+                  <th>Card shows</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MARKDOWN_EXAMPLES.map(([style, text]) => (
+                  <tr key={style}>
+                    <td>{style}</td>
+                    <td>
+                      <code>{text}</code>
+                    </td>
+                    <td>
+                      <MarkdownLine text={text} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p>
+              A style has to start and end in the same line, with no space right
+              after the opening or right before the closing marker. To show a
+              marker itself, put a backslash before it: <code>\*</code>. Other
+              markdown, such as headings, lists and links, is not supported.
             </p>
           </section>
         </section>

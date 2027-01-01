@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CheckboxIcon } from "../assets/CheckboxIcon";
+import MarkdownLine from "./MarkdownLine";
 import { useSwipe } from "../hooks/useSwipe";
 
 import classes from "./DeckView.module.css";
@@ -17,6 +18,7 @@ import classes from "./DeckView.module.css";
  *   keyboard : boolean – arrow-key control (default: true)
  *              ← previous card, → next card, ↑ / ↓ flip the card
  *   showControls : boolean – show Prev / Flip / Next buttons (default: true)
+ *   isMarkdown : boolean – render markdown styles in card lines (default: false)
  *
  * Swipe (touch or mouse drag): left → next card, right → previous card,
  *        up / down → flip the card. A two-finger horizontal trackpad swipe
@@ -28,11 +30,11 @@ import classes from "./DeckView.module.css";
  *     [["Cat", "(animal)"], ["Katze"]],
  *   ];
  */
-function Side({ lines }) {
+function Side({ lines, isMarkdown }) {
   const list = Array.isArray(lines) ? lines : [];
   return list.map((line, i) => (
     <p key={i} className={classes.flipCard_line}>
-      {line}
+      {isMarkdown ? <MarkdownLine text={line} /> : line}
     </p>
   ));
 }
@@ -64,6 +66,7 @@ export default function DeckView({
   loop = false,
   keyboard = true,
   showControls = true,
+  isMarkdown = false,
 }) {
   const count = Array.isArray(cards) ? cards.length : 0;
 
@@ -232,7 +235,7 @@ export default function DeckView({
                       <CheckboxIcon checked={isSelected} />
                     </div>
                     <div className={classes.flipCardContent}>
-                      <Side lines={frontLines} />
+                      <Side lines={frontLines} isMarkdown={isMarkdown} />
                     </div>
                   </div>
                   <div
@@ -243,7 +246,7 @@ export default function DeckView({
                       <CheckboxIcon checked={isSelected} />
                     </div>
                     <div className={classes.flipCardContent}>
-                      <Side lines={backLines} />
+                      <Side lines={backLines} isMarkdown={isMarkdown} />
                     </div>
                   </div>
                 </div>

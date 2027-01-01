@@ -43,7 +43,9 @@ describe("SettingsPage", () => {
       await screen.findByRole("button", { name: "More options" }),
     );
     await userEvent.click(screen.getByRole("button", { name: "settings" }));
-    expect(await screen.findByRole("checkbox")).not.toBeChecked();
+    const options = await screen.findAllByRole("checkbox");
+    expect(options).toHaveLength(2);
+    options.forEach((option) => expect(option).not.toBeChecked());
   });
 
   test("hides and shows the deck view navigation buttons", async () => {
@@ -67,10 +69,28 @@ describe("SettingsPage", () => {
     }
   });
 
+  test("renders markdown in cards only when it is turned on", async () => {
+    getStorage().save(new Deck("d1", "deck", [[["das **Haus**"], ["x"]]]));
+
+    const plain = renderAt("/deck/d1");
+    expect(await screen.findByText("das **Haus**")).toBeInTheDocument();
+    plain.unmount();
+
+    const settings = renderAt("/settings");
+    await userEvent.click(
+      await screen.findByRole("checkbox", { name: "Render markdown in cards" }),
+    );
+    settings.unmount();
+
+    renderAt("/deck/d1");
+    expect((await screen.findByText("Haus")).tagName).toBe("STRONG");
+  });
+
   test("falls back to defaults when stored settings are broken", () => {
     localStorage.setItem("cdecks-settings", "{broken");
     expect(getStorage().load_settings()).toEqual({
       hideNavigationButtons: false,
+      renderMarkdown: false,
     });
   });
 });

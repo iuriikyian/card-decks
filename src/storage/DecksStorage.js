@@ -9,6 +9,7 @@ const SETTINGS_KEY = "settings";
 
 const DEFAULT_SETTINGS = {
   hideNavigationButtons: false,
+  renderMarkdown: false,
 };
 
 export default class DecksStorage {
@@ -197,7 +198,7 @@ export default class DecksStorage {
   restore_backup(data) {
     if (data) {
       const chunks = data
-        .split(/^\*\*.*$/m) // cut at lines starting with **
+        .split(/^\*{2,}[ \t]*$/m) // cut at ** lines, but not at **bold** text
         .map((chunk) => chunk.trim())
         .filter((chunk) => chunk !== "");
       chunks.forEach((chunk) => {

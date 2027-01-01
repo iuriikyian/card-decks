@@ -188,6 +188,7 @@ export default function DeckViewPage() {
         onToggleSelection={onToggleSelection}
         loop
         showControls={!data.settings.hideNavigationButtons}
+        isMarkdown={data.settings.renderMarkdown}
       />
     </>
   );

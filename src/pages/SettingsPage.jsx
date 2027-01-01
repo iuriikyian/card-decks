@@ -41,6 +41,19 @@ export default function SettingsPage() {
             Swipe left or right to change the card, tap it or swipe up or down
             to flip it. The arrow keys work too.
           </p>
+          <label className={classes.option}>
+            <input
+              type="checkbox"
+              checked={settings.renderMarkdown}
+              onChange={(e) => onChange("renderMarkdown", e.target.checked)}
+              aria-describedby="render-markdown-hint"
+            />
+            Render markdown in cards
+          </label>
+          <p id="render-markdown-hint" className={classes.hint}>
+            Show **bold**, *italic*, ~subscript~ and ^superscript^ text with its
+            style. See the help page for details.
+          </p>
         </section>
       </main>
     </>
