@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter } from "react-router-dom";
 
+import LoadingFallback from "./components/LoadingFallback";
 import MainLayout from "./layouts/MainLayout";
 import DeckEditorPage, {
   loaderFactory as editorLoaderFactory,
@@ -13,14 +14,14 @@ import ErrorPage from "./pages/ErrorPage";
 import SelectTargetDeckPage, {
   loaderFactory as selectTargetDeckLoaderFactory,
 } from "./pages/SelectTargetDeckPage";
-import SettingsPage, {
-  loader as settingsLoader,
-} from "./pages/SettingsPage";
 
 const HelpPage = lazy(() => import("./pages/HelpPage"));
 const ImportDeckFromWebPage = lazy(
   () => import("./pages/ImportDeckFromWebPage"),
 );
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+const settingsPageLoader = async () =>
+  (await import("./pages/SettingsPage")).loader();
 
 export const router = createBrowserRouter(
   [
@@ -49,7 +50,14 @@ export const router = createBrowserRouter(
                 {
                   path: "web",
                   children: [
-                    { index: true, element: <ImportDeckFromWebPage /> },
+                    {
+                      index: true,
+                      element: (
+                        <Suspense fallback={<LoadingFallback />}>
+                          <ImportDeckFromWebPage />
+                        </Suspense>
+                      ),
+                    },
                     {
                       path: "select-target",
                       element: <SelectTargetDeckPage />,
@@ -103,14 +111,20 @@ export const router = createBrowserRouter(
         },
         {
           path: "settings",
-          element: <SettingsPage />,
-          loader: settingsLoader,
+          element: (
+            <>
+              <Suspense fallback={<LoadingFallback />}>
+                <SettingsPage />
+              </Suspense>
+            </>
+          ),
+          loader: settingsPageLoader,
         },
         {
           path: "help",
           element: (
             <>
-              <Suspense fallback="Loading ...">
+              <Suspense fallback={<LoadingFallback />}>
                 <HelpPage />
               </Suspense>
             </>

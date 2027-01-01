@@ -3,6 +3,7 @@ import { useNavigate, Await } from "react-router-dom";
 
 import AppHeader from "../components/AppHeader";
 import ImportDecksList from "../components/ImportDecksList";
+import LoadingFallback from "../components/LoadingFallback";
 import { fetchDecksIndex } from "../utils/http";
 import { fetchDeck } from "../utils/http";
 import { getStorage } from "../storage/index";
@@ -44,7 +45,9 @@ export default function ImportDeckFromWebPage() {
       ></AppHeader>
       <main>
         <h2 className={classes.header}>Import from web</h2>
-        <Suspense fallback={<p>Loading decks information...</p>}>
+        <Suspense
+          fallback={<LoadingFallback text="Loading decks information..." />}
+        >
           <Await resolve={webDecksData}>
             {(loadedWebDecksData) => (
               <ImportDecksList
